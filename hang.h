@@ -1,0 +1,1 @@
+void hang(void);

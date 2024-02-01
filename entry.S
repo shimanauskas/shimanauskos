@@ -1,0 +1,184 @@
+.set INTERRUPT, 0xE
+.set TRAP, 0xF
+
+.macro IDTENTRY isr, type
+	.word (\isr-_start+0xFFFF800000000000)&0xFFFF
+	.word 8
+	.byte 0
+	.byte 0x80+\type
+	.word ((\isr-_start+0xFFFF800000000000)>>0x10)&0xFFFF
+	.quad (\isr-_start+0xFFFF800000000000)>>0x20
+.endm
+
+.macro PUSHALL
+	pushq %rax
+	pushq %rbx
+	pushq %rcx
+	pushq %rdx
+	pushq %rsi
+	pushq %rdi
+	pushq %rbp
+	pushq %r8
+	pushq %r9
+	pushq %r10
+	pushq %r11
+	pushq %r12
+	pushq %r13
+	pushq %r14
+	pushq %r15
+.endm
+
+.macro POPALL
+	popq %r15
+	popq %r14
+	popq %r13
+	popq %r12
+	popq %r11
+	popq %r10
+	popq %r9
+	popq %r8
+	popq %rbp
+	popq %rdi
+	popq %rsi
+	popq %rdx
+	popq %rcx
+	popq %rbx
+	popq %rax
+.endm
+
+.global _start
+
+.code64
+
+_start:
+	movb $0x11, %al
+	outb %al, $0x20
+	outb %al, $0xA0
+
+	movb $0x20, %al
+	outb %al, $0x21
+	movb $0x28, %al
+	outb %al, $0xA1
+
+	movb $4, %al
+	outb %al, $0x21
+	movb $2, %al
+	outb %al, $0xA1
+
+	movb $1, %al
+	outb %al, $0x21
+	outb %al, $0xA1
+
+	movb $0, %al
+	outb %al, $0x21
+	outb %al, $0xA1
+
+	leaq idtr(%rip), %rax
+	lidt (%rax)
+	sti
+
+	leaq kernel(%rip), %rax
+	jmp *%rax
+
+isr0x00:
+	jmp excdiverr
+
+isr0x01:
+	jmp excdefault
+
+isr0x08:
+	popq %rdi
+	jmp excdefault
+
+isr0x0E:
+	popq %rdi
+	jmp excpagefault
+
+isr0x20:
+	PUSHALL
+	call intpit
+	movb $0x20, %al
+	outb %al, $0x20
+	POPALL
+	iretq
+
+isr0x21:
+	PUSHALL
+	inb $0x60, %al
+	movb $0x20, %al
+	outb %al, $0x20
+	POPALL
+	iretq
+
+isr0x22:
+	PUSHALL
+	call intdefault
+	movb $0x20, %al
+	outb %al, $0x20
+	POPALL
+	iretq
+
+isr0x28:
+	PUSHALL
+	call intdefault
+	movb $0x20, %al
+	outb %al, $0xA0
+	outb %al, $0x20
+	POPALL
+	iretq
+
+.align 8
+
+idt:
+	IDTENTRY isr0x00, TRAP
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x01, INTERRUPT
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x08, TRAP
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x08, TRAP
+	IDTENTRY isr0x08, TRAP
+	IDTENTRY isr0x08, TRAP
+	IDTENTRY isr0x08, TRAP
+	IDTENTRY isr0x0E, TRAP
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x08, TRAP
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x08, TRAP
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x08, TRAP
+	IDTENTRY isr0x08, TRAP
+	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x20, INTERRUPT
+	IDTENTRY isr0x21, INTERRUPT
+	IDTENTRY isr0x22, INTERRUPT
+	IDTENTRY isr0x22, INTERRUPT
+	IDTENTRY isr0x22, INTERRUPT
+	IDTENTRY isr0x22, INTERRUPT
+	IDTENTRY isr0x22, INTERRUPT
+	IDTENTRY isr0x22, INTERRUPT
+	IDTENTRY isr0x28, INTERRUPT
+	IDTENTRY isr0x28, INTERRUPT
+	IDTENTRY isr0x28, INTERRUPT
+	IDTENTRY isr0x28, INTERRUPT
+	IDTENTRY isr0x28, INTERRUPT
+	IDTENTRY isr0x28, INTERRUPT
+	IDTENTRY isr0x28, INTERRUPT
+	IDTENTRY isr0x28, INTERRUPT
+
+idtr:
+	.word 0x2FF
+	.quad idt
