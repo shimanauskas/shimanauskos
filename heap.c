@@ -21,7 +21,7 @@ void initheap(void){
 	head->prev = 0;
 	head->next = 0;
 	head->state = FREE;
-	head->size = sizeof(struct chunk);
+	head->size = 0;
 }
 
 void *kmalloc(size_t size){
