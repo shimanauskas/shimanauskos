@@ -25,7 +25,7 @@ CFLAGS = \
 	-mno-sse2 \
 	-mno-red-zone \
 	-mcmodel=large \
-	-Os
+	-O3
 
 all: disk
 
