@@ -8,7 +8,7 @@
 #include "vmm.h"
 
 extern uint64_t end[];
-extern char *kbreak;
+extern uint64_t kbreak;
 
 uint64_t *stack;
 
@@ -33,7 +33,7 @@ void initpmm(void){
 	uint64_t frame;
 
 	stack = end;
-	kbreak = (char *)align((size_t)stack, PAGE);
+	kbreak = align((size_t)stack, PAGE);
 
 	while(e->type){
 		if(e->type == 1 && e->start < 0x100000){
@@ -45,18 +45,20 @@ void initpmm(void){
 	e = (struct e820entry *)E820START;
 
 	while(e->type){
-		frame = e->start;
-		while(e->type == 1 && frame < e->start + e->size){
-			if(stack >= (uint64_t *)kbreak){
-				mappage((uint64_t)kbreak, frame, RW | PRESENT);
-				kbreak += PAGE;
-			}else{
-				freeframe(frame);
+		if(e->type == 1){
+			frame = e->start;
+			while(frame < e->start + e->size){
+				if(stack >= (uint64_t *)kbreak){
+					mappage(kbreak, frame, RW | PRESENT);
+					kbreak += PAGE;
+				}else{
+					freeframe(frame);
+				}
+				frame += PAGE;
 			}
-			frame += PAGE;
 		}
 		e++;
 	}
 
-	kbreak = (char *)align((size_t)kbreak, PAGE);
+	kbreak = align(kbreak, PAGE);
 }
