@@ -1,7 +1,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "align.h"
-#include "cpu.h"
+#include "hang.h"
 #include "vga.h"
 #include "vmm.h"
 
@@ -117,8 +117,8 @@ void testheap(void){
 
 	ptr1 = kmalloc(0xA0000);
 
-	while(ptr0 != ptr1){
-		halt();
+	if(ptr0 != ptr1){
+		hang();
 	}
 
 	kfree(ptr1);
