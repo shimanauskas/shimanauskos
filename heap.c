@@ -18,8 +18,8 @@ static struct chunk *head;
 
 void initheap(void){
 	head = (struct chunk *)bumpkbreak(sizeof(struct chunk));
-	head->prev = 0;
 	head->next = 0;
+	head->prev = 0;
 	head->state = FREE;
 	head->size = 0;
 }
