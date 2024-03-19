@@ -1,6 +1,6 @@
-.code16
-
 .global _start
+
+.code16
 
 _start:
 	cli
