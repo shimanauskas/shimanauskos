@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
-#include "align.h"
+#include "../../align.h"
 #include "e820.h"
 #include "hang.h"
 #include "paging.h"

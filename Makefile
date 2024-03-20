@@ -1,19 +1,28 @@
+ARCH = x86/64
+
+CC = x86_64-elf-gcc
+AS = x86_64-elf-as
+LD = x86_64-elf-ld
+
+x86/64/OBJ = \
+	x86/64/entry.o \
+	x86/64/cpu.o \
+	x86/64/e820.o \
+	x86/64/hang.o \
+	x86/64/heap.o \
+	x86/64/interrupts.o \
+	x86/64/io.o \
+	x86/64/kernel.o \
+	x86/64/pit.o \
+	x86/64/pmm.o \
+	x86/64/vga.o \
+	x86/64/vmm.o
+
 OBJ = \
-	entry.o \
+	$($(ARCH)/OBJ) \
 	align.o \
-	cpu.o \
-	e820.o \
-	hang.o \
-	heap.o \
-	interrupts.o \
-	io.o \
-	kernel.o \
 	memcpy.o \
-	memset.o \
-	pit.o \
-	pmm.o \
-	vga.o \
-	vmm.o
+	memset.o
 
 CFLAGS = \
 	-std=c99 \
@@ -27,25 +36,30 @@ CFLAGS = \
 	-mcmodel=large \
 	-O3
 
-all: disk
+all: $(ARCH)/disk
 
-disk: mbr kernel
-	cat mbr kernel > disk
+x86/64/disk: x86/64/mbr x86/64/kernel
+	cat x86/64/mbr x86/64/kernel > x86/64/disk
 
-mbr: mbr.o
-	x86_64-elf-ld -o mbr --oformat binary -Ttext 0x7C00 mbr.o
+x86/64/mbr: x86/64/mbr.o
+	$(LD) -o x86/64/mbr --oformat binary -Ttext 0x7C00 x86/64/mbr.o
 
-kernel: $(OBJ)
-	x86_64-elf-ld -o kernel --oformat binary -T kernel.ld $(OBJ)
+$(ARCH)/kernel: $(OBJ)
+	$(LD) -o $(ARCH)/kernel --oformat binary -T $(ARCH)/kernel.ld $(OBJ)
 
 %.o: %.c
-	x86_64-elf-gcc -c -o $*.o $(CFLAGS) $*.c
+	$(CC) -c -o $*.o $(CFLAGS) $*.c
 
 %.o: %.S
-	x86_64-elf-as -c -o $*.o $*.S
+	$(AS) -c -o $*.o $*.S
 
-run: all
-	qemu-system-x86_64 -drive format=raw,file=disk
+run: all $(ARCH)/run
 
-clean:
-	rm -f mbr kernel disk *.o
+x86/64/run:
+	qemu-system-x86_64 -drive format=raw,file=x86/64/disk
+
+clean: $(ARCH)/clean
+	rm -f *.o
+
+x86/64/clean:
+	rm -f $(ARCH)/mbr $(ARCH)/kernel $(ARCH)/disk $(ARCH)/*.o
