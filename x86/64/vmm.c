@@ -5,7 +5,20 @@
 #include "paging.h"
 #include "pmm.h"
 
+extern char end[];
+
 char *kbreak;
+char *zeropage;
+
+uint64_t mapzeropage(uint64_t vaddr, uint64_t paddr){
+	uint64_t *pml1 = (uint64_t *)0xFFFFFF8000000000;
+	uint64_t pml1index = (vaddr & 0xFFFFFFFFFFFF) >> 12;
+
+	pml1[pml1index] = paddr | RW | PRESENT;
+	invlpg((void *)vaddr);
+
+	return vaddr;
+}
 
 uint64_t mappage(uint64_t vaddr, uint64_t paddr, uint16_t flags){
 	uint64_t *pml4 = (uint64_t *)0xFFFFFFFFFFFFF000;
@@ -18,22 +31,27 @@ uint64_t mappage(uint64_t vaddr, uint64_t paddr, uint16_t flags){
 	uint64_t pml2index = (vaddr & 0xFFFFFFFFFFFF) >> 21;
 	uint64_t pml1index = (vaddr & 0xFFFFFFFFFFFF) >> 12; 
 
+	uint64_t tmp;
+
 	if(!(pml4[pml4index] & PRESENT)){
-		pml4[pml4index] = allocframe() | RW | PRESENT;
+		mapzeropage((uint64_t)zeropage, tmp = allocframe());
+		memset(zeropage, 0, PAGE);
+		pml4[pml4index] = tmp | RW | PRESENT;
 		invlpg(&pml3[pml3index]);
-		memset(&pml3[pml3index], 0, PAGE);
 	}
 
 	if(!(pml3[pml3index] & PRESENT)){
-		pml3[pml3index] = allocframe() | RW | PRESENT;
+		mapzeropage((uint64_t)zeropage, tmp = allocframe());
+		memset(zeropage, 0, PAGE);
+		pml3[pml3index] = tmp | RW | PRESENT;
 		invlpg(&pml2[pml2index]);
-		memset(&pml2[pml2index], 0, PAGE);
 	}
 
 	if(!(pml2[pml2index] & PRESENT)){
-		pml2[pml2index] = allocframe() | RW | PRESENT;
+		mapzeropage((uint64_t)zeropage, tmp = allocframe());
+		memset(zeropage, 0, PAGE);
+		pml2[pml2index] = tmp | RW | PRESENT;
 		invlpg(&pml1[pml1index]);
-		memset(&pml1[pml1index], 0, PAGE);
 	}
 
 	pml1[pml1index] = paddr | flags;
@@ -55,4 +73,10 @@ void *bumpkbreak(uint64_t size){
 	kbreak += size;
 
 	return ret;
+}
+
+void initvmm(void){
+	kbreak = (char *)align((size_t)end, PAGE);
+	zeropage = kbreak;
+	kbreak += PAGE;
 }

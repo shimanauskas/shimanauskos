@@ -6,15 +6,15 @@
 #include "vga.h"
 #include "vmm.h"
 
-extern uint64_t end[];
 extern uint64_t kbreak;
 
 uint64_t *stack;
+uint64_t *stackbottom;
 
 uint64_t allocframe(void){
 	stack--;
 
-	if(stack < end){
+	if(stack < stackbottom){
 		vgaprintf("Out of memory!\n");
 		hang();
 	}
@@ -31,8 +31,8 @@ void initpmm(void){
 	struct e820entry *e = (struct e820entry *)E820START;
 	uint64_t frame;
 
-	stack = end;
-	kbreak = align((size_t)stack, PAGE);
+	stackbottom = (uint64_t *)kbreak;
+	stack = stackbottom;
 
 	while(e->type){
 		if(e->type == 1 && e->start < 0x100000){
@@ -58,6 +58,4 @@ void initpmm(void){
 		}
 		e++;
 	}
-
-	kbreak = align(kbreak, PAGE);
 }

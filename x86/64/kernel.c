@@ -5,9 +5,11 @@
 #include "pit.h"
 #include "pmm.h"
 #include "vga.h"
+#include "vmm.h"
 
 void kernel(void){
 	vgaclear();
+	initvmm();
 	initpmm();
 	initheap();
 	testpit();
