@@ -1,5 +1,5 @@
-#include <stdarg.h>
 #include <types.h>
+#include <stdarg.h>
 #include <string.h>
 #include "io.h"
 
