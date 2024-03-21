@@ -64,4 +64,4 @@ clean: $(ARCH)/clean
 	rm -f *.o
 
 x86/64/clean:
-	rm -f $(ARCH)/mbr $(ARCH)/kernel $(ARCH)/disk $(ARCH)/*.o
+	rm -f x86/64/mbr x86/64/kernel x86/64/disk x86/64/*.o
