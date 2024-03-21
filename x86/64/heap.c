@@ -1,6 +1,5 @@
-#include <stddef.h>
-#include <stdint.h>
-#include "../../align.h"
+#include <types.h>
+#include <align.h>
 #include "hang.h"
 #include "vga.h"
 #include "vmm.h"

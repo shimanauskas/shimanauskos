@@ -1,4 +1,4 @@
-#include <stdint.h>
+#include <types.h>
 #include "hang.h"
 #include "vga.h"
 

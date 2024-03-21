@@ -1,4 +1,4 @@
-#include <stdint.h>
+#include <types.h>
 #include "e820.h"
 #include "vga.h"
 

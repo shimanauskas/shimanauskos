@@ -1,7 +1,6 @@
-#include <stddef.h>
-#include <stdint.h>
-#include "../../align.h"
-#include "../../string.h"
+#include <types.h>
+#include <align.h>
+#include <string.h>
 #include "cpu.h"
 #include "paging.h"
 #include "pmm.h"

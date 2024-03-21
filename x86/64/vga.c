@@ -1,7 +1,6 @@
 #include <stdarg.h>
-#include <stddef.h>
-#include <stdint.h>
-#include "../../string.h"
+#include <types.h>
+#include <string.h>
 #include "io.h"
 
 #define WIDTH 80
