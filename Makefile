@@ -35,7 +35,7 @@ CFLAGS = \
 	-mno-red-zone \
 	-mcmodel=large \
 	-I$(ARCH) \
-	-Iinclude \
+	-I. \
 	-O3
 
 all: $(ARCH)/disk
