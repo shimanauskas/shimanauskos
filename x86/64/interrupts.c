@@ -19,5 +19,4 @@ void excdefault(void){
 
 void intdefault(void){
 	vgaprintf("Unhandled interrupt!\n");
-	hang();
 }
