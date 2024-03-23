@@ -109,7 +109,7 @@ void initmm(void){
 	struct e820entry *e = (struct e820entry *)E820START;
 	uint64_t frame;
 
-	kbreak = align((size_t)end, PAGE);
+	kbreak = (uint64_t)end;
 	zeropage = kbreak;
 	kbreak += PAGE;
 	stackbottom = (uint64_t *)kbreak;

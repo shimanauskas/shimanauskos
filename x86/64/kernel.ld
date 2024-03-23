@@ -19,7 +19,5 @@ SECTIONS{
 		*(.bss)
 	}
 
-	. = ALIGN(8);
-
-	end = .;
+	end = ALIGN(0x1000);
 }
