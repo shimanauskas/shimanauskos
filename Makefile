@@ -13,10 +13,9 @@ x86/64/OBJ = \
 	x86/64/interrupts.o \
 	x86/64/io.o \
 	x86/64/kernel.o \
+	x86/64/mm.o \
 	x86/64/pit.o \
-	x86/64/pmm.o \
-	x86/64/vga.o \
-	x86/64/vmm.o
+	x86/64/vga.o
 
 OBJ = \
 	$($(ARCH)/OBJ) \

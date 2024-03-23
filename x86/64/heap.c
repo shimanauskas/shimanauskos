@@ -1,8 +1,8 @@
 #include <types.h>
 #include <align.h>
 #include "hang.h"
+#include "mm.h"
 #include "vga.h"
-#include "vmm.h"
 
 #define FREE 0
 #define USED 1

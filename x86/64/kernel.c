@@ -2,15 +2,13 @@
 #include "e820.h"
 #include "hang.h"
 #include "heap.h"
+#include "mm.h"
 #include "pit.h"
-#include "pmm.h"
 #include "vga.h"
-#include "vmm.h"
 
 void kernel(void){
 	vgaclear();
-	initvmm();
-	initpmm();
+	initmm();
 	initheap();
 	testpit();
 	testheap();
