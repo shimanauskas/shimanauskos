@@ -4,7 +4,7 @@
 #include "cpu.h"
 #include "e820.h"
 #include "hang.h"
-#include "paging.h"
+#include "mm.h"
 #include "vga.h"
 
 extern char end[];
