@@ -7,7 +7,6 @@ LD = x86_64-elf-ld
 x86/64/OBJ = \
 	x86/64/entry.o \
 	x86/64/cpu.o \
-	x86/64/e820.o \
 	x86/64/hang.o \
 	x86/64/heap.o \
 	x86/64/interrupts.o \

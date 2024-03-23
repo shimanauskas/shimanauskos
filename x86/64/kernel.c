@@ -1,5 +1,4 @@
 #include <types.h>
-#include "e820.h"
 #include "hang.h"
 #include "heap.h"
 #include "mm.h"
