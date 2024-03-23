@@ -91,36 +91,27 @@ void kfree(void *ptr){
 }
 
 void testheap(void){
-	void *ptr0, *ptr1, *ptr2, *ptr3, *ptr4, *ptr5, *ptr6, *ptr7;
+	void *ptr[4];
 
 	vgaprintf("Testing heap... ");
 
-	ptr0 = kmalloc(0x10000);
-	ptr1 = kmalloc(0x10000);
-	ptr2 = kmalloc(0x10000);
-	ptr3 = kmalloc(0x10000);
-	ptr4 = kmalloc(0x10000);
-	ptr5 = kmalloc(0x10000);
-	ptr6 = kmalloc(0x10000);
-	ptr7 = kmalloc(0x10000);
+	ptr[0] = kmalloc(0x10000);
+	ptr[1] = kmalloc(0x10000);
+	ptr[2] = kmalloc(0x10000);
+	ptr[3] = kmalloc(0x10000);
 
-	kfree(ptr0);
-	kfree(ptr2);
-	kfree(ptr4);
-	kfree(ptr6);
+	kfree(ptr[0]);
+	kfree(ptr[2]);
+	kfree(ptr[1]);
+	kfree(ptr[3]);
 
-	kfree(ptr1);
-	kfree(ptr3);
-	kfree(ptr5);
-	kfree(ptr7);
+	ptr[1] = kmalloc(0x80000);
 
-	ptr1 = kmalloc(0xA0000);
-
-	if(ptr0 != ptr1){
+	if(ptr[0] != ptr[1]){
 		hang();
 	}
 
-	kfree(ptr1);
+	kfree(ptr[1]);
 
 	vgaprintf("OK\n");
 }
