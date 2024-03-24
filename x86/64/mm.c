@@ -3,7 +3,7 @@
 #include <string.h>
 #include "cpu.h"
 #include "hang.h"
-#include "vga.h"
+#include "kprintf.h"
 
 #define E820START 0x500
 #define PAGE 0x1000
@@ -28,7 +28,7 @@ uint64_t allocframe(void){
 	stack--;
 
 	if(stack < stackbottom){
-		vgaprintf("Out of memory!\n");
+		kprintf("Out of memory!\n");
 		hang();
 	}
 
@@ -144,10 +144,10 @@ void initmm(void){
 void printe820(void){
 	struct e820entry *e = (struct e820entry *)E820START;
 
-	vgaprintf("E820 map:\n");
+	kprintf("E820 map:\n");
 
 	while(e->type){
-		vgaprintf("%X %X %X\n", e->start, e->size, e->type);
+		kprintf("%X %X %X %X\n", e->start, e->size, e->type, e->acpi);
 		e++;
 	}
 }

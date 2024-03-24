@@ -1,6 +1,6 @@
 #include <types.h>
+#include <heap.h>
 #include "hang.h"
-#include "heap.h"
 #include "mm.h"
 #include "pit.h"
 #include "vga.h"

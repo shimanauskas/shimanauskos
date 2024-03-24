@@ -1,8 +1,8 @@
 #include <types.h>
-#include <align.h>
-#include "hang.h"
-#include "mm.h"
-#include "vga.h"
+#include <hang.h>
+#include <kprintf.h>
+#include <mm.h>
+#include "align.h"
 
 #define FREE 0
 #define USED 1
@@ -93,7 +93,7 @@ void kfree(void *ptr){
 void testheap(void){
 	void *ptr[4];
 
-	vgaprintf("Testing heap... ");
+	kprintf("Testing heap... ");
 
 	ptr[0] = kmalloc(0x10000);
 	ptr[1] = kmalloc(0x10000);
@@ -113,5 +113,5 @@ void testheap(void){
 
 	kfree(ptr[1]);
 
-	vgaprintf("OK\n");
+	kprintf("OK\n");
 }

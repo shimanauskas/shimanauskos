@@ -1,6 +1,6 @@
 #include <types.h>
 #include "cpu.h"
-#include "vga.h"
+#include "kprintf.h"
 
 volatile uint64_t ticks = 0;
 
@@ -11,11 +11,11 @@ void intpit(void){
 void testpit(void){
 	uint64_t tmp = ticks;
 
-	vgaprintf("Testing PIT... ");
+	kprintf("Testing PIT... ");
 
 	while(tmp == ticks){
 		halt();
 	}
 
-	vgaprintf("OK\n");
+	kprintf("OK\n");
 }

@@ -1,5 +1,4 @@
 #include <types.h>
-#include <stdarg.h>
 #include <string.h>
 #include "io.h"
 
@@ -75,31 +74,4 @@ void vgaprintu(uint64_t val, uint8_t base){
 	}
 
 	vgaputchar(digits[val % base]);
-}
-
-void vgaprintf(char *fmt, ...){
-	uint64_t i = 0;
-	va_list args;
-
-	va_start(args, fmt);
-
-	while(fmt[i] != '\0'){
-		if(fmt[i] == '%'){
-			i++;
-			switch(fmt[i]){
-			case 'u':
-				vgaprintu(va_arg(args, uint64_t), 10);
-				break;
-			case 'X':
-				vgaprintf("0x");
-				vgaprintu(va_arg(args, uint64_t), 16);
-				break;
-			}
-		}else{
-			vgaputchar(fmt[i]);
-		}
-		i++;
-	}
-
-	va_end(args);
 }
