@@ -67,25 +67,21 @@ uint64_t mappage(uint64_t vaddr, uint64_t paddr, uint16_t flags){
 		mapzeropage(zeropage, tmp = allocframe());
 		memset((void *)zeropage, 0, PAGE);
 		pml4[pml4index] = tmp | RW | PRESENT;
-		invlpg(&pml3[pml3index]);
 	}
 
 	if(!(pml3[pml3index] & PRESENT)){
 		mapzeropage(zeropage, tmp = allocframe());
 		memset((void *)zeropage, 0, PAGE);
 		pml3[pml3index] = tmp | RW | PRESENT;
-		invlpg(&pml2[pml2index]);
 	}
 
 	if(!(pml2[pml2index] & PRESENT)){
 		mapzeropage(zeropage, tmp = allocframe());
 		memset((void *)zeropage, 0, PAGE);
 		pml2[pml2index] = tmp | RW | PRESENT;
-		invlpg(&pml1[pml1index]);
 	}
 
 	pml1[pml1index] = paddr | flags;
-	invlpg((void *)vaddr);
 
 	return vaddr;
 }
