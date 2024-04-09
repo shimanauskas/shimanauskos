@@ -1,9 +1,3 @@
-uint64_t allocframe(void);
-uint64_t mappage(uint64_t vaddr, uint64_t paddr, uint16_t flags);
-void *bumpkbreak(uint64_t size);
-void initmm(void);
-void printe820(void);
-
 #define E820START 0x500
 #define PAGE 0x1000
 #define PRESENT 1
@@ -15,3 +9,9 @@ struct e820entry{
 	uint32_t type;
 	uint32_t acpi;
 };
+
+uint64_t allocframe(void);
+uint64_t mappage(uint64_t vaddr, uint64_t paddr, uint16_t flags);
+void *bumpkbreak(uint64_t size);
+void initmm(void);
+void printe820(void);
