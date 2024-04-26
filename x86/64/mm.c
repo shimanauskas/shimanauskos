@@ -1,4 +1,5 @@
-#include <types.h>
+#include <stddef.h>
+#include <stdint.h>
 #include <align.h>
 #include <string.h>
 #include "cpu.h"

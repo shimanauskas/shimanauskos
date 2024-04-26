@@ -1,4 +1,5 @@
-#include <types.h>
+#include <stddef.h>
+#include <stdint.h>
 #include <hang.h>
 #include <kprintf.h>
 #include <mm.h>

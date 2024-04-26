@@ -1,4 +1,4 @@
-#include <types.h>
+#include <stdint.h>
 #include "hang.h"
 #include "kprintf.h"
 

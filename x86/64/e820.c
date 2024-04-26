@@ -1,4 +1,4 @@
-#include <types.h>
+#include <stdint.h>
 #include "e820.h"
 #include "kprintf.h"
 

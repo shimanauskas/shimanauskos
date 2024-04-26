@@ -1,4 +1,5 @@
-#include <types.h>
+#include <stddef.h>
+#include <stdint.h>
 #include <heap.h>
 #include "hang.h"
 #include "mm.h"

@@ -1,4 +1,5 @@
-#include <types.h>
+#include <stddef.h>
+#include <stdint.h>
 #include <string.h>
 #include "io.h"
 
