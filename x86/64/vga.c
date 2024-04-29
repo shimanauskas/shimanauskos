@@ -8,12 +8,12 @@
 #define POSITION (WIDTH * y + x)
 #define COLOR 0x700
 
-uint8_t x = 0;
-uint8_t y = 0;
+unsigned int x = 0;
+unsigned int y = 0;
 uint16_t *vga = (uint16_t *)0xB8000;
 
 static void cursor(void){
-	uint16_t pos = POSITION;
+	unsigned int pos = POSITION;
  
 	outb(0x3D4, 0xF);
 	outb(0x3D5, (uint8_t)pos);
@@ -24,7 +24,7 @@ static void cursor(void){
 }
 
 static void newline(void){
-	uint16_t i = WIDTH;
+	unsigned int i = WIDTH;
 
 	x = 0;
 	y++;
@@ -40,7 +40,7 @@ static void newline(void){
 }
 
 void vgaclear(void){
-	uint16_t i = HEIGHT;
+	unsigned int i = HEIGHT;
 
 	while(i--){
 		newline();
