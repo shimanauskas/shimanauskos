@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <heap.h>
 #include "hang.h"
+#include "lapic.h"
 #include "mm.h"
 #include "pit.h"
 #include "vga.h"
@@ -9,8 +10,10 @@
 void kernel(void){
 	vgaclear();
 	initmm();
+	initlapic();
 	initheap();
 	testpit();
+	testlapictimer();
 	testheap();
 	printe820();
 	hang();

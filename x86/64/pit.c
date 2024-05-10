@@ -2,18 +2,18 @@
 #include "cpu.h"
 #include "kprintf.h"
 
-volatile uint64_t ticks = 0;
+uint64_t pitticks;
 
 void intpit(void){
-	ticks++;
+	pitticks++;
 }
 
 void testpit(void){
-	uint64_t tmp = ticks;
+	uint64_t tmp = pitticks;
 
 	kprintf("Testing PIT... ");
 
-	while(tmp == ticks){
+	while(tmp == pitticks){
 		halt();
 	}
 

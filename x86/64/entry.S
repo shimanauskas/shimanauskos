@@ -127,6 +127,12 @@ isr0x28:
 	POPALL
 	iretq
 
+isr0x30:
+	PUSHALL
+	call intlapictimer
+	POPALL
+	iretq
+
 .align 8
 
 idt:
@@ -178,7 +184,8 @@ idt:
 	IDTENTRY isr0x28, INTERRUPT
 	IDTENTRY isr0x28, INTERRUPT
 	IDTENTRY isr0x28, INTERRUPT
+	IDTENTRY isr0x30, INTERRUPT
 
 idtr:
-	.word 0x2FF
+	.word 0x30F
 	.quad idt
