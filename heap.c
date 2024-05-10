@@ -10,8 +10,7 @@
 
 struct chunk{
 	struct chunk *next, *prev;
-	size_t state;
-	size_t size;
+	size_t state, size;
 };
 
 static struct chunk *head;

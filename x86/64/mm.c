@@ -10,10 +10,7 @@
 
 extern char end[];
 
-uint64_t *stack;
-uint64_t *stackbottom;
-uint64_t zeropage;
-uint64_t kbreak;
+uint64_t *stack, *stackbottom, zeropage, kbreak;
 
 uint64_t allocframe(void){
 	stack--;
