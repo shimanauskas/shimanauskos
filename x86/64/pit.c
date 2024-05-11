@@ -1,15 +1,15 @@
-#include <stdint.h>
+#include <stddef.h>
 #include "cpu.h"
 #include "kprintf.h"
 
-uint64_t pitticks;
+size_t pitticks;
 
 void intpit(void){
 	pitticks++;
 }
 
 void testpit(void){
-	uint64_t tmp = pitticks;
+	size_t tmp = pitticks;
 
 	kprintf("Testing PIT... ");
 

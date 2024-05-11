@@ -1,4 +1,4 @@
-#include <stdint.h>
+#include <stddef.h>
 #include "hang.h"
 #include "kprintf.h"
 
@@ -7,7 +7,7 @@ void excdiverr(void){
 	hang();
 }
 
-void excpagefault(uint64_t error){
+void excpagefault(size_t error){
 	kprintf("Exception: page fault, error code: %X\n", error);
 	hang();
 }

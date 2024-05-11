@@ -65,9 +65,9 @@ void vgaputchar(char c){
 	cursor();
 }
 
-void vgaprintu(uint64_t val, uint8_t base){
+void vgaprintu(size_t val, size_t base){
 	char digits[] = "0123456789ABCDEF";
-	uint64_t remainder = val / base;
+	size_t remainder = val / base;
 
 	if(remainder != 0){
 		vgaprintu(remainder, base);

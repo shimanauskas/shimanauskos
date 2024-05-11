@@ -28,17 +28,17 @@ void freeframe(uint64_t frame){
 	stack++;
 }
 
-uint64_t mapzeropage(uint64_t vaddr, uint64_t paddr){
+void *mapzeropage(uint64_t vaddr, uint64_t paddr){
 	uint64_t *pml1 = (uint64_t *)0xFFFFFF8000000000;
 	uint64_t pml1index = (vaddr & 0xFFFFFFFFFFFF) >> 12;
 
 	pml1[pml1index] = paddr | RW | PRESENT;
 	invlpg((void *)vaddr);
 
-	return vaddr;
+	return (void *)vaddr;
 }
 
-uint64_t mappage(uint64_t vaddr, uint64_t paddr, uint16_t flags){
+void *mappage(uint64_t vaddr, uint64_t paddr, uint16_t flags){
 	uint64_t *pml4 = (uint64_t *)0xFFFFFFFFFFFFF000;
 	uint64_t *pml3 = (uint64_t *)0xFFFFFFFFFFE00000;
 	uint64_t *pml2 = (uint64_t *)0xFFFFFFFFC0000000;
@@ -71,7 +71,7 @@ uint64_t mappage(uint64_t vaddr, uint64_t paddr, uint16_t flags){
 
 	pml1[pml1index] = paddr | flags;
 
-	return vaddr;
+	return (void *)vaddr;
 }
 
 void *bumpkbreak(uint64_t size){

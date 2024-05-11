@@ -1,9 +1,9 @@
-#include <stdint.h>
+#include <stddef.h>
 #include <stdarg.h>
 #include "vga.h"
 
 void kprintf(char *fmt, ...){
-	uint64_t i = 0;
+	size_t i = 0;
 	va_list args;
 
 	va_start(args, fmt);
@@ -13,11 +13,11 @@ void kprintf(char *fmt, ...){
 			i++;
 			switch(fmt[i]){
 			case 'u':
-				vgaprintu(va_arg(args, uint64_t), 10);
+				vgaprintu(va_arg(args, size_t), 10);
 				break;
 			case 'X':
 				kprintf("0x");
-				vgaprintu(va_arg(args, uint64_t), 16);
+				vgaprintu(va_arg(args, size_t), 16);
 				break;
 			}
 		}else{

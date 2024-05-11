@@ -1,16 +1,17 @@
+#include <stddef.h>
 #include <stdint.h>
 #include "cpu.h"
 #include "kprintf.h"
 #include "lapic.h"
 #include "mm.h"
 
-extern uint64_t kbreak;
+extern size_t kbreak;
 
 uint32_t *lapic;
-uint64_t lapicticks;
+size_t lapicticks;
 
 void initlapic(void){
-	lapic = (uint32_t *)mappage(kbreak, 0xFEE00000, RW | PRESENT);
+	lapic = mappage(kbreak, 0xFEE00000, RW | PRESENT);
 	lapic[TIMERVECTOR] = 0x30;
 	lapic[TIMERCOUNT] = 0x1000;
 	kbreak += PAGE;
@@ -23,7 +24,7 @@ void intlapictimer(void){
 }
 
 void testlapictimer(void){
-	uint64_t tmp = lapicticks;
+	size_t tmp = lapicticks;
 
 	kprintf("Testing local APIC timer... ");
 
