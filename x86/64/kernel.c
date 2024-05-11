@@ -1,6 +1,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <heap.h>
+#include "e820.h"
 #include "hang.h"
 #include "lapic.h"
 #include "mm.h"
