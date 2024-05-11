@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include <heap.h>
 #include "e820.h"
-#include "hang.h"
+#include "idle.h"
 #include "lapic.h"
 #include "mm.h"
 #include "pit.h"

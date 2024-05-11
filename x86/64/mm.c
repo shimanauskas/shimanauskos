@@ -4,7 +4,7 @@
 #include <string.h>
 #include "cpu.h"
 #include "e820.h"
-#include "hang.h"
+#include "idle.h"
 #include "kprintf.h"
 #include "mm.h"
 

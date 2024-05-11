@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "cpu.h"
+#include "idle.h"
 #include "kprintf.h"
 
 size_t pitticks;

@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "hang.h"
+#include "idle.h"
 #include "kprintf.h"
 
 void excdiverr(void){

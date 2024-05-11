@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
-#include "cpu.h"
+#include "idle.h"
 #include "kprintf.h"
 #include "lapic.h"
 #include "mm.h"
