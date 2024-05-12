@@ -1,7 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <heap.h>
-#include <idle.h>
 #include <lapic.h>
 #include <pit.h>
 #include <vga.h>
@@ -17,5 +16,4 @@ void kernel(void){
 	testlapictimer();
 	testheap();
 	printe820();
-	hang();
 }

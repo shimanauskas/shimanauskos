@@ -78,21 +78,26 @@ _start:
 	sti
 
 	leaq kernel(%rip), %rax
-	jmp *%rax
+	call *%rax
+	jmp hang
 
 isr0x00:
-	jmp excdiverr
+	call excdiverr
+	jmp hang
 
 isr0x01:
-	jmp excdefault
+	call excdefault
+	jmp hang
 
 isr0x08:
 	popq %rdi
-	jmp excdefault
+	call excdefault
+	jmp hang
 
 isr0x0E:
 	popq %rdi
-	jmp excpagefault
+	call excpagefault
+	jmp hang
 
 isr0x20:
 	PUSHALL
