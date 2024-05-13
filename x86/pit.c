@@ -6,7 +6,7 @@
 
 #define DIVIDER 1193
 
-size_t pitticks;
+static size_t pitticks;
 
 void initpit(void){
 	outb(0x43, 0x34);

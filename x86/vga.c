@@ -8,8 +8,8 @@
 #define POSITION (WIDTH * y + x)
 #define COLOR 0x700
 
-unsigned int x, y;
-uint16_t *vga = (uint16_t *)0xB8000;
+static unsigned int x, y;
+static uint16_t *vga = (uint16_t *)0xB8000;
 
 static void cursor(void){
 	unsigned int pos = POSITION;

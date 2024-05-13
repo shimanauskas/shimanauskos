@@ -7,8 +7,8 @@
 
 extern size_t kbreak;
 
-uint32_t *lapic;
-size_t lapicticks;
+static uint32_t *lapic;
+static size_t lapicticks;
 
 void initlapic(void){
 	lapic = mappage(kbreak, 0xFEE00000, RW | PRESENT);

@@ -10,7 +10,8 @@
 
 extern char end[];
 
-uint64_t *stack, *stackbottom, zeropage, kbreak;
+uint64_t kbreak;
+static uint64_t *stack, *stackbottom, zeropage;
 
 uint64_t allocframe(void){
 	stack--;
@@ -28,7 +29,7 @@ void freeframe(uint64_t frame){
 	stack++;
 }
 
-void *mapzeropage(uint64_t vaddr, uint64_t paddr){
+static void *mapzeropage(uint64_t vaddr, uint64_t paddr){
 	uint64_t *pml1 = (uint64_t *)0xFFFFFF8000000000;
 	uint64_t pml1index = (vaddr & 0xFFFFFFFFFFFF) >> 12;
 
