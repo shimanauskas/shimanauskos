@@ -1,6 +1,6 @@
 #include <stdint.h>
+#include <e820.h>
 #include <kprintf.h>
-#include "e820.h"
 
 void printe820(void){
 	struct e820entry *e = (struct e820entry *)E820START;

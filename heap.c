@@ -1,9 +1,9 @@
 #include <stddef.h>
 #include <stdint.h>
+#include <align.h>
 #include <idle.h>
 #include <kprintf.h>
 #include <mm.h>
-#include "align.h"
 
 #define FREE 0
 #define USED 1

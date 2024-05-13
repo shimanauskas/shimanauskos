@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include <stdarg.h>
-#include "vga.h"
+#include <vga.h>
 
 void kprintf(char *fmt, ...){
 	size_t i = 0;

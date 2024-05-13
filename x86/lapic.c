@@ -1,9 +1,9 @@
 #include <stddef.h>
 #include <stdint.h>
+#include <idle.h>
+#include <kprintf.h>
+#include <lapic.h>
 #include <mm.h>
-#include "idle.h"
-#include "kprintf.h"
-#include "lapic.h"
 
 extern size_t kbreak;
 static uint32_t *lapic;
