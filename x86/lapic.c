@@ -5,6 +5,10 @@
 #include <lapic.h>
 #include <mm.h>
 
+#define EOI (0xB0 / 4)
+#define TIMERVECTOR (0x320 / 4)
+#define TIMERCOUNT (0x380 / 4)
+
 extern size_t kbreak;
 static uint32_t *lapic;
 static size_t lapicticks;
