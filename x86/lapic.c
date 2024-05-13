@@ -6,7 +6,6 @@
 #include "lapic.h"
 
 extern size_t kbreak;
-
 static uint32_t *lapic;
 static size_t lapicticks;
 

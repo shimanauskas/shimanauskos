@@ -57,6 +57,7 @@ void vgaputchar(char c){
 	}else{
 		vga[POSITION] = c | COLOR;
 		x++;
+
 		if(x >= WIDTH){
 			newline();
 		}

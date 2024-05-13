@@ -11,6 +11,7 @@ void kprintf(char *fmt, ...){
 	while(fmt[i] != '\0'){
 		if(fmt[i] == '%'){
 			i++;
+
 			switch(fmt[i]){
 			case 'u':
 				vgaprintu(va_arg(args, size_t), 10);
@@ -23,6 +24,7 @@ void kprintf(char *fmt, ...){
 		}else{
 			vgaputchar(fmt[i]);
 		}
+
 		i++;
 	}
 
