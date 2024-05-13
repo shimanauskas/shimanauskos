@@ -3,5 +3,4 @@
 #define TIMERCOUNT (0x380 / 4)
 
 void initlapic(void);
-void intlapictimer(void);
 void testlapictimer(void);
