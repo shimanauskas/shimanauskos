@@ -16,7 +16,7 @@ void initlapic(void){
 	kbreak += PAGE;
 }
 
-void intlapictimer(void){
+void irqlapictimer(void){
 	lapicticks++;
 	lapic[TIMERCOUNT] = 0x1000;
 	lapic[EOI] = 0;

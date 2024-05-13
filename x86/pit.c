@@ -14,7 +14,7 @@ void initpit(void){
 	outb(0x40, (uint8_t)(DIVIDER >> 8));
 }
 
-void intpit(void){
+void irqpit(void){
 	if(pitticks){
 		pitticks--;
 	}

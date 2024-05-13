@@ -13,6 +13,6 @@ void excdefault(void){
 	kprintf("Unhandled exception!\n");
 }
 
-void intdefault(void){
-	kprintf("Unhandled interrupt!\n");
+void irqdefault(void){
+	kprintf("Unhandled interrupt request!\n");
 }

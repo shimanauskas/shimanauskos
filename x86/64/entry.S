@@ -101,7 +101,7 @@ isr0x0E:
 
 isr0x20:
 	PUSHALL
-	call intpit
+	call irqpit
 	movb $0x20, %al
 	outb %al, $0x20
 	POPALL
@@ -117,7 +117,7 @@ isr0x21:
 
 isr0x22:
 	PUSHALL
-	call intdefault
+	call irqdefault
 	movb $0x20, %al
 	outb %al, $0x20
 	POPALL
@@ -125,7 +125,7 @@ isr0x22:
 
 isr0x28:
 	PUSHALL
-	call intdefault
+	call irqdefault
 	movb $0x20, %al
 	outb %al, $0xA0
 	outb %al, $0x20
@@ -134,7 +134,7 @@ isr0x28:
 
 isr0x30:
 	PUSHALL
-	call intlapictimer
+	call irqlapictimer
 	POPALL
 	iretq
 
