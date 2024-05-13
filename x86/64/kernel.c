@@ -10,6 +10,7 @@
 void kernel(void){
 	vgaclear();
 	initmm();
+	initpit();
 	initlapic();
 	initheap();
 	testpit();
