@@ -2,12 +2,12 @@
 .set TRAP, 0xF
 
 .macro IDTENTRY isr, type
-	.word (\isr-_start+0xFFFF800000000000)&0xFFFF
+	.word (\isr - _start + 0xFFFF800000000000) & 0xFFFF
 	.word 8
 	.byte 0
-	.byte 0x80+\type
-	.word ((\isr-_start+0xFFFF800000000000)>>0x10)&0xFFFF
-	.quad (\isr-_start+0xFFFF800000000000)>>0x20
+	.byte 0x80 + \type
+	.word ((\isr - _start + 0xFFFF800000000000) >> 0x10) & 0xFFFF
+	.quad (\isr - _start + 0xFFFF800000000000) >> 0x20
 .endm
 
 .macro PUSHALL
