@@ -12,6 +12,46 @@ extern char end[];
 uint64_t kbreak;
 static uint64_t *stack, *stackbottom, zeropage;
 
+void initmm(void){
+	struct e820entry *e = (struct e820entry *)E820START;
+	uint64_t frame;
+
+	kbreak = (uint64_t)end;
+	zeropage = kbreak;
+	kbreak += PAGE;
+	stackbottom = (uint64_t *)kbreak;
+	stack = stackbottom;
+
+	while(e->type){
+		if(e->type == 1 && e->start < 0x100000){
+			e->type = 2;
+		}
+
+		e++;
+	}
+
+	e = (struct e820entry *)E820START;
+
+	while(e->type){
+		if(e->type == 1){
+			frame = e->start;
+
+			while(frame < e->start + e->size){
+				if(stack >= (uint64_t *)kbreak){
+					mappage(kbreak, frame, RW | PRESENT);
+					kbreak += PAGE;
+				}else{
+					freeframe(frame);
+				}
+
+				frame += PAGE;
+			}
+		}
+
+		e++;
+	}
+}
+
 uint64_t allocframe(void){
 	stack--;
 
@@ -87,44 +127,4 @@ void *bumpkbreak(uint64_t size){
 	kbreak += size;
 
 	return ret;
-}
-
-void initmm(void){
-	struct e820entry *e = (struct e820entry *)E820START;
-	uint64_t frame;
-
-	kbreak = (uint64_t)end;
-	zeropage = kbreak;
-	kbreak += PAGE;
-	stackbottom = (uint64_t *)kbreak;
-	stack = stackbottom;
-
-	while(e->type){
-		if(e->type == 1 && e->start < 0x100000){
-			e->type = 2;
-		}
-
-		e++;
-	}
-
-	e = (struct e820entry *)E820START;
-
-	while(e->type){
-		if(e->type == 1){
-			frame = e->start;
-
-			while(frame < e->start + e->size){
-				if(stack >= (uint64_t *)kbreak){
-					mappage(kbreak, frame, RW | PRESENT);
-					kbreak += PAGE;
-				}else{
-					freeframe(frame);
-				}
-
-				frame += PAGE;
-			}
-		}
-
-		e++;
-	}
 }
