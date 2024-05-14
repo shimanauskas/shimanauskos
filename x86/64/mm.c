@@ -98,7 +98,7 @@ void initmm(void){
 	kbreak += PAGE;
 	stackbottom = (uint64_t *)kbreak;
 	stack = stackbottom;
-	
+
 	while(e->type){
 		if(e->type == 1 && e->start < 0x100000){
 			e->type = 2;
