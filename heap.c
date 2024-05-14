@@ -4,6 +4,7 @@
 #include <idle.h>
 #include <kprintf.h>
 #include <mm.h>
+#include <string.h>
 
 #define FREE 0
 #define USED 1
@@ -17,10 +18,7 @@ static struct chunk *head;
 
 void initheap(void){
 	head = (struct chunk *)bumpkbreak(sizeof(struct chunk));
-	head->next = 0;
-	head->prev = 0;
-	head->state = FREE;
-	head->size = 0;
+	memset(head, 0, sizeof(struct chunk));
 }
 
 void *kmalloc(size_t size){
