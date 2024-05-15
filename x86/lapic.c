@@ -4,36 +4,45 @@
 #include <kprintf.h>
 #include <lapic.h>
 #include <mm.h>
+#include <pit.h>
 
-#define TIMERVECTOR (0x320 / 4)
-#define TIMERCOUNT (0x380 / 4)
+#define VECTOR (0x320 / 4)
+#define INITIALCOUNT (0x380 / 4)
+#define CURRENTCOUNT (0x390 / 4)
 #define EOI (0xB0 / 4)
 
 extern size_t kbreak;
 static uint32_t *lapic;
-static size_t lapicticks;
+static size_t lapicticks, ticksper1ms;
 
 void initlapic(void){
 	lapic = mappage(kbreak, 0xFEE00000, RW | PRESENT);
-	lapic[TIMERVECTOR] = 0x30;
-	lapic[TIMERCOUNT] = 0x1000;
 	kbreak += PAGE;
+	lapic[VECTOR] = 0x30;
+	lapic[INITIALCOUNT] = 0xFFFFFFFF;
+	pitsleep(1);
+	ticksper1ms = 0xFFFFFFFF - lapic[CURRENTCOUNT];
 }
 
 void irqlapictimer(void){
-	lapicticks++;
-	lapic[TIMERCOUNT] = 0x1000;
+	if(lapicticks){
+		lapicticks = 0;
+	}
+
 	lapic[EOI] = 0;
 }
 
-void testlapictimer(void){
-	size_t tmp = lapicticks;
+void lapicsleep(size_t ms){
+	lapic[INITIALCOUNT] = ms * ticksper1ms;
+	lapicticks = 1;
 
-	kprintf("Testing local APIC timer... ");
-
-	while(tmp == lapicticks){
+	while(lapicticks){
 		halt();
 	}
+}
 
+void testlapictimer(void){
+	kprintf("Testing local APIC timer... ");
+	lapicsleep(1);
 	kprintf("OK\n");
 }
