@@ -90,7 +90,7 @@ isr0x01:
 	jmp hang
 
 isr0x08:
-	popq %rdi
+	addq $8, %rsp
 	call excdefault
 	jmp hang
 
