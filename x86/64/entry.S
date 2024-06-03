@@ -132,6 +132,24 @@ isr0x28:
 	POPALL
 	iretq
 
+isr0x2E:
+	PUSHALL
+	call irqataprimary
+	movb $0x20, %al
+	outb %al, $0xA0
+	outb %al, $0x20
+	POPALL
+	iretq
+
+isr0x2F:
+	PUSHALL
+	call irqatasecondary
+	movb $0x20, %al
+	outb %al, $0xA0
+	outb %al, $0x20
+	POPALL
+	iretq
+
 isr0x30:
 	PUSHALL
 	call irqlapictimer
@@ -187,8 +205,8 @@ idt:
 	IDTENTRY isr0x28, INTERRUPT
 	IDTENTRY isr0x28, INTERRUPT
 	IDTENTRY isr0x28, INTERRUPT
-	IDTENTRY isr0x28, INTERRUPT
-	IDTENTRY isr0x28, INTERRUPT
+	IDTENTRY isr0x2E, INTERRUPT
+	IDTENTRY isr0x2F, INTERRUPT
 	IDTENTRY isr0x30, INTERRUPT
 
 idtr:

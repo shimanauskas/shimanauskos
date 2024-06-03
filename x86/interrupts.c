@@ -16,3 +16,11 @@ void excdefault(void){
 void irqdefault(void){
 	kprintf("Unhandled interrupt request!\n");
 }
+
+void irqataprimary(void){
+	kprintf("Primary ATA hard disk interrupt request!\n");
+}
+
+void irqatasecondary(void){
+	kprintf("Secondary ATA hard disk interrupt request!\n");
+}
