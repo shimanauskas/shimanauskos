@@ -10,17 +10,17 @@ void excpagefault(size_t error){
 }
 
 void excdefault(void){
-	kprintf("Unhandled exception!\n");
+	kprintf("Unhandled exception\n");
 }
 
 void irqdefault(void){
-	kprintf("Unhandled interrupt request!\n");
+	kprintf("Unhandled interrupt\n");
 }
 
 void irqataprimary(void){
-	kprintf("Primary ATA hard disk interrupt request!\n");
+	kprintf("Primary ATA hard disk interrupt\n");
 }
 
 void irqatasecondary(void){
-	kprintf("Secondary ATA hard disk interrupt request!\n");
+	kprintf("Secondary ATA hard disk interrupt\n");
 }
