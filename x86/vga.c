@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
-#include <io.h>
+#include <asm.h>
 #include <string.h>
 
 #define WIDTH 80

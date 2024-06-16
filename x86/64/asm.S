@@ -47,6 +47,10 @@
 .endm
 
 .global _start
+.global hang
+.global halt
+.global invlpg
+.global outb
 
 .code64
 
@@ -79,7 +83,24 @@ _start:
 
 	leaq kernel(%rip), %rax
 	call *%rax
+
+hang:
+	hlt
 	jmp hang
+
+halt:
+	hlt
+	ret
+
+invlpg:
+	invlpg (%rdi)
+	ret
+
+outb:
+	movw %di, %dx
+	movb %sil, %al
+	outb %al, %dx
+	ret
 
 isr0x00:
 	call excdiverr

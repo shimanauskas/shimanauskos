@@ -1,9 +1,8 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <align.h>
-#include <cpu.h>
+#include <asm.h>
 #include <e820.h>
-#include <idle.h>
 #include <kprintf.h>
 #include <mm.h>
 #include <string.h>

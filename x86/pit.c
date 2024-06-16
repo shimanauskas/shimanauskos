@@ -1,7 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
-#include <idle.h>
-#include <io.h>
+#include <asm.h>
 #include <kprintf.h>
 
 #define DIVIDER 1193

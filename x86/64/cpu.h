@@ -1,1 +1,0 @@
-void invlpg(void* vaddr);

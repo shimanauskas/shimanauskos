@@ -1,7 +1,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <align.h>
-#include <idle.h>
+#include <asm.h>
 #include <kprintf.h>
 #include <mm.h>
 #include <string.h>
