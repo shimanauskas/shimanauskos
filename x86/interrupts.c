@@ -13,8 +13,8 @@ void excdefault(void){
 	kprintf("Unhandled exception\n");
 }
 
-void irqdefault(void){
-	kprintf("Unhandled interrupt\n");
+void irqdefault(size_t num){
+	kprintf("Unhandled interrupt %X\n", num);
 }
 
 void irqataprimary(void){
