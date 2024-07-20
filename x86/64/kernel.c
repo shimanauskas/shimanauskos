@@ -1,6 +1,5 @@
 #include <stddef.h>
 #include <stdint.h>
-#include <e820.h>
 #include <heap.h>
 #include <lapic.h>
 #include <mm.h>

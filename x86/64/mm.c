@@ -2,7 +2,6 @@
 #include <stdint.h>
 #include <align.h>
 #include <asm.h>
-#include <e820.h>
 #include <kprintf.h>
 #include <mm.h>
 #include <string.h>
@@ -124,4 +123,15 @@ void *bumpkbreak(uint64_t size){
 	kbreak += size;
 
 	return ret;
+}
+
+void printe820(void){
+	struct e820entry *e = (struct e820entry *)E820START;
+
+	kprintf("E820 map:\n");
+
+	while(e->type){
+		kprintf("%X %X %u %u\n", e->start, e->size, e->type, e->acpi);
+		e++;
+	}
 }
