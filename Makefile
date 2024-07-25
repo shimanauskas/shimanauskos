@@ -24,8 +24,8 @@ x86/64/disk: x86/64/mbr x86/64/kernel
 x86/64/mbr: x86/64/mbr.o
 	$(LD) -o x86/64/mbr --oformat binary -Ttext 0x7C00 x86/64/mbr.o
 
-$(ARCH)/kernel: $(OBJ)
-	$(LD) -o $(ARCH)/kernel --oformat binary -T $(ARCH)/kernel.ld $(OBJ)
+x86/64/kernel: $(OBJ)
+	$(LD) -o x86/64/kernel --oformat binary -T x86/64/kernel.ld $(OBJ)
 
 %.o: %.c
 	$(CC) -c -o $*.o $(CFLAGS) $*.c
