@@ -1,5 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
+#include <acpi.h>
 #include <heap.h>
 #include <lapic.h>
 #include <mm.h>
@@ -15,5 +16,6 @@ void kernel(void){
 	testpit();
 	testlapictimer();
 	testheap();
+	findrsdp();
 	printe820();
 }
