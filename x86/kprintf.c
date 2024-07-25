@@ -2,7 +2,7 @@
 #include <stdarg.h>
 #include <vga.h>
 
-void kprintf(char *fmt, ...){
+void kprintf(const char *fmt, ...){
 	size_t i = 0;
 	va_list args;
 
