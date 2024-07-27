@@ -6,6 +6,13 @@
 #include <mm.h>
 #include <string.h>
 
+#define E820START 0x500
+
+struct e820entry{
+	uint64_t start, size;
+	uint32_t type, acpi;
+};
+
 extern char end[];
 uint64_t kbreak;
 static uint64_t *stack, *stackbottom, zeropage;
