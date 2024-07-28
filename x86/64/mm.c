@@ -7,6 +7,8 @@
 #include <string.h>
 
 #define E820START 0x500
+#define USABLE 1
+#define RESERVED 2
 
 struct E820entry{
 	uint64_t start, size;
@@ -28,8 +30,8 @@ void initmm(void){
 	stack = stackbottom;
 
 	while(entry->type){
-		if(entry->type == 1 && entry->start < 0x100000){
-			entry->type = 2;
+		if(entry->type == USABLE && entry->start < 0x100000){
+			entry->type = RESERVED;
 		}
 
 		entry++;
@@ -38,7 +40,7 @@ void initmm(void){
 	entry = (struct E820entry *)E820START;
 
 	while(entry->type){
-		if(entry->type == 1){
+		if(entry->type == USABLE){
 			frame = entry->start;
 
 			while(frame < entry->start + entry->size){
