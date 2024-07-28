@@ -20,19 +20,18 @@ struct xsdp{
 };
 
 static uint8_t checksum(const void *src, size_t n){
-	size_t i = 0;
 	uint8_t sum = 0;
 	uint8_t *s = (uint8_t *)src;
 
-	while(i < n){
-		sum += s[i];
-		i++;
+	while(n){
+		n--;
+		sum += s[n];
 	}
 
 	return sum;
 }
 
-static void *scanrsdp(void *start, void *end){
+static void *scanrsdp(const void *start, const void *end){
 	char *s = (char *)start;
 	char *e = (char *)end;
 	struct rsdp *rsdp;
