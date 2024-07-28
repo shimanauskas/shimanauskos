@@ -8,7 +8,7 @@
 
 #define E820START 0x500
 
-struct e820entry{
+struct E820entry{
 	uint64_t start, size;
 	uint32_t type, acpi;
 };
@@ -18,7 +18,7 @@ uint64_t kbreak;
 static uint64_t *stack, *stackbottom, zeropage;
 
 void initmm(void){
-	struct e820entry *e = (struct e820entry *)E820START;
+	struct E820entry *e = (struct E820entry *)E820START;
 	uint64_t frame;
 
 	kbreak = (uint64_t)end;
@@ -35,7 +35,7 @@ void initmm(void){
 		e++;
 	}
 
-	e = (struct e820entry *)E820START;
+	e = (struct E820entry *)E820START;
 
 	while(e->type){
 		if(e->type == 1){
@@ -132,8 +132,8 @@ void *bumpkbreak(uint64_t size){
 	return ret;
 }
 
-void printe820(void){
-	struct e820entry *e = (struct e820entry *)E820START;
+void printE820(void){
+	struct E820entry *e = (struct E820entry *)E820START;
 
 	kprintf("E820 map:\n");
 
