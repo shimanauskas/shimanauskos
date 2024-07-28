@@ -92,17 +92,14 @@ void testheap(void){
 	void *ptr[4];
 
 	kprintf("Testing heap... ");
-
 	ptr[0] = kmalloc(0x10000);
 	ptr[1] = kmalloc(0x10000);
 	ptr[2] = kmalloc(0x10000);
 	ptr[3] = kmalloc(0x10000);
-
 	kfree(ptr[0]);
 	kfree(ptr[2]);
 	kfree(ptr[1]);
 	kfree(ptr[3]);
-
 	ptr[1] = kmalloc(0x80000);
 
 	if(ptr[0] != ptr[1]){
@@ -110,6 +107,5 @@ void testheap(void){
 	}
 
 	kfree(ptr[1]);
-
 	kprintf("OK\n");
 }

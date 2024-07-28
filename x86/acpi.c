@@ -25,7 +25,7 @@ uint8_t rsdpsum(void *ptr){
 }
 
 void findrsdp(void){
-	char *ptr = (char *)((size_t)*(uint16_t *)0x40E << 4);
+	char *ptr = (char *)((size_t) *(uint16_t *)0x40E << 4);
 	char *ptrlimit = ptr + 0x400;
 	struct rsdp *rsdp;
 

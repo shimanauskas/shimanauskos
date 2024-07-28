@@ -18,7 +18,6 @@ static void cursor(void){
 	outb(0x3D5, (uint8_t)pos);
 	outb(0x3D4, 0xE);
 	outb(0x3D5, (uint8_t)(pos >> 8));
-
 	vga[pos] = COLOR;
 }
 
