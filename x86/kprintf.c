@@ -3,12 +3,12 @@
 #include <vga.h>
 
 void kprintf(const char *fmt, ...){
-	size_t i = 0;
 	va_list args;
+	size_t i = 0;
 
 	va_start(args, fmt);
 
-	while(fmt[i] != '\0'){
+	while(fmt[i]){
 		if(fmt[i] == '%'){
 			i++;
 
