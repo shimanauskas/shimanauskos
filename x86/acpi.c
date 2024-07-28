@@ -11,13 +11,13 @@ struct rsdp{
 	uint32_t rsdtaddr;
 };
 
-uint8_t rsdpsum(void *ptr){
+uint8_t rsdpsum(const void *rsdp){
 	size_t i = 0;
 	uint8_t sum = 0;
-	uint8_t *p = (uint8_t *)ptr;
+	uint8_t *ptr = (uint8_t *)rsdp;
 
 	while(i < sizeof(struct rsdp)){
-		sum += p[i];
+		sum += ptr[i];
 		i++;
 	}
 
