@@ -1,1 +1,1 @@
-void findrsdp(void);
+void printacpi(void);

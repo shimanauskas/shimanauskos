@@ -16,6 +16,6 @@ void kernel(void){
 	testpit();
 	testlapictimer();
 	testheap();
-	findrsdp();
+	printacpi();
 	printE820();
 }
