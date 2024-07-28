@@ -18,7 +18,7 @@ uint64_t kbreak;
 static uint64_t *stack, *stackbottom, zeropage;
 
 void initmm(void){
-	struct E820entry *e = (struct E820entry *)E820START;
+	struct E820entry *entry = (struct E820entry *)E820START;
 	uint64_t frame;
 
 	kbreak = (uint64_t)end;
@@ -27,21 +27,21 @@ void initmm(void){
 	stackbottom = (uint64_t *)kbreak;
 	stack = stackbottom;
 
-	while(e->type){
-		if(e->type == 1 && e->start < 0x100000){
-			e->type = 2;
+	while(entry->type){
+		if(entry->type == 1 && entry->start < 0x100000){
+			entry->type = 2;
 		}
 
-		e++;
+		entry++;
 	}
 
-	e = (struct E820entry *)E820START;
+	entry = (struct E820entry *)E820START;
 
-	while(e->type){
-		if(e->type == 1){
-			frame = e->start;
+	while(entry->type){
+		if(entry->type == 1){
+			frame = entry->start;
 
-			while(frame < e->start + e->size){
+			while(frame < entry->start + entry->size){
 				if(stack >= (uint64_t *)kbreak){
 					mappage(kbreak, frame, RW | PRESENT);
 					kbreak += PAGE;
@@ -53,7 +53,7 @@ void initmm(void){
 			}
 		}
 
-		e++;
+		entry++;
 	}
 }
 
@@ -133,12 +133,12 @@ void *bumpkbreak(uint64_t size){
 }
 
 void printE820(void){
-	struct E820entry *e = (struct E820entry *)E820START;
+	struct E820entry *entry = (struct E820entry *)E820START;
 
 	kprintf("E820 map:\n");
 
-	while(e->type){
-		kprintf("%X %X %u %u\n", e->start, e->size, e->type, e->acpi);
-		e++;
+	while(entry->type){
+		kprintf("%X %X %u\n", entry->start, entry->size, entry->type);
+		entry++;
 	}
 }
