@@ -97,7 +97,7 @@ static struct sdtheader *mapsdt(const void *sdt){
 	paddr = (uint64_t)sdt & ~(PAGE - 1);
 
 	while(vaddr + sizeof(struct sdtheader) > kbreak){
-		mappage(kbreak, paddr, RW | PRESENT);
+		mappage(kbreak, paddr, PRESENT);
 		kbreak += PAGE;
 		paddr += PAGE;
 	}
@@ -105,7 +105,7 @@ static struct sdtheader *mapsdt(const void *sdt){
 	h = (struct sdtheader *)vaddr;
 
 	while(vaddr + h->size > kbreak){
-		mappage(kbreak, paddr, RW | PRESENT);
+		mappage(kbreak, paddr, PRESENT);
 		kbreak += PAGE;
 		paddr += PAGE;
 	}
