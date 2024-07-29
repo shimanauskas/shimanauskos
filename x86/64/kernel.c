@@ -10,12 +10,12 @@
 void kernel(void){
 	vgaclear();
 	initmm();
+	printacpi();
 	initpit();
 	initlapic();
 	initheap();
 	testpit();
 	testlapictimer();
 	testheap();
-	printacpi();
 	printE820();
 }
