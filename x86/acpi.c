@@ -20,7 +20,7 @@ struct xsdp{
 	uint8_t reserved[3];
 };
 
-struct acpisdtheader{
+struct sdtheader{
 	char sig[4];
 	uint32_t size;
 	uint8_t revision;
@@ -89,20 +89,20 @@ static void *findrsdp(void){
 	return 0;
 }
 
-static struct acpisdtheader *mapsdt(void *sdt){
+static struct sdtheader *mapsdt(const void *sdt){
 	uint64_t vaddr, paddr;
-	struct acpisdtheader *h;
+	struct sdtheader *h;
 
 	vaddr = kbreak + ((uint64_t)sdt & (PAGE - 1));
 	paddr = (uint64_t)sdt & ~(PAGE - 1);
 
-	while(vaddr + sizeof(struct acpisdtheader) > kbreak){
+	while(vaddr + sizeof(struct sdtheader) > kbreak){
 		mappage(kbreak, paddr, RW | PRESENT);
 		kbreak += PAGE;
 		paddr += PAGE;
 	}
 
-	h = (struct acpisdtheader *)vaddr;
+	h = (struct sdtheader *)vaddr;
 
 	while(vaddr + h->size > kbreak){
 		mappage(kbreak, paddr, RW | PRESENT);
@@ -110,13 +110,13 @@ static struct acpisdtheader *mapsdt(void *sdt){
 		paddr += PAGE;
 	}
 
-	return (struct acpisdtheader *)vaddr;
+	return (struct sdtheader *)vaddr;
 }
 
 void printacpi(void){
 	struct rsdp *rsdp = findrsdp();
 	struct xsdp *xsdp;
-	struct acpisdtheader *h;
+	struct sdtheader *h;
 
 	if(rsdp){
 		kprintf("RSDP found\n");
