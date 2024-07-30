@@ -90,8 +90,8 @@ static void *findrsdp(void){
 }
 
 static struct sdthead *mapsdt(const struct sdthead *h){
-	uint64_t vaddr = kbreak + ((uint64_t)h & (PAGE - 1));
-	uint64_t paddr = (uint64_t)h & ~(PAGE - 1);
+	size_t vaddr = kbreak + ((size_t)h & (PAGE - 1));
+	size_t paddr = (size_t)h & ~(PAGE - 1);
 
 	while(vaddr + sizeof(struct sdthead) > kbreak){
 		mappage(kbreak, paddr, PRESENT);
