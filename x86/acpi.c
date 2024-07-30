@@ -50,7 +50,7 @@ static void *scanrsdp(const void *start, const void *end){
 	char *s = (char *)start;
 	char *e = (char *)end;
 	struct rsdp *rsdp;
-	uint8_t sum = 0xFF;
+	uint8_t sum;
 
 	while(s < e){
 		rsdp = (struct rsdp *)s;
