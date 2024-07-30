@@ -117,24 +117,50 @@ void printacpi(void){
 	struct rsdp *rsdp = findrsdp();
 	struct xsdp *xsdp;
 	struct sdtheader *h;
+	size_t i;
+	char *tmp;
+	uint32_t *ptr32;
+	size_t *ptr64;
 
 	if(rsdp){
 		kprintf("RSDP found\n");
 
 		if(rsdp->revision == 0){
-			h = mapsdt((void *)(uint64_t)rsdp->rsdt);
+			h = mapsdt((void *)(size_t)rsdp->rsdt);
 
 			if(checksum(h, h->size) == 0){
 				kprintf("RSDT found\n");
+				i = (h->size - sizeof(struct sdtheader)) / 4;
+				tmp = (char *)h + sizeof(struct sdtheader);
+				ptr32 = (uint32_t *)tmp;
+
+				while(i--){
+					h = mapsdt((void *)(size_t)ptr32[i]);
+
+					if(memcmp(h, "APIC", 4) == 0){
+						kprintf("MADT found\n");
+					}
+				}
 			}
 		}
 
 		if(rsdp->revision == 2){
 			xsdp = (struct xsdp *)rsdp;
-			h = mapsdt((void *)xsdp->xsdt);
+			h = mapsdt((void *)(size_t)xsdp->xsdt);
 
 			if(checksum(h, h->size) == 0){
 				kprintf("XSDT found\n");
+				i = (h->size - sizeof(struct sdtheader)) / 8;
+				tmp = (char *)h + sizeof(struct sdtheader);
+				ptr64 = (size_t *)tmp;
+
+				while(i--){
+					h = mapsdt((void *)(size_t)ptr64[i]);
+
+					if(memcmp(h, "APIC", 4) == 0){
+						kprintf("MADT found\n");
+					}
+				}
 			}
 		}
 
