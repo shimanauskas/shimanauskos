@@ -166,7 +166,7 @@ trampoline:
 dap:
 	.byte 16
 	.byte 0
-	.word 24
+	.word 23
 	.word 0
 	.word 0x1000
 	.long 1

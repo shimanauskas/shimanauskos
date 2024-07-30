@@ -113,9 +113,23 @@ static struct sdthead *mapsdt(const void *sdt){
 	return (struct sdthead *)vaddr;
 }
 
-void handlemadt(const struct sdthead *h){
+static void handlemadt(const struct sdthead *h){
+	uint32_t lapic;
+	uint8_t *ptr;
+
 	if(memcmp(h, "APIC", 4) == 0 && checksum(h, h->size) == 0){
 		kprintf("MADT found\n");
+		lapic = *(uint32_t *)((char *)h + sizeof(struct sdthead));
+		kprintf("Local APIC address: %X\n", lapic);
+		ptr = (uint8_t *)h + sizeof(struct sdthead) + 8;
+
+		while(ptr < (uint8_t *)h + h->size){
+			if(*ptr == 0){
+				kprintf("Local APIC ID: %u\n", *(ptr + 3));
+			}
+
+			ptr += *(ptr + 1);
+		}
 	}
 }
 
