@@ -113,6 +113,12 @@ static struct sdtheader *mapsdt(const void *sdt){
 	return (struct sdtheader *)vaddr;
 }
 
+void handlemadt(struct sdtheader *h){
+	if(memcmp(h, "APIC", 4) == 0 && checksum(h, h->size) == 0){
+		kprintf("MADT found\n");
+	}
+}
+
 void printacpi(void){
 	struct rsdp *rsdp = findrsdp();
 	struct xsdp *xsdp;
@@ -136,10 +142,7 @@ void printacpi(void){
 
 				while(i--){
 					h = mapsdt((void *)(size_t)ptr32[i]);
-
-					if(memcmp(h, "APIC", 4) == 0){
-						kprintf("MADT found\n");
-					}
+					handlemadt(h);
 				}
 			}
 		}
@@ -156,10 +159,7 @@ void printacpi(void){
 
 				while(i--){
 					h = mapsdt((void *)(size_t)ptr64[i]);
-
-					if(memcmp(h, "APIC", 4) == 0){
-						kprintf("MADT found\n");
-					}
+					handlemadt(h);
 				}
 			}
 		}
