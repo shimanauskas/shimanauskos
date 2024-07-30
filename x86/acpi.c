@@ -50,6 +50,7 @@ static void *scanrsdp(const void *start, const void *end){
 	char *s = (char *)start;
 	char *e = (char *)end;
 	struct rsdp *rsdp;
+	struct xsdp *xsdp;
 	uint8_t sum;
 
 	while(s < e){
@@ -59,7 +60,8 @@ static void *scanrsdp(const void *start, const void *end){
 			sum = checksum(rsdp, sizeof(struct rsdp));
 
 			if(rsdp->revision == 2){
-				sum += checksum(rsdp, sizeof(struct xsdp));
+				xsdp = (struct xsdp *)rsdp;
+				sum += checksum(xsdp, sizeof(struct xsdp));
 			}
 
 			if(sum == 0){
