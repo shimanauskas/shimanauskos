@@ -20,7 +20,7 @@ struct xsdp{
 	uint8_t reserved[3];
 };
 
-struct sdtheader{
+struct sdthead{
 	char sig[4];
 	uint32_t size;
 	uint8_t revision;
@@ -89,20 +89,20 @@ static void *findrsdp(void){
 	return 0;
 }
 
-static struct sdtheader *mapsdt(const void *sdt){
+static struct sdthead *mapsdt(const void *sdt){
 	uint64_t vaddr, paddr;
-	struct sdtheader *h;
+	struct sdthead *h;
 
 	vaddr = kbreak + ((uint64_t)sdt & (PAGE - 1));
 	paddr = (uint64_t)sdt & ~(PAGE - 1);
 
-	while(vaddr + sizeof(struct sdtheader) > kbreak){
+	while(vaddr + sizeof(struct sdthead) > kbreak){
 		mappage(kbreak, paddr, PRESENT);
 		kbreak += PAGE;
 		paddr += PAGE;
 	}
 
-	h = (struct sdtheader *)vaddr;
+	h = (struct sdthead *)vaddr;
 
 	while(vaddr + h->size > kbreak){
 		mappage(kbreak, paddr, PRESENT);
@@ -110,10 +110,10 @@ static struct sdtheader *mapsdt(const void *sdt){
 		paddr += PAGE;
 	}
 
-	return (struct sdtheader *)vaddr;
+	return (struct sdthead *)vaddr;
 }
 
-void handlemadt(struct sdtheader *h){
+void handlemadt(const struct sdthead *h){
 	if(memcmp(h, "APIC", 4) == 0 && checksum(h, h->size) == 0){
 		kprintf("MADT found\n");
 	}
@@ -122,7 +122,7 @@ void handlemadt(struct sdtheader *h){
 void printacpi(void){
 	struct rsdp *rsdp = findrsdp();
 	struct xsdp *xsdp;
-	struct sdtheader *h;
+	struct sdthead *h;
 	size_t i;
 	char *tmp;
 	uint32_t *ptr32;
@@ -136,8 +136,8 @@ void printacpi(void){
 
 			if(checksum(h, h->size) == 0){
 				kprintf("RSDT found\n");
-				i = (h->size - sizeof(struct sdtheader)) / 4;
-				tmp = (char *)h + sizeof(struct sdtheader);
+				i = (h->size - sizeof(struct sdthead)) / 4;
+				tmp = (char *)h + sizeof(struct sdthead);
 				ptr32 = (uint32_t *)tmp;
 
 				while(i--){
@@ -153,8 +153,8 @@ void printacpi(void){
 
 			if(checksum(h, h->size) == 0){
 				kprintf("XSDT found\n");
-				i = (h->size - sizeof(struct sdtheader)) / 8;
-				tmp = (char *)h + sizeof(struct sdtheader);
+				i = (h->size - sizeof(struct sdthead)) / 8;
+				tmp = (char *)h + sizeof(struct sdthead);
 				ptr64 = (size_t *)tmp;
 
 				while(i--){
