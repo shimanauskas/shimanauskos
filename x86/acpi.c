@@ -16,11 +16,11 @@ struct xsdp{
 	struct rsdp rsdp;
 	uint32_t size;
 	uint64_t xsdt;
-	uint8_t extsum;
+	uint8_t sum;
 	uint8_t reserved[3];
 };
 
-struct sdthead{
+struct sdth{
 	char sig[4];
 	uint32_t size;
 	uint8_t revision;
@@ -91,17 +91,17 @@ static void *findrsdp(void){
 	return 0;
 }
 
-static struct sdthead *mapsdt(const struct sdthead *h){
+static struct sdth *mapsdt(const struct sdth *h){
 	size_t vaddr = kbreak + ((size_t)h & (PAGE - 1));
 	size_t paddr = (size_t)h & ~(PAGE - 1);
 
-	while(vaddr + sizeof(struct sdthead) > kbreak){
+	while(vaddr + sizeof(struct sdth) > kbreak){
 		mappage(kbreak, paddr, PRESENT);
 		kbreak += PAGE;
 		paddr += PAGE;
 	}
 
-	h = (struct sdthead *)vaddr;
+	h = (struct sdth *)vaddr;
 
 	while(vaddr + h->size > kbreak){
 		mappage(kbreak, paddr, PRESENT);
@@ -109,18 +109,18 @@ static struct sdthead *mapsdt(const struct sdthead *h){
 		paddr += PAGE;
 	}
 
-	return (struct sdthead *)vaddr;
+	return (struct sdth *)vaddr;
 }
 
-static void handlemadt(const struct sdthead *h){
+static void handlemadt(const struct sdth *h){
 	uint32_t lapic;
 	uint8_t *ptr;
 
 	if(memcmp(h, "APIC", 4) == 0 && checksum(h, h->size) == 0){
 		kprintf("MADT found\n");
-		lapic = *(uint32_t *)((char *)h + sizeof(struct sdthead));
+		lapic = *(uint32_t *)((char *)h + sizeof(struct sdth));
 		kprintf("Local APIC address: %X\n", lapic);
-		ptr = (uint8_t *)h + sizeof(struct sdthead) + 8;
+		ptr = (uint8_t *)h + sizeof(struct sdth) + 8;
 
 		while(ptr < (uint8_t *)h + h->size){
 			if(*ptr == 0){
@@ -135,7 +135,7 @@ static void handlemadt(const struct sdthead *h){
 void printacpi(void){
 	struct rsdp *rsdp = findrsdp();
 	struct xsdp *xsdp;
-	struct sdthead *h;
+	struct sdth *h;
 	size_t i;
 	char *tmp;
 	uint32_t *ptr32;
@@ -149,8 +149,8 @@ void printacpi(void){
 
 			if(checksum(h, h->size) == 0){
 				kprintf("RSDT found\n");
-				i = (h->size - sizeof(struct sdthead)) / 4;
-				tmp = (char *)h + sizeof(struct sdthead);
+				i = (h->size - sizeof(struct sdth)) / 4;
+				tmp = (char *)h + sizeof(struct sdth);
 				ptr32 = (uint32_t *)tmp;
 
 				while(i--){
@@ -166,8 +166,8 @@ void printacpi(void){
 
 			if(checksum(h, h->size) == 0){
 				kprintf("XSDT found\n");
-				i = (h->size - sizeof(struct sdthead)) / 8;
-				tmp = (char *)h + sizeof(struct sdthead);
+				i = (h->size - sizeof(struct sdth)) / 8;
+				tmp = (char *)h + sizeof(struct sdth);
 				ptr64 = (size_t *)tmp;
 
 				while(i--){
