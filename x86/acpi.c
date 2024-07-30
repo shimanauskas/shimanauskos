@@ -32,7 +32,7 @@ struct sdthead{
 	uint32_t creatorrevision;
 };
 
-extern uint64_t kbreak;
+extern size_t kbreak;
 
 static uint8_t checksum(const void *src, size_t n){
 	uint8_t sum = 0;
