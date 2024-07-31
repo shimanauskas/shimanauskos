@@ -132,49 +132,50 @@ static void handlemadt(const struct sdth *h){
 	}
 }
 
+static void handlersdt(const struct sdth *h){
+	size_t i;
+	uint32_t *ptr;
+
+	if(checksum(h, h->size) == 0){
+		kprintf("RSDT found\n");
+		i = (h->size - sizeof(struct sdth)) / 4;
+		ptr = (uint32_t *)(h + 1);
+
+		while(i--){
+			handlemadt(mapsdt((void *)(size_t)ptr[i]));
+		}
+	}
+}
+
+static void handlexsdt(const struct sdth *h){
+	size_t i;
+	size_t *ptr;
+
+	if(checksum(h, h->size) == 0){
+		kprintf("XSDT found\n");
+		i = (h->size - sizeof(struct sdth)) / 8;
+		ptr = (size_t *)(h + 1);
+
+		while(i--){
+			handlemadt(mapsdt((void *)(size_t)ptr[i]));
+		}
+	}
+}
+
 void printacpi(void){
 	struct rsdp *rsdp = findrsdp();
 	struct xsdp *xsdp;
-	struct sdth *h;
-	size_t i;
-	char *tmp;
-	uint32_t *ptr32;
-	size_t *ptr64;
 
 	if(rsdp){
 		kprintf("RSDP found\n");
 
 		if(rsdp->revision == 0){
-			h = mapsdt((void *)(size_t)rsdp->rsdt);
-
-			if(checksum(h, h->size) == 0){
-				kprintf("RSDT found\n");
-				i = (h->size - sizeof(struct sdth)) / 4;
-				tmp = (char *)h + sizeof(struct sdth);
-				ptr32 = (uint32_t *)tmp;
-
-				while(i--){
-					h = mapsdt((void *)(size_t)ptr32[i]);
-					handlemadt(h);
-				}
-			}
+			handlersdt(mapsdt((void *)(size_t)rsdp->rsdt));
 		}
 
 		if(rsdp->revision == 2){
 			xsdp = (struct xsdp *)rsdp;
-			h = mapsdt((void *)(size_t)xsdp->xsdt);
-
-			if(checksum(h, h->size) == 0){
-				kprintf("XSDT found\n");
-				i = (h->size - sizeof(struct sdth)) / 8;
-				tmp = (char *)h + sizeof(struct sdth);
-				ptr64 = (size_t *)tmp;
-
-				while(i--){
-					h = mapsdt((void *)(size_t)ptr64[i]);
-					handlemadt(h);
-				}
-			}
+			handlexsdt(mapsdt((void *)(size_t)xsdp->xsdt));
 		}
 
 		return;
