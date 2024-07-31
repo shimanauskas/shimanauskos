@@ -91,7 +91,7 @@ static void *findrsdp(void){
 	return 0;
 }
 
-static struct sdth *mapsdt(const struct sdth *h){
+static void *mapsdt(const struct sdth *h){
 	size_t vaddr = kbreak + ((size_t)h & (PAGE - 1));
 	size_t paddr = (size_t)h & ~(PAGE - 1);
 
