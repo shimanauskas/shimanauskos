@@ -118,9 +118,9 @@ static void handlemadt(const struct sdth *h){
 
 	if(memcmp(h, "APIC", 4) == 0 && checksum(h, h->size) == 0){
 		kprintf("MADT found\n");
-		lapic = *(uint32_t *)((char *)h + sizeof(struct sdth));
+		lapic = *(uint32_t *)(h + 1);
 		kprintf("Local APIC address: %X\n", lapic);
-		ptr = (uint8_t *)h + sizeof(struct sdth) + 8;
+		ptr = (uint8_t *)(h + 1) + 8;
 
 		while(ptr < (uint8_t *)h + h->size){
 			if(*ptr == 0){
