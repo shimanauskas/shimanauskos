@@ -15,6 +15,7 @@ struct E820entry{
 	uint32_t type, acpi;
 };
 
+extern char bss[];
 uint64_t kbreak = (uint64_t)0xFFFF800000020000;
 static uint64_t *stack, *stackbottom, zeropage;
 
@@ -22,6 +23,7 @@ void initmm(void){
 	struct E820entry *entry = (struct E820entry *)E820START;
 	uint64_t frame;
 
+	memset(bss, 0, kbreak - (uint64_t)bss);
 	zeropage = kbreak;
 	kbreak += PAGE;
 	stackbottom = (uint64_t *)kbreak;
