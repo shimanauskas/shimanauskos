@@ -18,6 +18,4 @@ SECTIONS{
 	.bss : {
 		*(.bss)
 	}
-
-	end = ALIGN(0x1000);
 }

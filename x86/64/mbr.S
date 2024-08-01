@@ -94,10 +94,7 @@ a20waitin:
 	movw $0xE000, %di
 	movw $0xF003, (%di)
 
-	movw $dap, %si
-	movw 2(%si), %cx
-	addw $7, %cx
-	shrw $3, %cx
+	movw $0x20, %cx
 	movw $0xF000, %di
 	movl $0x10003, %eax
 

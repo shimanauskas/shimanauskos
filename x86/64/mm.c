@@ -15,15 +15,13 @@ struct E820entry{
 	uint32_t type, acpi;
 };
 
-extern char end[];
-uint64_t kbreak;
+uint64_t kbreak = (uint64_t)0xFFFF800000020000;
 static uint64_t *stack, *stackbottom, zeropage;
 
 void initmm(void){
 	struct E820entry *entry = (struct E820entry *)E820START;
 	uint64_t frame;
 
-	kbreak = (uint64_t)end;
 	zeropage = kbreak;
 	kbreak += PAGE;
 	stackbottom = (uint64_t *)kbreak;
