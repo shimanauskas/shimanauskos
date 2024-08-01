@@ -60,8 +60,8 @@ a20waitin:
 	jnz 0b
 
 	xorl %eax, %eax
-	movl $12, %ecx
-	stosl
+	movl $6, %ecx
+	rep stosl
 
 	movw $0x9000, %di
 	movl $0x1C00, %ecx
