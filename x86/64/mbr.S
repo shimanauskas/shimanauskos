@@ -70,6 +70,7 @@ a20waitin:
 
 	movw $0x9FF8, %di
 	movw $0x9003, (%di)
+
 	movw $0x9000, %di
 	movw $0xA003, (%di)
 	movw $0xA000, %di
