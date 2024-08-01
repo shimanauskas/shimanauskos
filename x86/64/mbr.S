@@ -80,12 +80,7 @@ a20waitin:
 	movl $3, %eax
 	movw $0x100, %cx
 	movw $0xC000, %di
-
-0:
-	movl %eax, (%di)
-	addl $0x1000, %eax
-	addw $8, %di
-	loop 0b
+	call map
 
 	movw $0x9800, %di
 	movw $0xD003, (%di)
@@ -97,12 +92,7 @@ a20waitin:
 	movl $0x10003, %eax
 	movw $0x20, %cx
 	movw $0xF000, %di
-
-0:
-	movl %eax, (%di)
-	addl $0x1000, %eax
-	addw $8, %di
-	loop 0b
+	call map
 
 	movl $0xA0, %eax
 	movl %eax, %cr4
@@ -143,6 +133,13 @@ a20waitout:
 	inb $0x64, %al
 	testb $2, %al
 	jnz a20waitout
+	ret
+
+map:
+	movl %eax, (%di)
+	addl $0x1000, %eax
+	addw $8, %di
+	loop map
 	ret
 
 .code64
