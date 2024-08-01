@@ -5,9 +5,14 @@
 #include <lapic.h>
 #include <mm.h>
 #include <pit.h>
+#include <string.h>
 #include <vga.h>
 
+extern char bss[];
+extern size_t kbreak;
+
 void kernel(void){
+	memset(bss, 0, kbreak - (size_t)bss);
 	vgaclear();
 	initmm();
 	printacpi();
