@@ -51,7 +51,7 @@ a20waitin:
 
 0:
 	movl $0xE820, %eax
-	movl $24, %ecx
+	movw $24, %cx
 	movl $0x534D4150, %edx
 	movl $1, 20(%di)
 	int $0x15
@@ -60,11 +60,11 @@ a20waitin:
 	jnz 0b
 
 	xorl %eax, %eax
-	movl $6, %ecx
+	movw $6, %cx
 	rep stosl
 
 	xorl %eax, %eax
-	movl $0x1C00, %ecx
+	movw $0x1C00, %cx
 	movw $0x9000, %di
 	rep stosl
 
