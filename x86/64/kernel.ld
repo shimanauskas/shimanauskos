@@ -11,12 +11,12 @@ SECTIONS{
 		*(.rodata)
 	}
 
-	.bss : {
-		*(.bss)
-	}
-
 	.data : {
 		*(.data)
+	}
+
+	.bss : {
+		*(.bss)
 	}
 
 	end = ALIGN(0x1000);
