@@ -79,13 +79,13 @@ a20waitin:
 
 	movw $0xC000, %di
 	movl $3, %eax
+	movw $0x100, %cx
 
 0:
 	movl %eax, (%di)
 	addl $0x1000, %eax
 	addw $8, %di
-	cmpw $0xC800, %di
-	jne 0b
+	loop 0b
 
 	movw $0x9800, %di
 	movw $0xD003, (%di)
