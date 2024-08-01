@@ -41,19 +41,19 @@ a20waitin:
 	movb $0xAE, %al
 	outb %al, $0x64
 
-	movw $dap, %si
 	movb $0x42, %ah
+	movw $dap, %si
 	int $0x13
 	jc error
 
-	movw $0x500, %di
 	xorl %ebx, %ebx
+	movw $0x500, %di
 
 0:
-	movl $1, 20(%di)
-	movl $0x534D4150, %edx
 	movl $0xE820, %eax
 	movl $24, %ecx
+	movl $0x534D4150, %edx
+	movl $1, 20(%di)
 	int $0x15
 	addw $24, %di
 	testl %ebx, %ebx
@@ -63,9 +63,9 @@ a20waitin:
 	movl $6, %ecx
 	rep stosl
 
-	movw $0x9000, %di
-	movl $0x1C00, %ecx
 	xorl %eax, %eax
+	movl $0x1C00, %ecx
+	movw $0x9000, %di
 	rep stosl
 
 	movw $0x9FF8, %di
@@ -77,9 +77,9 @@ a20waitin:
 	movw $0xB000, %di
 	movw $0xC003, (%di)
 
-	movw $0xC000, %di
 	movl $3, %eax
 	movw $0x100, %cx
+	movw $0xC000, %di
 
 0:
 	movl %eax, (%di)
@@ -94,9 +94,9 @@ a20waitin:
 	movw $0xE000, %di
 	movw $0xF003, (%di)
 
+	movl $0x10003, %eax
 	movw $0x20, %cx
 	movw $0xF000, %di
-	movl $0x10003, %eax
 
 0:
 	movl %eax, (%di)
@@ -124,9 +124,9 @@ a20waitin:
 	ljmp $8, $trampoline
 
 error:
-	movw $message, %si
 	movb $0xE, %ah
 	movb $0, %bh
+	movw $message, %si
 
 print:
 	lodsb
