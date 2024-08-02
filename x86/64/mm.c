@@ -42,7 +42,7 @@ void initmm(void){
 			frame = entry->start;
 
 			while(frame < entry->start + entry->size){
-				if(stack >= (uint64_t *)kbreak){
+				if((uint64_t)stack == kbreak){
 					mappage(kbreak, frame, RW | PRESENT);
 					kbreak += PAGE;
 				}else{
