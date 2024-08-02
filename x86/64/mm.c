@@ -16,7 +16,7 @@ struct E820entry{
 };
 
 uint64_t kbreak = (uint64_t)0xFFFF800000020000;
-static uint64_t *stack, *stackbottom, zeropage;
+static uint64_t zeropage, *stack, *stackbottom;
 
 void initmm(void){
 	struct E820entry *entry = (struct E820entry *)E820START;
@@ -24,8 +24,8 @@ void initmm(void){
 
 	zeropage = kbreak;
 	kbreak += PAGE;
-	stackbottom = (uint64_t *)kbreak;
-	stack = stackbottom;
+	stack = (uint64_t *)kbreak;
+	stackbottom = stack;
 
 	while(entry->type){
 		if(entry->type == USABLE && entry->start < 0x100000){
