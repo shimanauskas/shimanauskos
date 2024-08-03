@@ -15,17 +15,14 @@ struct E820entry{
 	uint32_t type, acpi;
 };
 
-uint64_t kbreak = (uint64_t)0xFFFF800000020000;
-static uint64_t zeropage, *stack, *stackbottom;
+uint64_t kbreak = (uint64_t)0xFFFF800000021000;
+uint64_t zeropage = (uint64_t)0xFFFF800000020000;
+static uint64_t *stack = (uint64_t *)0xFFFF800000021000;
+static uint64_t *stackbottom = (uint64_t *)0xFFFF800000021000;
 
 void initmm(void){
 	struct E820entry *entry = (struct E820entry *)E820START;
 	uint64_t frame;
-
-	zeropage = kbreak;
-	kbreak += PAGE;
-	stack = (uint64_t *)kbreak;
-	stackbottom = stack;
 
 	while(entry->type){
 		if(entry->type == USABLE && entry->start < 0x100000){

@@ -9,10 +9,10 @@
 #include <vga.h>
 
 extern char bss[];
-extern size_t kbreak;
+extern size_t zeropage;
 
 void kernel(void){
-	memset(bss, 0, kbreak - (size_t)bss);
+	memset(bss, 0, zeropage - (size_t)bss);
 	vgaclear();
 	initmm();
 	printacpi();
