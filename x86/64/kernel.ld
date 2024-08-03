@@ -20,4 +20,7 @@ SECTIONS{
 	.bss : {
 		*(.bss)
 	}
+
+	end = 0xFFFF800000020000;
+
 }

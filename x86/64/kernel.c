@@ -8,11 +8,10 @@
 #include <string.h>
 #include <vga.h>
 
-extern char bss[];
-extern size_t zeropage;
+extern char bss[], end[];
 
 void kernel(void){
-	memset(bss, 0, zeropage - (size_t)bss);
+	memset(bss, 0, end - bss);
 	vgaclear();
 	initmm();
 	printacpi();
