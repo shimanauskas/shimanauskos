@@ -22,5 +22,4 @@ SECTIONS{
 	}
 
 	end = 0xFFFF800000020000;
-
 }
