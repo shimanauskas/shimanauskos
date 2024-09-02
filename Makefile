@@ -5,7 +5,7 @@ AS = x86_64-elf-as
 LD = x86_64-elf-ld
 
 x86/OBJ = x86/acpi.o x86/interrupts.o x86/kprintf.o x86/lapic.o x86/pit.o \
-	x86/vga.o
+	x86/smp.o x86/vga.o
 
 x86/64/OBJ = x86/64/asm.o x86/64/kernel.o x86/64/mm.o $(x86/OBJ)
 
@@ -36,7 +36,7 @@ x86/64/kernel: $(OBJ)
 run: all $(ARCH)/run
 
 x86/64/run:
-	qemu-system-x86_64 -drive format=raw,file=x86/64/disk
+	qemu-system-x86_64 -drive format=raw,file=x86/64/disk -smp cores=2
 
 clean: $(ARCH)/clean
 	rm -f *.o

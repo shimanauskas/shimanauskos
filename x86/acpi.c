@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <kprintf.h>
 #include <mm.h>
+#include <smp.h>
 #include <string.h>
 
 struct rsdp{
@@ -124,7 +125,7 @@ static void handlemadt(const struct sdth *h){
 
 		while(ptr < (uint8_t *)h + h->size){
 			if(*ptr == 0){
-				kprintf("Local APIC ID: %u\n", *(ptr + 3));
+				registercpu(*(ptr + 2));
 			}
 
 			ptr += *(ptr + 1);

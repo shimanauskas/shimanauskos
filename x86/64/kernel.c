@@ -5,6 +5,7 @@
 #include <lapic.h>
 #include <mm.h>
 #include <pit.h>
+#include <smp.h>
 #include <string.h>
 #include <vga.h>
 
@@ -18,6 +19,7 @@ void kernel(void){
 	initpit();
 	initlapic();
 	initheap();
+	listcpus();
 	testpit();
 	testlapictimer();
 	testheap();
