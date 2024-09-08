@@ -1,27 +1,34 @@
 #include <stdint.h>
+#include <asm.h>
 #include <kprintf.h>
 
-uint8_t cpuids[256];
-uint8_t cpus = 1;
+uint8_t lapicids[256];
+uint8_t lapics = 1;
 
-void registercpu(uint8_t cpuid){
+void initlapictable(void){
+	lapicids[0] = currentlapicid();
+}
+
+void registerlapic(uint8_t lapicid){
 	int i = 0;
 
-	while(i < cpus && cpuids[i] != cpuid){
+	while(i < lapics && lapicids[i] != lapicid){
 		i++;
 	}
 
-	if(cpuids[i] == cpuid){
+	if(i < lapics){
 		return;
-	}else{
-		cpuids[cpus++] = cpuid;
+	}
+
+	if(lapicids[i] != lapicid || lapicid != currentlapicid()){
+		lapicids[lapics++] = lapicid;
 	}
 }
 
-void listcpus(void){
+void listlapics(void){
 	int i = 0;
 
-	while(i < cpus){
-		kprintf("CPUID: %u\n", cpuids[i++]);
+	while(i < lapics){
+		kprintf("Local APIC ID: %u\n", lapicids[i++]);
 	}
 }

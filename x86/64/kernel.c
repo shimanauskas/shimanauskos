@@ -19,7 +19,7 @@ void kernel(void){
 	initpit();
 	initlapic();
 	initheap();
-	listcpus();
+	listlapics();
 	testpit();
 	testlapictimer();
 	testheap();

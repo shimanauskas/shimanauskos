@@ -121,11 +121,12 @@ static void handlemadt(const struct sdth *h){
 		kprintf("MADT found\n");
 		lapic = *(uint32_t *)(h + 1);
 		kprintf("Local APIC address: %X\n", lapic);
+		initlapictable();
 		ptr = (uint8_t *)(h + 1) + 8;
 
 		while(ptr < (uint8_t *)h + h->size){
 			if(*ptr == 0){
-				registercpu(*(ptr + 2));
+				registerlapic(*(ptr + 3));
 			}
 
 			ptr += *(ptr + 1);

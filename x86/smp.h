@@ -1,2 +1,3 @@
-void registercpu(uint8_t cpuid);
-void listcpus(void);
+void initlapictable(void);
+void registerlapic(uint8_t lapicid);
+void listlapics(void);
