@@ -37,10 +37,10 @@
 	popq %rax
 .endm
 
-.macro ISRIRQPRIMARY num
-isr\num:
+.macro ISRIRQPRIMARY n
+isr\n:
 	PUSHALL
-	movq $\num, %rdi
+	movq $\n, %rdi
 	call irqdefault
 	movb $0x20, %al
 	outb %al, $0x20
@@ -48,10 +48,10 @@ isr\num:
 	iretq
 .endm
 
-.macro ISRIRQSECONDARY num
-isr\num:
+.macro ISRIRQSECONDARY n
+isr\n:
 	PUSHALL
-	movq $\num, %rdi
+	movq $\n, %rdi
 	call irqdefault
 	movb $0x20, %al
 	outb %al, $0xA0
