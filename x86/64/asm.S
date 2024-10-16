@@ -71,7 +71,7 @@ isr\n:
 
 .global _start
 .global hang
-.global currentlapicid
+.global currlapicid
 .global halt
 .global invlpg
 .global outb
@@ -112,7 +112,7 @@ hang:
 	hlt
 	jmp hang
 
-currentlapicid:
+currlapicid:
 	pushq %rbx
 	movl $1, %eax
 	cpuid

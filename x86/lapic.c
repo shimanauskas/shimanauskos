@@ -7,8 +7,8 @@
 #include <pit.h>
 
 #define VECTOR (0x320 / 4)
-#define INITIALCOUNT (0x380 / 4)
-#define CURRENTCOUNT (0x390 / 4)
+#define INITCOUNT (0x380 / 4)
+#define CURRCOUNT (0x390 / 4)
 #define EOI (0xB0 / 4)
 
 extern size_t kbreak;
@@ -19,9 +19,9 @@ void initlapic(void){
 	lapic = mappage(kbreak, 0xFEE00000, RW | PRESENT);
 	kbreak += PAGE;
 	lapic[VECTOR] = 0x30;
-	lapic[INITIALCOUNT] = 0xFFFFFFFF;
+	lapic[INITCOUNT] = 0xFFFFFFFF;
 	pitsleep(1);
-	ticksper1ms = 0xFFFFFFFF - lapic[CURRENTCOUNT];
+	ticksper1ms = 0xFFFFFFFF - lapic[CURRCOUNT];
 }
 
 void irqlapictimer(void){
@@ -33,7 +33,7 @@ void irqlapictimer(void){
 }
 
 void lapicsleep(size_t ms){
-	lapic[INITIALCOUNT] = ms * ticksper1ms;
+	lapic[INITCOUNT] = ms * ticksper1ms;
 	lapicticks = 1;
 
 	while(lapicticks){

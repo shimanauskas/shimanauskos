@@ -6,7 +6,7 @@ uint8_t lapicids[256];
 uint8_t lapics = 1;
 
 void initlapictable(void){
-	lapicids[0] = currentlapicid();
+	lapicids[0] = currlapicid();
 }
 
 void registerlapic(uint8_t lapicid){
@@ -20,7 +20,7 @@ void registerlapic(uint8_t lapicid){
 		return;
 	}
 
-	if(lapicids[i] != lapicid || lapicid != currentlapicid()){
+	if(lapicids[i] != lapicid || lapicid != currlapicid()){
 		lapicids[lapics++] = lapicid;
 	}
 }
