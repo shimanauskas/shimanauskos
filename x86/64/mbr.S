@@ -112,7 +112,7 @@ a20waitin:
 
 	lgdt gdtr
 
-	ljmp $8, $trampoline
+	ljmp $0x10, $trampoline
 
 error:
 	movb $0xE, %ah
@@ -146,7 +146,7 @@ map:
 .code64
 
 trampoline:
-	movw $0x10, %ax
+	movw $0x20, %ax
 	movw %ax, %ds
 	movw %ax, %es
 	movw %ax, %fs
@@ -168,12 +168,12 @@ dap:
 	.long 0
 
 gdt:
-	.quad 0
-	.quad 0x00209A0000000000
-	.quad 0x0000920000000000
+	.quad 0, 0
+	.quad 0x00AF9A000000FFFF, 0
+	.quad 0x00CF92000000FFFF, 0
 
 gdtr:
-	.word 0x17
+	.word 0x2F
 	.quad gdt
 
 message:

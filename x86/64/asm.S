@@ -62,7 +62,7 @@ isr\n:
 
 .macro IDTENTRY isr, type
 	.word (\isr - _start + 0xFFFF800000000000) & 0xFFFF
-	.word 8
+	.word 0x10
 	.byte 0
 	.byte 0x80 | \type
 	.word ((\isr - _start + 0xFFFF800000000000) >> 0x10) & 0xFFFF
