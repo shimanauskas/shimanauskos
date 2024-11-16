@@ -5,14 +5,19 @@
 #include <lapic.h>
 #include <mm.h>
 #include <pit.h>
+#include <string.h>
 
+#define CMDLO (0x300 / 4)
+#define CMDHI (0x310 / 4)
 #define VECTOR (0x320 / 4)
 #define INITCOUNT (0x380 / 4)
 #define CURRCOUNT (0x390 / 4)
 #define EOI (0xB0 / 4)
 
 extern size_t kbreak;
-static uint32_t *lapic;
+extern uint8_t lapics;
+extern uint8_t lapicids[256];
+static volatile uint32_t *lapic;
 static size_t lapicticks, ticksper1ms;
 
 void initlapic(void){
@@ -22,6 +27,34 @@ void initlapic(void){
 	lapic[INITCOUNT] = 0xFFFFFFFF;
 	pitsleep(1);
 	ticksper1ms = 0xFFFFFFFF - lapic[CURRCOUNT];
+}
+
+void initcores(){
+	int i, j;
+	size_t trampolinesize = (size_t)&trampolineend - (size_t)&trampoline;
+
+	memcpy((void *)0x8000, (void *)(size_t)&trampoline, trampolinesize);
+	i = 0;
+
+	while(i < lapics){
+		if(lapicids[i] != currlapicid()){
+			lapic[CMDHI] = i << 24;
+			lapic[CMDLO] = 0xC500;
+			lapic[CMDHI] = i << 24;
+			lapic[CMDLO] = 0x8500;
+			lapicsleep(10);
+			j = 0;
+
+			while(j < 2) {
+				lapic[CMDHI] = i << 24;
+				lapic[CMDLO] = 0x608;
+				lapicsleep(1);
+				j++;
+			}
+		}
+
+		i++;
+	}
 }
 
 void irqlapictimer(void){

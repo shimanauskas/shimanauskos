@@ -23,4 +23,5 @@ void kernel(void){
 	testpit();
 	testlapictimer();
 	testheap();
+	initcores();
 }

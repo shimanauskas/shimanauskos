@@ -75,6 +75,8 @@ isr\n:
 .global halt
 .global invlpg
 .global outb
+.global trampoline
+.global trampolineend
 
 .code64
 
@@ -134,6 +136,22 @@ outb:
 	movb %sil, %al
 	outb %al, %dx
 	ret
+
+.code16
+
+trampoline:
+	cli
+	movb $'-', %al
+	movb $0xE, %ah
+	int $0x10
+
+trampolinehang:
+	hlt
+	jmp trampolinehang
+
+trampolineend:
+
+.code64
 
 isr0x00:
 	call excdiverr
@@ -262,3 +280,4 @@ idt:
 idtr:
 	.word 0x30F
 	.quad idt
+

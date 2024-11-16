@@ -3,3 +3,5 @@ void halt(void);
 uint8_t currlapicid(void);
 void invlpg(void *vaddr);
 void outb(uint16_t port, uint8_t val);
+void trampoline(void);
+void trampolineend(void);
