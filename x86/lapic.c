@@ -16,11 +16,11 @@
 #define SPURIOUS (0xF0 / 4)
 
 extern size_t kbreak;
+static volatile uint32_t *lapic;
 static uint8_t lapics = 1;
 static uint8_t lapicids[256];
-static volatile uint32_t *lapic;
+static uint8_t lapicticks[256];
 static size_t ticksper1ms;
-uint8_t lapicticks[256];
 
 void maplapicvectors(){
 	lapic[SPURIOUS] = 0x10F;
