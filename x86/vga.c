@@ -41,6 +41,8 @@ static void newline(void){
 void vgaclear(void){
 	unsigned int i = HEIGHT;
 
+	spinlock();
+
 	while(i--){
 		newline();
 	}
@@ -49,9 +51,12 @@ void vgaclear(void){
 	y = 0;
 
 	cursor();
+	spinunlock();
 }
 
 void vgaputchar(char c){
+	spinlock();
+
 	if(c == '\n'){
 		newline();
 	}else{
@@ -64,6 +69,7 @@ void vgaputchar(char c){
 	}
 
 	cursor();
+	spinunlock();
 }
 
 void vgaprintu(size_t val, size_t base){

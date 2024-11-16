@@ -28,10 +28,8 @@ void kernel(void){
 	initcores();
 
 	while(1){
-		spinlock();
 		lapicsleep(100);
 		kprintf("%u", currlapicid());
-		spinunlock();
 	}
 }
 
@@ -39,9 +37,7 @@ void core(void){
 	maplapicvectors();
 
 	while(1){
-		spinlock();
 		lapicsleep(100);
 		kprintf("%u", currlapicid());
-		spinunlock();
 	}
 }
