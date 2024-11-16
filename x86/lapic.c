@@ -58,9 +58,8 @@ void registerlapic(uint8_t lapicid){
 
 void initcores(){
 	int i, j;
-	size_t trampolinesize = (size_t)&trampolineend - (size_t)&trampoline;
 
-	memcpy((void *)0x8000, (void *)(size_t)&trampoline, trampolinesize);
+	memcpy((void *)0x8000, (void *)(size_t)&trampoline, 0x9A);
 	i = 0;
 
 	while(i < lapics){
