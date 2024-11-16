@@ -16,8 +16,8 @@
 #define SPURIOUS (0xF0 / 4)
 
 extern size_t kbreak;
-extern uint8_t lapics;
-extern uint8_t lapicids[256];
+static uint8_t lapics = 1;
+static uint8_t lapicids[256];
 static volatile uint32_t *lapic;
 static size_t ticksper1ms;
 uint8_t lapicticks[256];
@@ -34,6 +34,26 @@ void initlapic(void){
 	lapic[INITCOUNT] = 0xFFFFFFFF;
 	pitsleep(1);
 	ticksper1ms = 0xFFFFFFFF - lapic[CURRCOUNT];
+}
+
+void initlapictable(void){
+	lapicids[0] = currlapicid();
+}
+
+void registerlapic(uint8_t lapicid){
+	int i = 0;
+
+	while(i < lapics && lapicids[i] != lapicid){
+		i++;
+	}
+
+	if(i < lapics){
+		return;
+	}
+
+	if(lapicids[i] != lapicid || lapicid != currlapicid()){
+		lapicids[lapics++] = lapicid;
+	}
 }
 
 void initcores(){

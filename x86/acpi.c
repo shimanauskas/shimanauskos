@@ -1,8 +1,8 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <kprintf.h>
+#include <lapic.h>
 #include <mm.h>
-#include <smp.h>
 #include <string.h>
 
 struct rsdp{
