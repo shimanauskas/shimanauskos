@@ -75,6 +75,8 @@ isr\n:
 .global halt
 .global invlpg
 .global outb
+.global spinlock
+.global spinunlock
 .global trampoline
 .global trampolineend
 
@@ -151,6 +153,18 @@ outb:
 	movw %di, %dx
 	movb %sil, %al
 	outb %al, %dx
+	ret
+
+spinlock:
+	movq $1, %rax
+	xchgq %rax, lock(%rip)
+	testq %rax, %rax
+	jnz spinlock
+	ret
+
+spinunlock:
+	xorq %rax, %rax
+	xchgq %rax, lock(%rip)
 	ret
 
 .align 0x40
@@ -329,3 +343,5 @@ idtr:
 	.word 0x30F
 	.quad idt
 
+lock:
+	.quad 0
