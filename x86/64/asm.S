@@ -84,6 +84,7 @@ _start:
 	jmp continue
 
 .align 8
+
 	movl $1, %eax
 	xorq %rbx, %rbx
 	cpuid
