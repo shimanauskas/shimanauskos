@@ -81,6 +81,21 @@ isr\n:
 .code64
 
 _start:
+	jmp continue
+
+.align 8
+	movl $1, %eax
+	xorq %rbx, %rbx
+	cpuid
+	shrl $24, %ebx
+	shll $12, %ebx
+	movq $0x7C00, %rsp
+	subq %rbx, %rsp
+	leaq core(%rip), %rax
+	call *%rax
+	jmp hang
+
+continue:
 	movb $0x11, %al
 	outb %al, $0x20
 	outb %al, $0xA0
@@ -137,21 +152,53 @@ outb:
 	outb %al, %dx
 	ret
 
+.align 0x40
 .code16
 
 trampoline:
 	cli
-	movb $'-', %al
-	movb $0xE, %ah
-	int $0x10
 
-trampolinehang:
-	hlt
-	jmp trampolinehang
+	movl $0xA0, %eax
+	movl %eax, %cr4
+
+	movl $0x9000, %eax
+	movl %eax, %cr3
+
+	movl $0xC0000080, %ecx
+	rdmsr
+	orl $0x100, %eax
+	wrmsr
+
+	movl %cr0, %eax
+	orl $0x80010001, %eax
+	movl %eax, %cr0
+
+	lgdt 0x8090
+
+	ljmp $0x10, $0x8040
+
+.align 0x40
+.code64
+
+	movw $0x20, %ax
+	movw %ax, %ds
+	movw %ax, %es
+	movw %ax, %fs
+	movw %ax, %gs
+	movw %ax, %ss
+	movabs $0xFFFF800000000008, %rax
+	jmp *%rax
+
+.align 0x20
+
+	.quad 0, 0
+	.quad 0x00AF9A000000FFFF, 0
+	.quad 0x00CF92000000FFFF, 0
+
+	.word 0x2F
+	.quad 0x8060
 
 trampolineend:
-
-.code64
 
 isr0x00:
 	call excdiverr

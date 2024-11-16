@@ -1,7 +1,9 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <acpi.h>
+#include <asm.h>
 #include <heap.h>
+#include <kprintf.h>
 #include <lapic.h>
 #include <mm.h>
 #include <pit.h>
@@ -24,4 +26,8 @@ void kernel(void){
 	testlapictimer();
 	testheap();
 	initcores();
+}
+
+void core(void){
+	kprintf("Hello from core %u!\n", currlapicid());
 }
