@@ -94,6 +94,11 @@ _start:
 	shll $12, %ebx
 	movq $0x7C00, %rsp
 	subq %rbx, %rsp
+
+	leaq idtr(%rip), %rax
+	lidt (%rax)
+	sti
+
 	leaq core(%rip), %rax
 	call *%rax
 	jmp hang

@@ -13,17 +13,24 @@
 #define INITCOUNT (0x380 / 4)
 #define CURRCOUNT (0x390 / 4)
 #define EOI (0xB0 / 4)
+#define SPURIOUS (0xF0 / 4)
 
 extern size_t kbreak;
 extern uint8_t lapics;
 extern uint8_t lapicids[256];
 static volatile uint32_t *lapic;
-static size_t lapicticks, ticksper1ms;
+static size_t ticksper1ms;
+uint8_t lapicticks[256];
+
+void maplapicvectors(){
+	lapic[SPURIOUS] = 0x10F;
+	lapic[VECTOR] = 0x30;
+}
 
 void initlapic(void){
 	lapic = mappage(kbreak, 0xFEE00000, RW | PRESENT);
 	kbreak += PAGE;
-	lapic[VECTOR] = 0x30;
+	maplapicvectors();
 	lapic[INITCOUNT] = 0xFFFFFFFF;
 	pitsleep(1);
 	ticksper1ms = 0xFFFFFFFF - lapic[CURRCOUNT];
@@ -58,8 +65,8 @@ void initcores(){
 }
 
 void irqlapictimer(void){
-	if(lapicticks){
-		lapicticks = 0;
+	if(lapicticks[currlapicid()]){
+		lapicticks[currlapicid()] = 0;
 	}
 
 	lapic[EOI] = 0;
@@ -67,9 +74,9 @@ void irqlapictimer(void){
 
 void lapicsleep(size_t ms){
 	lapic[INITCOUNT] = ms * ticksper1ms;
-	lapicticks = 1;
+	lapicticks[currlapicid()] = 1;
 
-	while(lapicticks){
+	while(lapicticks[currlapicid()]){
 		halt();
 	}
 }

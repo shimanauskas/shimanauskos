@@ -26,8 +26,22 @@ void kernel(void){
 	testlapictimer();
 	testheap();
 	initcores();
+
+	while(1){
+		spinlock();
+		lapicsleep(100);
+		kprintf("%u", currlapicid());
+		spinunlock();
+	}
 }
 
 void core(void){
-	kprintf("Hello from core %u!\n", currlapicid());
+	maplapicvectors();
+
+	while(1){
+		spinlock();
+		lapicsleep(100);
+		kprintf("%u", currlapicid());
+		spinunlock();
+	}
 }
