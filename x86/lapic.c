@@ -33,7 +33,7 @@ static uint8_t findid(void){
 	return i;
 }
 
-void maplapicvectors(){
+void initlapic(void){
 	uint32_t *lapic;
 
 	lapic = (uint32_t *)vlapics[findid()];
@@ -41,10 +41,9 @@ void maplapicvectors(){
 	lapic[VECTOR] = 0x30;
 }
 
-void initlapic(void){
+void calibratelapic(void){
 	uint32_t *lapic;
 
-	maplapicvectors();
 	lapic = (uint32_t *)vlapics[findid()];
 	lapic[INITCOUNT] = 0xFFFFFFFF;
 	pitsleep(1);

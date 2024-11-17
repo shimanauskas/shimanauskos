@@ -1,5 +1,5 @@
-void maplapicvectors(void);
 void initlapic(void);
+void calibratelapic(void);
 void registerlapic(size_t lapic, uint8_t lapicid);
 void initcores(void);
 void lapicsleep(size_t ms);

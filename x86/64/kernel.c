@@ -20,6 +20,7 @@ void kernel(void){
 	listlapics();
 	initpit();
 	initlapic();
+	calibratelapic();
 	initheap();
 	testpit();
 	testlapictimer();
@@ -33,7 +34,7 @@ void kernel(void){
 }
 
 void core(void){
-	maplapicvectors();
+	initlapic();
 
 	while(1){
 		lapicsleep(100);
