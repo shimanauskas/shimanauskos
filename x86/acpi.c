@@ -114,16 +114,17 @@ static void *mapsdt(const struct sdth *h){
 }
 
 static void handlemadt(const struct sdth *h){
+	size_t lapic;
 	uint8_t *ptr;
 
 	if(memcmp(h, "APIC", 4) == 0 && checksum(h, h->size) == 0){
 		kprintf("MADT found\n");
-		initlapictable();
+		lapic = (size_t) *(uint32_t *)(h + 1);
 		ptr = (uint8_t *)(h + 1) + 8;
 
 		while(ptr < (uint8_t *)h + h->size){
 			if(*ptr == 0){
-				registerlapic(*(ptr + 3));
+				registerlapic(lapic, *(ptr + 3));
 			}
 
 			ptr += *(ptr + 1);
