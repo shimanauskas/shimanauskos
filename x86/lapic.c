@@ -67,7 +67,7 @@ void registerlapic(size_t lapic, uint8_t lapicid){
 	}
 }
 
-void initcores(){
+void initcores(void){
 	volatile uint32_t *lapic;
 	int i, j;
 
