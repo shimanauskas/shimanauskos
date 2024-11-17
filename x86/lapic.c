@@ -19,8 +19,7 @@ extern size_t kbreak;
 static uint8_t lapics = 1;
 static uint8_t lapicids[256];
 static uint8_t lapicticks[256];
-static size_t plapics[256];
-static size_t vlapics[256];
+static size_t lapicptrs[256];
 static size_t ticksper1ms;
 
 static uint8_t findid(void){
@@ -33,10 +32,21 @@ static uint8_t findid(void){
 	return i;
 }
 
+void maplapics(void){
+	int i = 0;
+
+	while(i < lapics){
+		lapicptrs[i] = (size_t)mappage(kbreak, lapicptrs[i],
+		RW | PRESENT);
+		kbreak += PAGE;
+		i++;
+	}
+}
+
 void initlapic(void){
 	uint32_t *lapic;
 
-	lapic = (uint32_t *)vlapics[findid()];
+	lapic = (uint32_t *)lapicptrs[findid()];
 	lapic[SPURIOUS] = 0x10F;
 	lapic[VECTOR] = 0x30;
 }
@@ -44,7 +54,7 @@ void initlapic(void){
 void calibratelapic(void){
 	uint32_t *lapic;
 
-	lapic = (uint32_t *)vlapics[findid()];
+	lapic = (uint32_t *)lapicptrs[findid()];
 	lapic[INITCOUNT] = 0xFFFFFFFF;
 	pitsleep(1);
 	ticksper1ms = 0xFFFFFFFF - lapic[CURRCOUNT];
@@ -57,9 +67,7 @@ void registerlapic(size_t lapic, uint8_t lapicid){
 		i++;
 	}
 
-	plapics[i] = lapic;
-	vlapics[i] = (size_t)mappage(kbreak, lapic, RW | PRESENT);
-	kbreak += PAGE;
+	lapicptrs[i] = lapic;
 	lapicids[i] = lapicid;
 
 	if(i == lapics){
@@ -73,7 +81,7 @@ void initcores(void){
 
 	memcpy((void *)0x8000, (void *)(size_t)&trampoline, 0x9A);
 	i = 0;
-	lapic = (uint32_t *)vlapics[findid()];
+	lapic = (uint32_t *)lapicptrs[findid()];
 
 	while(i < lapics){
 		if(lapicids[i] != currlapicid()){
@@ -103,14 +111,14 @@ void irqlapictimer(void){
 		lapicticks[findid()] = 0;
 	}
 
-	lapic = (uint32_t *)vlapics[findid()];
+	lapic = (uint32_t *)lapicptrs[findid()];
 	lapic[EOI] = 0;
 }
 
 void lapicsleep(size_t ms){
 	uint32_t *lapic;
 
-	lapic = (uint32_t *)vlapics[findid()];
+	lapic = (uint32_t *)lapicptrs[findid()];
 	lapic[INITCOUNT] = ms * ticksper1ms;
 	lapicticks[findid()] = 1;
 
@@ -129,8 +137,7 @@ void listlapics(void){
 	int i = 0;
 
 	while(i < lapics){
-		kprintf("ID: %u, P: %X, V: %X\n", \
-		lapicids[i], plapics[i], vlapics[i]);
+		kprintf("ID: %u, LAPIC: %X\n", lapicids[i], lapicptrs[i]);
 		i++;
 	}
 }
