@@ -176,6 +176,7 @@ spinunlock:
 
 trampoline:
 	cli
+	cld
 
 	movl $0xA0, %eax
 	movl %eax, %cr4
