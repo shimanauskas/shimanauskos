@@ -162,7 +162,7 @@ static void handlexsdt(const struct sdth *h){
 	}
 }
 
-void printacpi(void){
+void parseacpi(void){
 	struct rsdp *rsdp = findrsdp();
 	struct xsdp *xsdp;
 

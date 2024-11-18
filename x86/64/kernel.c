@@ -16,7 +16,7 @@ void kernel(void){
 	memset(bss, 0, end - bss);
 	vgaclear();
 	initmm();
-	printacpi();
+	parseacpi();
 	listlapics();
 	initpit();
 	maplapics();

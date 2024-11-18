@@ -1,1 +1,1 @@
-void printacpi(void);
+void parseacpi(void);
