@@ -27,18 +27,13 @@ void kernel(void){
 	testlapictimer();
 	testheap();
 	initcores();
-
-	while(1){
-		lapicsleep(100);
-		kprintf("%u", currlapicid());
-	}
 }
 
 void core(void){
 	initlapic();
 
 	while(1){
-		lapicsleep(100);
-		kprintf("%u", currlapicid());
+		lapicsleep(1000);
+		kprintf("%X\n", currlapicid());
 	}
 }

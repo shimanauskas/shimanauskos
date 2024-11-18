@@ -17,10 +17,10 @@
 
 extern size_t kbreak;
 static uint8_t lapics = 1;
-static uint8_t lapicids[256];
 static uint8_t lapicticks[256];
 static size_t lapicptrs[256];
 static size_t ticksper1ms;
+uint8_t lapicids[256];
 
 static uint8_t findid(void){
 	uint8_t i = 0;
@@ -80,6 +80,7 @@ void initcores(void){
 	int i, j;
 
 	memcpy((void *)0x8000, (void *)(size_t)&trampoline, 0x9A);
+	bumpkbreak(PAGE * (lapics + 1));
 	i = 0;
 	lapic = (uint32_t *)lapicptrs[findid()];
 

@@ -86,13 +86,25 @@ _start:
 
 .align 8
 
+0:
 	movl $1, %eax
 	xorq %rbx, %rbx
 	cpuid
 	shrl $24, %ebx
-	shll $12, %ebx
-	movq $0x7C00, %rsp
-	subq %rbx, %rsp
+	movabs $lapicids, %rsi
+
+1:
+	movb (%rsi), %al
+	incq %rsi
+	cmpb %al, %bl
+	jne 1b
+
+	movabs $lapicids + 1, %rbx
+	subq %rbx, %rsi
+	shlq $12, %rsi
+	movabs $kbreak, %rsp
+	movq (%rsp), %rsp
+	subq %rsi, %rsp
 
 	leaq idtr(%rip), %rax
 	lidt (%rax)
@@ -100,6 +112,9 @@ _start:
 
 	leaq core(%rip), %rax
 	call *%rax
+
+hang:
+	hlt
 	jmp hang
 
 continue:
@@ -131,10 +146,7 @@ continue:
 
 	leaq kernel(%rip), %rax
 	call *%rax
-
-hang:
-	hlt
-	jmp hang
+	jmp 0b
 
 currlapicid:
 	pushq %rbx
