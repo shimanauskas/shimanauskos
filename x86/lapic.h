@@ -3,6 +3,6 @@ void initlapic(void);
 void calibratelapic(void);
 void registerlapic(size_t lapic, uint8_t lapicid);
 void initcores(void);
-void lapicsleep(size_t ms);
+void lapicsleep(size_t us);
 void testlapictimer(void);
 void listlapics(void);

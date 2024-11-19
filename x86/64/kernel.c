@@ -33,7 +33,7 @@ void core(void){
 	initlapic();
 
 	while(1){
-		lapicsleep(1000);
+		lapicsleep(1000000);
 		kprintf("%X\n", currlapicid());
 	}
 }

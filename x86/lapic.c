@@ -19,7 +19,7 @@ extern size_t kbreak;
 static uint8_t lapics = 1;
 static uint8_t lapicticks[256];
 static size_t lapicptrs[256];
-static size_t ticksper1ms;
+static size_t ticksper1us;
 uint8_t lapicids[256];
 
 static uint8_t findid(void){
@@ -57,7 +57,7 @@ void calibratelapic(void){
 	lapic = (uint32_t *)lapicptrs[findid()];
 	lapic[INITCOUNT] = 0xFFFFFFFF;
 	pitsleep(1);
-	ticksper1ms = 0xFFFFFFFF - lapic[CURRCOUNT];
+	ticksper1us = (0xFFFFFFFF - lapic[CURRCOUNT]) / 1000;
 }
 
 void registerlapic(size_t lapic, uint8_t lapicid){
@@ -90,13 +90,13 @@ void initcores(void){
 			lapic[CMDLO] = 0xC500;
 			lapic[CMDHI] = lapicids[i] << 24;
 			lapic[CMDLO] = 0x8500;
-			lapicsleep(10);
+			lapicsleep(10000);
 			j = 0;
 
 			while(j < 2) {
 				lapic[CMDHI] = lapicids[i] << 24;
 				lapic[CMDLO] = 0x608;
-				lapicsleep(1);
+				lapicsleep(200);
 				j++;
 			}
 		}
@@ -116,11 +116,11 @@ void irqlapictimer(void){
 	lapic[EOI] = 0;
 }
 
-void lapicsleep(size_t ms){
+void lapicsleep(size_t us){
 	uint32_t *lapic;
 
 	lapic = (uint32_t *)lapicptrs[findid()];
-	lapic[INITCOUNT] = ms * ticksper1ms;
+	lapic[INITCOUNT] = us * ticksper1us;
 	lapicticks[findid()] = 1;
 
 	while(lapicticks[findid()]){
