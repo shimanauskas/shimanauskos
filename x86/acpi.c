@@ -1,5 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
+#include <asm.h>
 #include <kprintf.h>
 #include <lapic.h>
 #include <mm.h>
@@ -181,5 +182,6 @@ void parseacpi(void){
 		return;
 	}
 
-	kprintf("RSDP not found\n");
+	kprintf("RSDP not found, can not continue\n");
+	hang();
 }
