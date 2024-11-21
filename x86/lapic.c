@@ -119,9 +119,9 @@ void irqlapictimer(void){
 void lapicsleep(size_t us){
 	uint32_t *lapic;
 
+	lapicticks[findid()] = 1;
 	lapic = (uint32_t *)lapicptrs[findid()];
 	lapic[INITCOUNT] = us * ticksper1us;
-	lapicticks[findid()] = 1;
 
 	while(lapicticks[findid()]){
 		halt();
