@@ -124,6 +124,10 @@ static void handlemadt(const struct sdth *h){
 		ptr = (uint8_t *)(h + 1) + 8;
 
 		while(ptr < (uint8_t *)h + h->size){
+			if(*ptr == 5){
+				lapic = (size_t) *(ptr + 4);
+			}
+
 			if(*ptr == 0){
 				registerlapic(lapic, *(ptr + 3));
 			}
