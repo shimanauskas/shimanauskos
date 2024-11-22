@@ -129,7 +129,6 @@ static void handlemadt(const struct sdth *h){
 	uint8_t *ptr;
 
 	if(memcmp(h, "APIC", 4) == 0 && checksum(h, h->size) == 0){
-		kprintf("MADT found\n");
 		lapic = (size_t) *(uint32_t *)(h + 1);
 		ptr = (uint8_t *)(h + 1) + 8;
 
@@ -152,13 +151,15 @@ static void handlersdt(const struct sdth *h){
 	uint32_t *ptr;
 
 	if(checksum(h, h->size) == 0){
-		kprintf("RSDT found\n");
 		i = (h->size - sizeof(struct sdth)) / 4;
 		ptr = (uint32_t *)(h + 1);
 
 		while(i--){
 			handlemadt(mapsdt((void *)(size_t)ptr[i]));
 		}
+	}else{
+		kprintf("RSDT not found, can not continue\n");
+		hang();
 	}
 }
 
@@ -167,13 +168,15 @@ static void handlexsdt(const struct sdth *h){
 	size_t *ptr;
 
 	if(checksum(h, h->size) == 0){
-		kprintf("XSDT found\n");
 		i = (h->size - sizeof(struct sdth)) / 8;
 		ptr = (size_t *)(h + 1);
 
 		while(i--){
 			handlemadt(mapsdt((void *)(size_t)ptr[i]));
 		}
+	}else{
+		kprintf("XSDT not found, can not continue\n");
+		hang();
 	}
 }
 
@@ -182,8 +185,6 @@ void parseacpi(void){
 	struct xsdp *xsdp;
 
 	if(rsdp){
-		kprintf("RSDP found\n");
-
 		if(rsdp->revision == 0){
 			handlersdt(mapsdt((void *)(size_t)rsdp->rsdt));
 		}
@@ -192,10 +193,8 @@ void parseacpi(void){
 			xsdp = (struct xsdp *)rsdp;
 			handlexsdt(mapsdt((void *)(size_t)xsdp->xsdt));
 		}
-
-		return;
+	}else{
+		kprintf("RSDP not found, can not continue\n");
+		hang();
 	}
-
-	kprintf("RSDP not found, can not continue\n");
-	hang();
 }
