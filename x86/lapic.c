@@ -16,14 +16,14 @@
 #define SPURIOUS (0xF0 / 4)
 
 extern size_t kbreak;
-static uint8_t lapics = 1;
+static int lapics;
 static uint8_t lapicticks[256];
 static size_t lapicptrs[256];
 static size_t ticksper1us;
 uint8_t lapicids[256];
 
-static uint8_t findid(void){
-	uint8_t i = 0;
+static int findid(void){
+	int i = 0;
 
 	while(lapicids[i] != currlapicid()){
 		i++;
