@@ -9,7 +9,7 @@
 
 #define CMDLO (0x300 / 4)
 #define CMDHI (0x310 / 4)
-#define VECTOR (0x320 / 4)
+#define TIMER (0x320 / 4)
 #define INITCOUNT (0x380 / 4)
 #define CURRCOUNT (0x390 / 4)
 #define EOI (0xB0 / 4)
@@ -48,7 +48,7 @@ void initlapic(void){
 
 	lapic = (uint32_t *)lapicptrs[findid()];
 	lapic[SPURIOUS] = 0x10F;
-	lapic[VECTOR] = 0x30;
+	lapic[TIMER] = 0x30;
 }
 
 void calibratelapic(void){
