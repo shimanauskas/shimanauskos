@@ -76,8 +76,8 @@ void registerlapic(size_t lapic, uint8_t lapicid){
 }
 
 void initcores(void){
-	volatile uint32_t *lapic;
 	int i, j;
+	volatile uint32_t *lapic;
 
 	memcpy((void *)0x8000, (void *)(size_t)&trampoline, 0x9A);
 	bumpkbreak(PAGE * (lapics + 1));
