@@ -16,11 +16,11 @@
 #define SPURIOUS (0xF0 / 4)
 
 extern size_t kbreak;
-static int lapics;
 static uint8_t lapicticks[256];
 static size_t lapicptrs[256];
 static size_t ticksper1us;
 uint8_t lapicids[256];
+int lapics;
 
 static int findid(void){
 	int i = 0;

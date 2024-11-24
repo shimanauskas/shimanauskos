@@ -35,6 +35,7 @@ struct sdth{
 };
 
 extern size_t kbreak;
+extern int lapics;
 
 static uint8_t checksum(const void *src, size_t n){
 	uint8_t sum = 0;
@@ -157,6 +158,11 @@ static void handlersdt(const struct sdth *h){
 		while(i--){
 			handlemadt(mapsdt((void *)(size_t)ptr[i]));
 		}
+
+		if(lapics == 0){
+			kprintf("No local APICS found, can not continue\n");
+			hang();
+		}
 	}else{
 		kprintf("RSDT not found, can not continue\n");
 		hang();
@@ -173,6 +179,11 @@ static void handlexsdt(const struct sdth *h){
 
 		while(i--){
 			handlemadt(mapsdt((void *)(size_t)ptr[i]));
+		}
+
+		if(lapics == 0){
+			kprintf("No local APICS found, can not continue\n");
+			hang();
 		}
 	}else{
 		kprintf("XSDT not found, can not continue\n");
