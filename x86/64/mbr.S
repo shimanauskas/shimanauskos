@@ -178,7 +178,7 @@ gdtr:
 	.quad gdt
 
 message:
-	.asciz "Can't load kernel!"
+	.asciz "Can not load kernel\r\n"
 
 . = 510
 
