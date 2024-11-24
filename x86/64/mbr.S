@@ -116,20 +116,20 @@ a20waitin:
 	ljmp $0x10, $trampoline
 
 error:
-	movb $0xE, %ah
-	movb $0, %bh
 	movw $message, %si
 
 print:
 	lodsb
 	orb %al, %al
-	jz halt
+	jz hang
+	movb $0xE, %ah
+	movb $0, %bh
 	int $0x10
 	jmp print
 
-halt:
+hang:
 	hlt
-	jmp halt
+	jmp hang
 
 a20waitout:
 	inb $0x64, %al
