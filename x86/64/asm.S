@@ -201,8 +201,7 @@ trampoline:
 	orl $0x100, %eax
 	wrmsr
 
-	movl %cr0, %eax
-	orl $0x80010001, %eax
+	movl $0x80010001, %eax
 	movl %eax, %cr0
 
 	lgdt 0x8090
