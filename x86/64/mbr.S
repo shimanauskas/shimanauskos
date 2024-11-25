@@ -5,6 +5,7 @@
 _start:
 	cli
 	cld
+
 	xorw %ax, %ax
 	movw %ax, %ds
 	movw %ax, %es
