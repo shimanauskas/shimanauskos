@@ -147,6 +147,8 @@ map:
 .code64
 
 trampoline:
+	cli
+
 	movw $0x20, %ax
 	movw %ax, %ds
 	movw %ax, %es
