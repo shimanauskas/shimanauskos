@@ -3,7 +3,6 @@
 .code16
 
 _start:
-	cli
 	cld
 
 	xorw %ax, %ax
@@ -111,6 +110,7 @@ a20waitin:
 	movl $0x80010001, %eax
 	movl %eax, %cr0
 
+	cli
 	lgdt gdtr
 
 	ljmp $0x10, $trampoline
@@ -147,8 +147,6 @@ map:
 .code64
 
 trampoline:
-	cli
-
 	movw $0x20, %ax
 	movw %ax, %ds
 	movw %ax, %es
