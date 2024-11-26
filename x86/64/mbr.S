@@ -3,8 +3,6 @@
 .code16
 
 _start:
-	cld
-
 	xorw %ax, %ax
 	movw %ax, %ds
 	movw %ax, %es
@@ -59,6 +57,8 @@ a20waitin:
 	addw $24, %di
 	testl %ebx, %ebx
 	jnz 0b
+
+	cld
 
 	xorl %eax, %eax
 	movw $6, %cx
@@ -119,6 +119,7 @@ error:
 	movw $message, %si
 
 print:
+	cld
 	lodsb
 	orb %al, %al
 	jz hang
