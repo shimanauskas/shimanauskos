@@ -124,7 +124,7 @@ print:
 	orb %al, %al
 	jz hang
 	movb $0xE, %ah
-	movb $0, %bh
+	xorb %bh, %bh
 	int $0x10
 	jmp print
 
