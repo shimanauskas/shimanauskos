@@ -18,7 +18,6 @@ void kernel(void){
 	initmm();
 	parseacpi();
 	listlapics();
-	initpit();
 	maplapics();
 	initlapic();
 	calibratelapic();
