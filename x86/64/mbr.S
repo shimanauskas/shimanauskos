@@ -74,8 +74,10 @@ a20waitin:
 
 	movw $0x9000, %di
 	movw $0xA003, (%di)
+
 	movw $0xA000, %di
 	movw $0xB003, (%di)
+
 	movw $0xB000, %di
 	movw $0xC003, (%di)
 
@@ -86,8 +88,10 @@ a20waitin:
 
 	movw $0x9800, %di
 	movw $0xD003, (%di)
+
 	movw $0xD000, %di
 	movw $0xE003, (%di)
+
 	movw $0xE000, %di
 	movw $0xF003, (%di)
 
@@ -155,6 +159,7 @@ trampoline:
 	movw %ax, %gs
 	movw %ax, %ss
 	movq $0x7C00, %rsp
+
 	movabs $0xFFFF800000000000, %rax
 	jmp *%rax
 

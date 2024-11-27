@@ -146,6 +146,7 @@ continue:
 
 	leaq kernel(%rip), %rax
 	call *%rax
+
 	jmp 0b
 
 currlapicid:
@@ -184,6 +185,7 @@ spinunlock:
 	ret
 
 .align 0x40
+
 .code16
 
 trampoline:
@@ -209,6 +211,7 @@ trampoline:
 	ljmp $8, $0x8040
 
 .align 0x40
+
 .code64
 
 	movw $0x10, %ax
@@ -217,6 +220,7 @@ trampoline:
 	movw %ax, %fs
 	movw %ax, %gs
 	movw %ax, %ss
+
 	movabs $0xFFFF800000000008, %rax
 	jmp *%rax
 
