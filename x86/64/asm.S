@@ -78,6 +78,7 @@ isr\n:
 .global spinlock
 .global spinunlock
 .global trampoline
+.global trampolineend
 
 .code64
 
@@ -232,6 +233,8 @@ trampoline:
 
 	.word 0x17
 	.quad 0x8060
+
+trampolineend:
 
 isr0x00:
 	call excdiverr

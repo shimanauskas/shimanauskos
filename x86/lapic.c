@@ -76,10 +76,11 @@ void registerlapic(size_t lapic, uint8_t lapicid){
 }
 
 void initcores(void){
+	size_t trampolinesize = (size_t)&trampolineend - (size_t)&trampoline;
 	int i, j;
 	volatile uint32_t *lapic;
 
-	memcpy((void *)0x8000, (void *)(size_t)&trampoline, 0x9A);
+	memcpy((void *)0x8000, (void *)(size_t)&trampoline, trampolinesize);
 	bumpkbreak(PAGE * (lapics + 1));
 	i = 0;
 	lapic = (uint32_t *)lapicptrs[findid()];
