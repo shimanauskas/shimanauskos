@@ -111,9 +111,9 @@ a20waitin:
 	movl %eax, %cr0
 
 	cli
-	lgdt gdt
+	lgdt gdtr
 
-	ljmp $0x10, $trampoline
+	ljmp $8, $trampoline
 
 error:
 	movw $message, %si
@@ -148,7 +148,7 @@ map:
 .code64
 
 trampoline:
-	movw $0x20, %ax
+	movw $0x10, %ax
 	movw %ax, %ds
 	movw %ax, %es
 	movw %ax, %fs
@@ -170,11 +170,13 @@ dap:
 	.long 0
 
 gdt:
-	.word 0x2F
+	.quad 0
+	.quad 0x00AF98000000FFFF
+	.quad 0x00CF92000000FFFF
+
+gdtr:
+	.word 0x17
 	.quad gdt
-	.skip 6
-	.quad 0x00AF9A000000FFFF, 0
-	.quad 0x00CF92000000FFFF, 0
 
 message:
 	.asciz "Can not load kernel\r\n"

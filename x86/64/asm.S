@@ -62,7 +62,7 @@ isr\n:
 
 .macro IDTENTRY isr, type
 	.word (\isr - _start + 0xFFFF800000000000) & 0xFFFF
-	.word 0x10
+	.word 8
 	.byte 0
 	.byte 0x80 | \type
 	.word ((\isr - _start + 0xFFFF800000000000) >> 0x10) & 0xFFFF
@@ -204,14 +204,14 @@ trampoline:
 	movl $0x80010001, %eax
 	movl %eax, %cr0
 
-	lgdt 0x8060
+	lgdt 0x8078
 
-	ljmp $0x10, $0x8040
+	ljmp $8, $0x8040
 
 .align 0x40
 .code64
 
-	movw $0x20, %ax
+	movw $0x10, %ax
 	movw %ax, %ds
 	movw %ax, %es
 	movw %ax, %fs
@@ -222,11 +222,12 @@ trampoline:
 
 .align 0x20
 
-	.word 0x2F
+	.quad 0
+	.quad 0x00AF98000000FFFF
+	.quad 0x00CF92000000FFFF
+
+	.word 0x17
 	.quad 0x8060
-	.skip 6
-	.quad 0x00AF9A000000FFFF, 0
-	.quad 0x00CF92000000FFFF, 0
 
 isr0x00:
 	call excdiverr
