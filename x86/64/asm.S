@@ -83,42 +83,6 @@ isr\n:
 .code64
 
 _start:
-	jmp continue
-
-.align 8
-
-0:
-	movl $1, %eax
-	xorq %rbx, %rbx
-	cpuid
-	shrl $24, %ebx
-	movabs $lapicids, %rsi
-
-1:
-	movb (%rsi), %al
-	incq %rsi
-	cmpb %al, %bl
-	jne 1b
-
-	movabs $lapicids + 1, %rbx
-	subq %rbx, %rsi
-	shlq $12, %rsi
-	movabs $kbreak, %rsp
-	movq (%rsp), %rsp
-	subq %rsi, %rsp
-
-	leaq idtr(%rip), %rax
-	lidt (%rax)
-	sti
-
-	leaq core(%rip), %rax
-	call *%rax
-
-hang:
-	hlt
-	jmp hang
-
-continue:
 	movb $0x11, %al
 	outb %al, $0x20
 	outb %al, $0xA0
@@ -148,7 +112,36 @@ continue:
 	leaq kernel(%rip), %rax
 	call *%rax
 
-	jmp 0b
+allcores:
+	movl $1, %eax
+	xorq %rbx, %rbx
+	cpuid
+	shrl $24, %ebx
+	movabs $lapicids, %rsi
+
+0:
+	movb (%rsi), %al
+	incq %rsi
+	cmpb %al, %bl
+	jne 0b
+
+	movabs $lapicids + 1, %rbx
+	subq %rbx, %rsi
+	shlq $12, %rsi
+	movabs $kbreak, %rsp
+	movq (%rsp), %rsp
+	subq %rsi, %rsp
+
+	leaq idtr(%rip), %rax
+	lidt (%rax)
+	sti
+
+	leaq core(%rip), %rax
+	call *%rax
+
+hang:
+	hlt
+	jmp hang
 
 currlapicid:
 	pushq %rbx
@@ -222,7 +215,7 @@ trampoline:
 	movw %ax, %gs
 	movw %ax, %ss
 
-	movabs $0xFFFF800000000008, %rax
+	movabs $allcores, %rax
 	jmp *%rax
 
 .align 0x20
