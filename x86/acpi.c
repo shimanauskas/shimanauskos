@@ -1,5 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
+#include <align.h>
 #include <asm.h>
 #include <kprintf.h>
 #include <lapic.h>
@@ -51,7 +52,7 @@ static uint8_t checksum(const void *src, size_t n){
 }
 
 static void *scanrsdp(const void *start, const void *end){
-	char *s = (char *)start;
+	char *s = (char *)align((size_t)start, 16);
 	char *e = (char *)end;
 	struct rsdp *rsdp;
 	struct xsdp *xsdp;
