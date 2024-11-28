@@ -36,6 +36,7 @@ struct sdth{
 
 extern size_t kbreak;
 extern int lapics;
+uint16_t *toebda = (uint16_t *)0x40E;
 
 static uint8_t checksum(const void *src, size_t n){
 	uint8_t sum = 0;
@@ -80,7 +81,7 @@ static void *scanrsdp(const void *start, const void *end){
 
 static void *findrsdp(void){
 	struct rsdp *rsdp;
-	char *start = (char *)((size_t) *(uint16_t *)0x40E << 4);
+	char *start = (char *)((size_t)*toebda << 4);
 	char *end = start + 0x400;
 
 	if((rsdp = scanrsdp(start, end))){
