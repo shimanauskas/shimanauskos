@@ -16,12 +16,14 @@ void kprintf(const char *fmt, ...){
 			i++;
 
 			switch(fmt[i]){
+			case 's':
+				vgaprints(va_arg(args, char *));
+				break;
 			case 'u':
 				vgaprintu(va_arg(args, size_t), 10);
 				break;
 			case 'X':
-				vgaputchar('0');
-				vgaputchar('x');
+				vgaprints("0x");
 				vgaprintu(va_arg(args, size_t), 16);
 				break;
 			}

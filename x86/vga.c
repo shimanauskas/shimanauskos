@@ -66,6 +66,13 @@ void vgaputchar(char c){
 	cursor();
 }
 
+void vgaprints(char *str){
+	while(*str){
+		vgaputchar(*str);
+		str++;
+	}
+}
+
 void vgaprintu(size_t val, size_t base){
 	char digits[] = "0123456789ABCDEF";
 	size_t remainder = val / base;
