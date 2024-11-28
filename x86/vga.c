@@ -77,7 +77,7 @@ void vgaprintu(size_t val, size_t base){
 	char digits[] = "0123456789ABCDEF";
 	size_t remainder = val / base;
 
-	if(remainder != 0){
+	if(remainder){
 		vgaprintu(remainder, base);
 	}
 
