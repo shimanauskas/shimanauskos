@@ -6,16 +6,15 @@
 
 void kprintf(const char *fmt, ...){
 	va_list args;
-	size_t i = 0;
 
 	spinlock();
 	va_start(args, fmt);
 
-	while(fmt[i]){
-		if(fmt[i] == '%'){
-			i++;
+	while(*fmt){
+		if(*fmt == '%'){
+			fmt++;
 
-			switch(fmt[i]){
+			switch(*fmt){
 			case 's':
 				vgaprints(va_arg(args, char *));
 				break;
@@ -28,10 +27,10 @@ void kprintf(const char *fmt, ...){
 				break;
 			}
 		}else{
-			vgaputchar(fmt[i]);
+			vgaputchar(*fmt);
 		}
 
-		i++;
+		fmt++;
 	}
 
 	va_end(args);
