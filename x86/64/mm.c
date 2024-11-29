@@ -58,7 +58,7 @@ uint64_t allocframe(void){
 	stack--;
 
 	if(stack < stackbottom){
-		kprintf("Out of memory!\n");
+		kprintf("Out of memory\n");
 		hang();
 	}
 

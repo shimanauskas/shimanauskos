@@ -166,7 +166,7 @@ static void handlersdt(const struct sdth *h){
 			hang();
 		}
 	}else{
-		kprintf("RSDT not found, can not continue\n");
+		kprintf("RSDT not valid, can not continue\n");
 		hang();
 	}
 }
@@ -188,7 +188,7 @@ static void handlexsdt(const struct sdth *h){
 			hang();
 		}
 	}else{
-		kprintf("XSDT not found, can not continue\n");
+		kprintf("XSDT not valid, can not continue\n");
 		hang();
 	}
 }
@@ -207,7 +207,7 @@ void parseacpi(void){
 			handlexsdt(mapsdt((void *)(size_t)xsdp->xsdt));
 		}
 	}else{
-		kprintf("RSDP not found, can not continue\n");
+		kprintf("RSDP/XSDP not found, can not continue\n");
 		hang();
 	}
 }
