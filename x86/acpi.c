@@ -118,10 +118,10 @@ static void *mapsdt(const struct sdth *h){
 }
 
 static void handlelapic(size_t lapic, uint8_t *ptr){
-	if((uint32_t) *(ptr + 4) & 1){
+	if(*(ptr + 4) & 1){
 		registerlapic(lapic, *(ptr + 3));
 	}else{
-		if((uint32_t) *(ptr + 4) & 2){
+		if(*(ptr + 4) & 2){
 			registerlapic(lapic, *(ptr + 3));
 		}
 	}
