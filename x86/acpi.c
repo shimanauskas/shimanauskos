@@ -137,7 +137,7 @@ static void handlemadt(const struct sdth *h){
 
 		while(ptr < (uint8_t *)h + h->size){
 			if(*ptr == 5){
-				lapic = (size_t) *(ptr + 4);
+				lapic = *(size_t *)(ptr + 4);
 			}
 
 			if(*ptr == 0){
