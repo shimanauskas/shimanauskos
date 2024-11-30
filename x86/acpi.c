@@ -151,14 +151,14 @@ static void handlemadt(const struct sdth *h){
 
 static void handlersdt(const struct sdth *h){
 	size_t i;
-	uint32_t *ptr;
+	uint32_t *sdt;
 
 	if(checksum(h, h->size) == 0){
 		i = (h->size - sizeof(struct sdth)) / 4;
-		ptr = (uint32_t *)(h + 1);
+		sdt = (uint32_t *)(h + 1);
 
 		while(i--){
-			handlemadt(mapsdt((void *)(size_t)ptr[i]));
+			handlemadt(mapsdt((void *)(size_t)sdt[i]));
 		}
 
 		if(lapics == 0){
@@ -173,14 +173,14 @@ static void handlersdt(const struct sdth *h){
 
 static void handlexsdt(const struct sdth *h){
 	size_t i;
-	size_t *ptr;
+	size_t *sdt;
 
 	if(checksum(h, h->size) == 0){
 		i = (h->size - sizeof(struct sdth)) / 8;
-		ptr = (size_t *)(h + 1);
+		sdt = (size_t *)(h + 1);
 
 		while(i--){
-			handlemadt(mapsdt((void *)(size_t)ptr[i]));
+			handlemadt(mapsdt((void *)(size_t)sdt[i]));
 		}
 
 		if(lapics == 0){
