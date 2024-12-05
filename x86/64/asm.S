@@ -37,11 +37,29 @@
 	popq %rax
 .endm
 
+.macro ISREXCNOERRORCODE n
+isr\n:
+	movabs $intnoerrorcode, %rdi
+	movq $\n, %rsi
+	call kprintf
+	jmp hang
+.endm
+
+.macro ISREXCERRORCODE n
+isr\n:
+	movabs $interrorcode, %rdi
+	movq $\n, %rsi
+	popq %rdx
+	call kprintf
+	jmp hang
+.endm
+
 .macro ISRIRQPRIMARY n
 isr\n:
 	PUSHALL
-	movq $\n, %rdi
-	call irqdefault
+	movabs $intnoerrorcode, %rdi
+	movq $\n, %rsi
+	call kprintf
 	movb $0x20, %al
 	outb %al, $0x20
 	POPALL
@@ -51,8 +69,9 @@ isr\n:
 .macro ISRIRQSECONDARY n
 isr\n:
 	PUSHALL
-	movq $\n, %rdi
-	call irqdefault
+	movabs $intnoerrorcode, %rdi
+	movq $\n, %rsi
+	call kprintf
 	movb $0x20, %al
 	outb %al, $0xA0
 	outb %al, $0x20
@@ -229,23 +248,38 @@ trampoline:
 
 trampolineend:
 
-isr0x00:
-	call excdiverr
-	jmp hang
-
-isr0x01:
-	call excdefault
-	jmp hang
-
-isr0x08:
-	addq $8, %rsp
-	call excdefault
-	jmp hang
-
-isr0x0E:
-	popq %rdi
-	call excpagefault
-	jmp hang
+ISREXCNOERRORCODE 0x00
+ISREXCNOERRORCODE 0x01
+ISREXCNOERRORCODE 0x02
+ISREXCNOERRORCODE 0x03
+ISREXCNOERRORCODE 0x04
+ISREXCNOERRORCODE 0x05
+ISREXCNOERRORCODE 0x06
+ISREXCNOERRORCODE 0x07
+ISREXCERRORCODE   0x08
+ISREXCNOERRORCODE 0x09
+ISREXCERRORCODE   0x0A
+ISREXCERRORCODE   0x0B
+ISREXCERRORCODE   0x0C
+ISREXCERRORCODE   0x0D
+ISREXCERRORCODE   0x0E
+ISREXCNOERRORCODE 0x0F
+ISREXCNOERRORCODE 0x10
+ISREXCERRORCODE   0x11
+ISREXCNOERRORCODE 0x12
+ISREXCNOERRORCODE 0x13
+ISREXCNOERRORCODE 0x14
+ISREXCERRORCODE   0x15
+ISREXCNOERRORCODE 0x16
+ISREXCNOERRORCODE 0x17
+ISREXCNOERRORCODE 0x18
+ISREXCNOERRORCODE 0x19
+ISREXCNOERRORCODE 0x1A
+ISREXCNOERRORCODE 0x1B
+ISREXCNOERRORCODE 0x1C
+ISREXCERRORCODE   0x1D
+ISREXCERRORCODE   0x1E
+ISREXCNOERRORCODE 0x1F
 
 isr0x20:
 	PUSHALL
@@ -275,24 +309,8 @@ ISRIRQSECONDARY 0x2A
 ISRIRQSECONDARY 0x2B
 ISRIRQSECONDARY 0x2C
 ISRIRQSECONDARY 0x2D
-
-isr0x2E:
-	PUSHALL
-	call irqataprimary
-	movb $0x20, %al
-	outb %al, $0xA0
-	outb %al, $0x20
-	POPALL
-	iretq
-
-isr0x2F:
-	PUSHALL
-	call irqatasecondary
-	movb $0x20, %al
-	outb %al, $0xA0
-	outb %al, $0x20
-	POPALL
-	iretq
+ISRIRQSECONDARY 0x2E
+ISRIRQSECONDARY 0x2F
 
 isr0x30:
 	PUSHALL
@@ -305,36 +323,36 @@ isr0x30:
 idt:
 	IDTENTRY isr0x00, TRAP
 	IDTENTRY isr0x01, TRAP
-	IDTENTRY isr0x01, INTERRUPT
-	IDTENTRY isr0x01, TRAP
-	IDTENTRY isr0x01, TRAP
-	IDTENTRY isr0x01, TRAP
-	IDTENTRY isr0x01, TRAP
-	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x02, INTERRUPT
+	IDTENTRY isr0x03, TRAP
+	IDTENTRY isr0x04, TRAP
+	IDTENTRY isr0x05, TRAP
+	IDTENTRY isr0x06, TRAP
+	IDTENTRY isr0x07, TRAP
 	IDTENTRY isr0x08, TRAP
-	IDTENTRY isr0x01, TRAP
-	IDTENTRY isr0x08, TRAP
-	IDTENTRY isr0x08, TRAP
-	IDTENTRY isr0x08, TRAP
-	IDTENTRY isr0x08, TRAP
+	IDTENTRY isr0x09, TRAP
+	IDTENTRY isr0x0A, TRAP
+	IDTENTRY isr0x0B, TRAP
+	IDTENTRY isr0x0C, TRAP
+	IDTENTRY isr0x0D, TRAP
 	IDTENTRY isr0x0E, TRAP
-	IDTENTRY isr0x01, TRAP
-	IDTENTRY isr0x01, TRAP
-	IDTENTRY isr0x08, TRAP
-	IDTENTRY isr0x01, TRAP
-	IDTENTRY isr0x01, TRAP
-	IDTENTRY isr0x01, TRAP
-	IDTENTRY isr0x08, TRAP
-	IDTENTRY isr0x01, TRAP
-	IDTENTRY isr0x01, TRAP
-	IDTENTRY isr0x01, TRAP
-	IDTENTRY isr0x01, TRAP
-	IDTENTRY isr0x01, TRAP
-	IDTENTRY isr0x01, TRAP
-	IDTENTRY isr0x01, TRAP
-	IDTENTRY isr0x08, TRAP
-	IDTENTRY isr0x08, TRAP
-	IDTENTRY isr0x01, TRAP
+	IDTENTRY isr0x0F, TRAP
+	IDTENTRY isr0x10, TRAP
+	IDTENTRY isr0x11, TRAP
+	IDTENTRY isr0x12, TRAP
+	IDTENTRY isr0x13, TRAP
+	IDTENTRY isr0x14, TRAP
+	IDTENTRY isr0x15, TRAP
+	IDTENTRY isr0x16, TRAP
+	IDTENTRY isr0x17, TRAP
+	IDTENTRY isr0x18, TRAP
+	IDTENTRY isr0x19, TRAP
+	IDTENTRY isr0x1A, TRAP
+	IDTENTRY isr0x1B, TRAP
+	IDTENTRY isr0x1C, TRAP
+	IDTENTRY isr0x1D, TRAP
+	IDTENTRY isr0x1E, TRAP
+	IDTENTRY isr0x1F, TRAP
 	IDTENTRY isr0x20, INTERRUPT
 	IDTENTRY isr0x21, INTERRUPT
 	IDTENTRY isr0x22, INTERRUPT
@@ -356,6 +374,12 @@ idt:
 idtr:
 	.word 0x30F
 	.quad idt
+
+intnoerrorcode:
+	.asciz "Interrupt: %X\n"
+
+interrorcode:
+	.asciz "Interrupt: %X, error code: %X\n"
 
 lock:
 	.quad 0
