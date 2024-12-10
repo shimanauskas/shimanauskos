@@ -379,7 +379,7 @@ intnoerrorcode:
 	.asciz "Interrupt: %X\n"
 
 interrorcode:
-	.asciz "Interrupt: %X, error code: %X\n"
+	.asciz "Interrupt: %X; error code: %X\n"
 
 lock:
 	.quad 0

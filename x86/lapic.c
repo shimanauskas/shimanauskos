@@ -139,7 +139,7 @@ void listlapics(void){
 	int i = 0;
 
 	while(i < lapics){
-		kprintf("ID: %u, LAPIC: %X\n", lapicids[i], lapicptrs[i]);
+		kprintf("ID: %u; LAPIC: %X\n", lapicids[i], lapicptrs[i]);
 		i++;
 	}
 }
