@@ -7,13 +7,13 @@
 #include <pit.h>
 #include <string.h>
 
+#define EOI (0xB0 / 4)
+#define SPURIOUS (0xF0 / 4)
 #define CMDLO (0x300 / 4)
 #define CMDHI (0x310 / 4)
 #define TIMER (0x320 / 4)
 #define INITCOUNT (0x380 / 4)
 #define CURRCOUNT (0x390 / 4)
-#define EOI (0xB0 / 4)
-#define SPURIOUS (0xF0 / 4)
 
 extern size_t kbreak;
 static uint8_t lapicticks[256];
