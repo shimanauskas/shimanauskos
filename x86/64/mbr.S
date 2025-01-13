@@ -40,10 +40,16 @@ a20waitin:
 	movb $0xAE, %al
 	outb %al, $0x64
 
+	movw $30, %cx
+
+load:
 	movb $0x42, %ah
 	movw $dap, %si
 	int $0x13
 	jc error
+	addw $0x200, 4(%si)
+	incb 8(%si)
+	loop load
 
 	xorl %ebx, %ebx
 	movw $0x500, %di
@@ -168,7 +174,7 @@ trampoline:
 dap:
 	.byte 16
 	.byte 0
-	.word 30
+	.word 1
 	.word 0
 	.word 0x1000
 	.long 1
