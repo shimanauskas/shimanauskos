@@ -40,7 +40,7 @@ a20waitin:
 	movb $0xAE, %al
 	outb %al, $0x64
 
-	movw $30, %cx
+	movw $128, %cx
 
 load:
 	movb $0x42, %ah

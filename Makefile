@@ -18,7 +18,9 @@ CFLAGS = $($(ARCH)/CFLAGS) -I. -O3 -Wpedantic -Wall -Wextra \
 all: $(ARCH)/disk
 
 x86/64/disk: x86/64/mbr x86/64/kernel
-	cat x86/64/mbr x86/64/kernel > x86/64/disk
+	dd if=/dev/zero of=x86/64/disk bs=512 count=129
+	dd if=x86/64/mbr of=x86/64/disk conv=notrunc
+	dd if=x86/64/kernel of=x86/64/disk bs=512 seek=1 conv=notrunc
 
 x86/64/mbr: x86/64/mbr.o
 	$(LD) -o x86/64/mbr --oformat binary -Ttext 0x7C00 x86/64/mbr.o
