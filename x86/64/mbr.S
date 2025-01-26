@@ -195,7 +195,7 @@ gdt:
 	.quad 0x00CF92000000FFFF
 
 gdtr:
-	.word 0x17
+	.word (gdtr - gdt) - 1
 	.quad gdt
 
 message:

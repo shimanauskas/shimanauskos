@@ -239,11 +239,13 @@ trampoline:
 
 .align 0x20
 
+gdt:
 	.quad 0
 	.quad 0x00AF98000000FFFF
 	.quad 0x00CF92000000FFFF
 
-	.word 0x17
+gdtr:
+	.word (gdtr - gdt) - 1
 	.quad 0x8060
 
 trampolineend:
@@ -372,7 +374,7 @@ idt:
 	IDTENTRY isr0x30, INTERRUPT
 
 idtr:
-	.word 0x30F
+	.word (idtr - idt) - 1
 	.quad idt
 
 intnoerrorcode:
