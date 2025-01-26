@@ -1,3 +1,12 @@
+.macro partition flag, type, start, size
+	.byte \flag
+	.skip 3
+	.byte \type
+	.skip 3
+	.long \start
+	.long \size
+.endm
+
 .global _start
 
 .code16
@@ -191,6 +200,13 @@ gdtr:
 
 message:
 	.asciz "Can not load kernel\r\n"
+
+. = 446
+
+partition 0x80, 0x7F, 1, 128
+partition 0, 0, 0, 0
+partition 0, 0, 0, 0
+partition 0, 0, 0, 0
 
 . = 510
 
