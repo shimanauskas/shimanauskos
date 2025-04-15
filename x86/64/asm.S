@@ -320,6 +320,8 @@ isr0x30:
 	POPALL
 	iretq
 
+.data
+
 .align 8
 
 idt:
@@ -383,5 +385,9 @@ intnoerrorcode:
 interrorcode:
 	.asciz "Interrupt: %X; error code: %X\n"
 
+.bss
+
+.align 8
+
 lock:
-	.quad 0
+	.skip 8
