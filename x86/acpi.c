@@ -136,7 +136,7 @@ static void handlersdt(const struct sdth *h){
 	size_t i;
 	uint32_t *sdt;
 
-	if(checksum(h, h->size) == 0){
+	if(memcmp(h, "RSDT", 4) == 0 && checksum(h, h->size) == 0){
 		i = (h->size - sizeof(struct sdth)) / 4;
 		sdt = (uint32_t *)(h + 1);
 
@@ -153,7 +153,7 @@ static void handlexsdt(const struct sdth *h){
 	size_t i;
 	size_t *sdt;
 
-	if(checksum(h, h->size) == 0){
+	if(memcmp(h, "XSDT", 4) == 0 && checksum(h, h->size) == 0){
 		i = (h->size - sizeof(struct sdth)) / 8;
 		sdt = (size_t *)(h + 1);
 
