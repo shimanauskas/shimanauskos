@@ -1,4 +1,4 @@
-.macro partition flag, type, start, size
+.macro PARTITION flag, type, start, size
 	.byte \flag
 	.skip 3
 	.byte \type
@@ -203,11 +203,9 @@ message:
 
 . = 446
 
-partition 0x80, 0x7F, 1, 128
-partition 0, 0, 0, 0
-partition 0, 0, 0, 0
-partition 0, 0, 0, 0
-
-. = 510
+PARTITION 0x80, 0x7F, 1, 128
+PARTITION 0, 0, 0, 0
+PARTITION 0, 0, 0, 0
+PARTITION 0, 0, 0, 0
 
 .word 0xAA55
