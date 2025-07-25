@@ -143,9 +143,6 @@ static void handlersdt(const struct sdth *h){
 		while(i--){
 			handlemadt(mapsdt((void *)(size_t)sdt[i]));
 		}
-	}else{
-		kprintf("RSDT not valid, can not continue\n");
-		hang();
 	}
 }
 
@@ -160,9 +157,6 @@ static void handlexsdt(const struct sdth *h){
 		while(i--){
 			handlemadt(mapsdt((void *)(size_t)sdt[i]));
 		}
-	}else{
-		kprintf("XSDT not valid, can not continue\n");
-		hang();
 	}
 }
 
@@ -186,9 +180,6 @@ void parseacpi(void){
 			xsdp = (struct xsdp *)rsdp;
 			handlexsdt(mapsdt((void *)(size_t)xsdp->xsdt));
 		}
-	}else{
-		kprintf("RSDP/XSDP not found, can not continue\n");
-		hang();
 	}
 
 	if(lapics == 0){
