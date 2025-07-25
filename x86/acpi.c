@@ -143,11 +143,6 @@ static void handlersdt(const struct sdth *h){
 		while(i--){
 			handlemadt(mapsdt((void *)(size_t)sdt[i]));
 		}
-
-		if(lapics == 0){
-			kprintf("No local APICS found, can not continue\n");
-			hang();
-		}
 	}else{
 		kprintf("RSDT not valid, can not continue\n");
 		hang();
@@ -164,11 +159,6 @@ static void handlexsdt(const struct sdth *h){
 
 		while(i--){
 			handlemadt(mapsdt((void *)(size_t)sdt[i]));
-		}
-
-		if(lapics == 0){
-			kprintf("No local APICS found, can not continue\n");
-			hang();
 		}
 	}else{
 		kprintf("XSDT not valid, can not continue\n");
@@ -198,6 +188,11 @@ void parseacpi(void){
 		}
 	}else{
 		kprintf("RSDP/XSDP not found, can not continue\n");
+		hang();
+	}
+
+	if(lapics == 0){
+		kprintf("No local APICs found, can not continue\n");
 		hang();
 	}
 }
