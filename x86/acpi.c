@@ -79,22 +79,6 @@ static void *scanrsdp(const void *start, const void *end){
 	return 0;
 }
 
-static void *findrsdp(void){
-	struct rsdp *rsdp;
-	char *start = (char *)((size_t)*toebda << 4);
-	char *end = start + 0x400;
-
-	if((rsdp = scanrsdp(start, end))){
-		return rsdp;
-	}
-
-	if((rsdp = scanrsdp((void *)0xE0000, (void *)0x100000))){
-		return rsdp;
-	}
-
-	return 0;
-}
-
 static void *mapsdt(const struct sdth *h){
 	size_t vaddr = kbreak + ((size_t)h & (PAGE - 1));
 	size_t paddr = (size_t)h & ~(PAGE - 1);
@@ -193,8 +177,15 @@ static void handlexsdt(const struct sdth *h){
 }
 
 void parseacpi(void){
-	struct rsdp *rsdp = findrsdp();
+	struct rsdp *rsdp;
 	struct xsdp *xsdp;
+
+	char *start = (char *)((size_t)*toebda << 4);
+	char *end = start + 0x400;
+
+	if((rsdp = scanrsdp(start, end))){};
+
+	if((rsdp = scanrsdp((void *)0xE0000, (void *)0x100000))){};
 
 	if(rsdp){
 		if(rsdp->revision == 0){
