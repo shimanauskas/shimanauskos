@@ -173,9 +173,9 @@ void parseacpi(void){
 	char *start = (char *)((size_t)*toebda << 4);
 	char *end = start + 0x400;
 
-	if((rsdp = scanrsdp(start, end))){};
-
-	if((rsdp = scanrsdp((void *)0xE0000, (void *)0x100000))){};
+	if(!(rsdp = scanrsdp(start, end))){
+		rsdp = scanrsdp((void *)0xE0000, (void *)0x100000);
+	}
 
 	if(rsdp){
 		if(rsdp->revision == 0){
