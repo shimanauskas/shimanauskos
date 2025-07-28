@@ -21,5 +21,5 @@ SECTIONS{
 		*(.bss)
 	}
 
-	end = 0xFFFFFFFF80008000;
+	end = .;
 }
