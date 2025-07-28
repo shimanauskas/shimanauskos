@@ -35,7 +35,7 @@ x86/64/disk: x86/64/loader x86/64/kernel
 	dd if=x86/64/kernel of=x86/64/disk conv=notrunc seek=2
 
 x86/64/run:
-	qemu-system-x86_64 -drive format=raw,file=x86/64/disk -smp cores=64
+	qemu-system-x86_64 -drive format=raw,file=x86/64/disk -smp cores=2
 
 run: all $(ARCH)/run
 
