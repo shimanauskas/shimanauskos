@@ -17,10 +17,11 @@ CFLAGS = $($(ARCH)/CFLAGS) -I. -O3 -Wpedantic -Wall -Wextra -ffreestanding \
 
 all: $(ARCH)/disk
 
-x86/64/disk: x86/64/loader x86/64/kernel
-	dd if=/dev/zero of=x86/64/disk bs=512 count=66
-	dd if=x86/64/loader of=x86/64/disk conv=notrunc
-	dd if=x86/64/kernel of=x86/64/disk bs=512 seek=2 conv=notrunc
+%.o: %.c
+	$(CC) -c -o $*.o $(CFLAGS) $*.c
+
+%.o: %.S
+	$(AS) -c -o $*.o $*.S
 
 x86/64/loader: x86/64/loader.o
 	$(LD) -o x86/64/loader --oformat binary -Ttext 0x7C00 x86/64/loader.o
@@ -28,19 +29,18 @@ x86/64/loader: x86/64/loader.o
 x86/64/kernel: $(OBJ) x86/64/kernel.ld
 	$(LD) -o x86/64/kernel --oformat binary -T x86/64/kernel.ld $(OBJ)
 
-%.o: %.c
-	$(CC) -c -o $*.o $(CFLAGS) $*.c
+x86/64/disk: x86/64/loader x86/64/kernel
+	dd if=/dev/zero of=x86/64/disk count=66
+	dd if=x86/64/loader of=x86/64/disk conv=notrunc
+	dd if=x86/64/kernel of=x86/64/disk conv=notrunc seek=2
 
-%.o: %.S
-	$(AS) -c -o $*.o $*.S
+x86/64/run:
+	qemu-system-x86_64 -drive format=raw,file=x86/64/disk -smp cores=64
 
 run: all $(ARCH)/run
 
-x86/64/run:
-	qemu-system-x86_64 -drive format=raw,file=x86/64/disk -smp cores=2
+x86/64/clean:
+	rm -f x86/64/loader x86/64/kernel x86/64/disk x86/64/*.o x86/*.o
 
 clean: $(ARCH)/clean
 	rm -f *.o
-
-x86/64/clean:
-	rm -f x86/64/loader x86/64/kernel x86/64/disk x86/64/*.o x86/*.o
