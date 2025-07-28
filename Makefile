@@ -25,7 +25,7 @@ x86/64/disk: x86/64/loader x86/64/kernel
 x86/64/loader: x86/64/loader.o
 	$(LD) -o x86/64/loader --oformat binary -Ttext 0x7C00 x86/64/loader.o
 
-x86/64/kernel: $(OBJ)
+x86/64/kernel: $(OBJ) x86/64/kernel.ld
 	$(LD) -o x86/64/kernel --oformat binary -T x86/64/kernel.ld $(OBJ)
 
 %.o: %.c
