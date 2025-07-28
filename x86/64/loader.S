@@ -49,16 +49,17 @@ a20waitin:
 	movb $0xAE, %al
 	outb %al, $0x64
 
-	movw $128, %cx
-
-load:
 	movb $0x42, %ah
-	movw $dap, %si
+	movw $daploader, %si
 	int $0x13
+	movw $msgloader, %si
 	jc error
-	addw $0x200, 4(%si)
-	incb 8(%si)
-	loop load
+
+	movb $0x42, %ah
+	movw $dapkernel, %si
+	int $0x13
+	movw $msgkernel, %si
+	jc error
 
 	xorl %ebx, %ebx
 	movw $0x500, %di
@@ -79,46 +80,53 @@ load:
 	movw $6, %cx
 	rep stosl
 
+	movw $0x7000, %ax
+	movw %ax, %ds
+	movw %ax, %es
+
 	xorl %eax, %eax
-	movw $0x1C00, %cx
-	movw $0x9000, %di
+	movw $0x2800, %cx
+	movw $0x6000, %di
 	rep stosl
 
-	movw $0x9FF8, %di
-	movw $0x9003, (%di)
+	movw $0xF000, %di
+	movl $0x7E003, (%di)
 
-	movw $0x9000, %di
-	movw $0xA003, (%di)
+	movw $0xE000, %di
+	movl $0x7D003, (%di)
 
-	movw $0xA000, %di
-	movw $0xB003, (%di)
-
-	movw $0xB000, %di
-	movw $0xC003, (%di)
+	movw $0xD000, %di
+	movl $0x7C003, (%di)
 
 	movl $3, %eax
 	movw $0x100, %cx
-	movw $0xC000, %di
+	movl $0xC000, %edi
 	call map
 
-	movw $0x9800, %di
-	movw $0xD003, (%di)
+	movw $0xF800, %di
+	movl $0x7F003, (%di)
 
-	movw $0xD000, %di
-	movw $0xE003, (%di)
+	movw $0xFFF8, %di
+	movl $0x7B003, (%di)
 
-	movw $0xE000, %di
-	movw $0xF003, (%di)
+	movw $0xBFF0, %di
+	movl $0x77003, (%di)
+
+	movw $0x7000, %di
+	movl $0x76003, (%di)
 
 	movl $0x10003, %eax
-	movw $0x20, %cx
-	movw $0xF000, %di
+	movw $8, %cx
+	movl $0x6000, %edi
 	call map
+
+	xorw %ax, %ax
+	movw %ax, %ds
 
 	movl $0xA0, %eax
 	movl %eax, %cr4
 
-	movl $0x9000, %eax
+	movl $0x7F000, %eax
 	movl %eax, %cr3
 
 	movl $0xC0000080, %ecx
@@ -135,9 +143,6 @@ load:
 	ljmp $8, $trampoline
 
 error:
-	movw $message, %si
-
-print:
 	cld
 	lodsb
 	orb %al, %al
@@ -145,7 +150,7 @@ print:
 	movb $0xE, %ah
 	xorb %bh, %bh
 	int $0x10
-	jmp print
+	jmp error
 
 hang:
 	hlt
@@ -164,6 +169,26 @@ map:
 	loop map
 	ret
 
+daploader:
+	.byte 16
+	.byte 0
+	.word 1
+	.word 0x7E00
+	.word 0
+	.quad 1
+
+msgloader:
+	.asciz "Can not load the rest of loader\r\n"
+
+. = 446
+
+PARTITION 0x80, 0x7F, 1, 128
+PARTITION 0, 0, 0, 0
+PARTITION 0, 0, 0, 0
+PARTITION 0, 0, 0, 0
+
+.word 0xAA55
+
 .code64
 
 trampoline:
@@ -175,19 +200,18 @@ trampoline:
 	movw %ax, %ss
 	movq $0x7C00, %rsp
 
-	movabs $0xFFFF800000000000, %rax
+	movq $0xFFFFFFFF80000000, %rax
 	jmp *%rax
 
 .align 8
 
-dap:
+dapkernel:
 	.byte 16
 	.byte 0
-	.word 1
+	.word 64
 	.word 0
 	.word 0x1000
-	.long 1
-	.long 0
+	.quad 2
 
 gdt:
 	.quad 0
@@ -198,14 +222,7 @@ gdtr:
 	.word (gdtr - gdt) - 1
 	.quad gdt
 
-message:
+msgkernel:
 	.asciz "Can not load kernel\r\n"
 
-. = 446
-
-PARTITION 0x80, 0x7F, 1, 128
-PARTITION 0, 0, 0, 0
-PARTITION 0, 0, 0, 0
-PARTITION 0, 0, 0, 0
-
-.word 0xAA55
+. = 0x400

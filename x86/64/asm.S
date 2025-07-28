@@ -39,7 +39,7 @@
 
 .macro ISREXCNOERRORCODE n
 isr\n:
-	movabs $intnoerrorcode, %rdi
+	movq $intnoerrorcode, %rdi
 	movq $\n, %rsi
 	call kprintf
 	jmp hang
@@ -47,7 +47,7 @@ isr\n:
 
 .macro ISREXCERRORCODE n
 isr\n:
-	movabs $interrorcode, %rdi
+	movq $interrorcode, %rdi
 	movq $\n, %rsi
 	popq %rdx
 	call kprintf
@@ -57,7 +57,7 @@ isr\n:
 .macro ISRIRQPRIMARY n
 isr\n:
 	PUSHALL
-	movabs $intnoerrorcode, %rdi
+	movq $intnoerrorcode, %rdi
 	movq $\n, %rsi
 	call kprintf
 	movb $0x20, %al
@@ -69,7 +69,7 @@ isr\n:
 .macro ISRIRQSECONDARY n
 isr\n:
 	PUSHALL
-	movabs $intnoerrorcode, %rdi
+	movq $intnoerrorcode, %rdi
 	movq $\n, %rsi
 	call kprintf
 	movb $0x20, %al
@@ -80,12 +80,12 @@ isr\n:
 .endm
 
 .macro IDTENTRY isr, type
-	.word (\isr - _start + 0xFFFF800000000000) & 0xFFFF
+	.word (\isr - _start + 0xFFFFFFFF80000000) & 0xFFFF
 	.word 8
 	.byte 0
 	.byte 0x80 | \type
-	.word ((\isr - _start + 0xFFFF800000000000) >> 0x10) & 0xFFFF
-	.quad (\isr - _start + 0xFFFF800000000000) >> 0x20
+	.word ((\isr - _start + 0xFFFFFFFF80000000) >> 0x10) & 0xFFFF
+	.quad (\isr - _start + 0xFFFFFFFF80000000) >> 0x20
 .endm
 
 .global _start
@@ -136,7 +136,7 @@ allcores:
 	xorq %rbx, %rbx
 	cpuid
 	shrl $24, %ebx
-	movabs $lapicids, %rsi
+	movq $lapicids, %rsi
 
 0:
 	movb (%rsi), %al
@@ -144,10 +144,10 @@ allcores:
 	cmpb %al, %bl
 	jne 0b
 
-	movabs $lapicids + 1, %rbx
+	movq $lapicids + 1, %rbx
 	subq %rbx, %rsi
 	shlq $12, %rsi
-	movabs $kbreak, %rsp
+	movq $kbreak, %rsp
 	movq (%rsp), %rsp
 	subq %rsi, %rsp
 
@@ -208,7 +208,7 @@ trampoline:
 	movl $0xA0, %eax
 	movl %eax, %cr4
 
-	movl $0x9000, %eax
+	movl $0x7F000, %eax
 	movl %eax, %cr3
 
 	movl $0xC0000080, %ecx
@@ -234,7 +234,7 @@ trampoline:
 	movw %ax, %gs
 	movw %ax, %ss
 
-	movabs $allcores, %rax
+	movq $allcores, %rax
 	jmp *%rax
 
 .align 0x20

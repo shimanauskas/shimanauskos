@@ -1,7 +1,7 @@
 ENTRY(_start)
 
 SECTIONS{
-	. = 0xFFFF800000000000;
+	. = 0xFFFFFFFF80000000;
 
 	.text : {
 		*(.text)
@@ -21,5 +21,5 @@ SECTIONS{
 		*(.bss)
 	}
 
-	end = 0xFFFF800000020000;
+	end = 0xFFFFFFFF80008000;
 }

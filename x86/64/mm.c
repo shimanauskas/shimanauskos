@@ -15,10 +15,10 @@ struct E820entry{
 	uint32_t type, acpi;
 };
 
-uint64_t kbreak = (uint64_t)0xFFFF800000021000;
-uint64_t zeropage = (uint64_t)0xFFFF800000020000;
-static uint64_t *stack = (uint64_t *)0xFFFF800000021000;
-static uint64_t *stackbottom = (uint64_t *)0xFFFF800000021000;
+uint64_t kbreak = (uint64_t)0xFFFFFFFF80009000;
+uint64_t zeropage = (uint64_t)0xFFFFFFFF80008000;
+static uint64_t *stack = (uint64_t *)0xFFFFFFFF80009000;
+static uint64_t *stackbottom = (uint64_t *)0xFFFFFFFF80009000;
 
 void initmm(void){
 	struct E820entry *entry = (struct E820entry *)E820START;
@@ -71,7 +71,7 @@ void freeframe(uint64_t frame){
 }
 
 static void *mapzeropage(uint64_t vaddr, uint64_t paddr){
-	uint64_t *pml1 = (uint64_t *)0xFFFFFF8000000000;
+	uint64_t *pml1 = (uint64_t *)0xFFFF800000000000;
 	uint64_t pml1index = (vaddr & 0xFFFFFFFFFFFF) >> 12;
 
 	pml1[pml1index] = paddr | RW | PRESENT;
@@ -82,10 +82,10 @@ static void *mapzeropage(uint64_t vaddr, uint64_t paddr){
 }
 
 void *mappage(uint64_t vaddr, uint64_t paddr, uint16_t flags){
-	uint64_t *pml4 = (uint64_t *)0xFFFFFFFFFFFFF000;
-	uint64_t *pml3 = (uint64_t *)0xFFFFFFFFFFE00000;
-	uint64_t *pml2 = (uint64_t *)0xFFFFFFFFC0000000;
-	uint64_t *pml1 = (uint64_t *)0xFFFFFF8000000000;
+	uint64_t *pml4 = (uint64_t *)0xFFFF804020100000;
+	uint64_t *pml3 = (uint64_t *)0xFFFF804020000000;
+	uint64_t *pml2 = (uint64_t *)0xFFFF804000000000;
+	uint64_t *pml1 = (uint64_t *)0xFFFF800000000000;
 
 	uint64_t pml4index = (vaddr & 0xFFFFFFFFFFFF) >> 39;
 	uint64_t pml3index = (vaddr & 0xFFFFFFFFFFFF) >> 30; 
