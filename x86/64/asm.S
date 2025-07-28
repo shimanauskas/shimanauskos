@@ -124,12 +124,10 @@ _start:
 	outb %al, $0x21
 	outb %al, $0xA1
 
-	leaq idtr(%rip), %rax
-	lidt (%rax)
+	lidt idtr
 	sti
 
-	leaq kernel(%rip), %rax
-	call *%rax
+	call kernel
 
 allcores:
 	movl $1, %eax
@@ -151,12 +149,10 @@ allcores:
 	movq (%rsp), %rsp
 	subq %rsi, %rsp
 
-	leaq idtr(%rip), %rax
-	lidt (%rax)
+	lidt idtr
 	sti
 
-	leaq core(%rip), %rax
-	call *%rax
+	call core
 
 hang:
 	hlt
