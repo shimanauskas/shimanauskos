@@ -183,14 +183,14 @@ outb:
 
 spinlock:
 	movq $1, %rax
-	xchgq %rax, lock(%rip)
+	xchgq %rax, lock
 	testq %rax, %rax
 	jnz spinlock
 	ret
 
 spinunlock:
 	xorq %rax, %rax
-	xchgq %rax, lock(%rip)
+	xchgq %rax, lock
 	ret
 
 .align 0x40
