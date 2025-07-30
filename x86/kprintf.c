@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <stdarg.h>
 #include <asm.h>
+#include <kprintf.h>
 #include <vga.h>
 
 void kprintf(const char *fmt, ...){

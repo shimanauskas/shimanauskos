@@ -3,6 +3,7 @@
 #include <acpi.h>
 #include <asm.h>
 #include <heap.h>
+#include <kernel.h>
 #include <kprintf.h>
 #include <lapic.h>
 #include <mm.h>
@@ -13,7 +14,7 @@
 extern char bss[], end[];
 
 void kernel(void){
-	memset(bss, 0, end - bss);
+	memset(bss, 0, (size_t)(end - bss));
 	vgaclear();
 	initmm();
 	parseacpi();

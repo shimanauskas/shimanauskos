@@ -81,21 +81,21 @@ void initcores(void){
 	volatile uint32_t *lapic;
 
 	memcpy((void *)0x8000, (void *)(size_t)&trampoline, trampolinesize);
-	bumpkbreak(PAGE * (lapics + 1));
+	bumpkbreak((size_t)(PAGE * (lapics + 1)));
 	i = 0;
 	lapic = (uint32_t *)lapicptrs[findid()];
 
 	while(i < lapics){
 		if(lapicids[i] != currlapicid()){
-			lapic[CMDHI] = lapicids[i] << 24;
+			lapic[CMDHI] = (uint32_t)(lapicids[i] << 24);
 			lapic[CMDLO] = 0xC500;
-			lapic[CMDHI] = lapicids[i] << 24;
+			lapic[CMDHI] = (uint32_t)(lapicids[i] << 24);
 			lapic[CMDLO] = 0x8500;
 			lapicsleep(10000);
 			j = 0;
 
 			while(j < 2) {
-				lapic[CMDHI] = lapicids[i] << 24;
+				lapic[CMDHI] = (uint32_t)(lapicids[i] << 24);
 				lapic[CMDLO] = 0x608;
 				lapicsleep(200);
 				j++;
@@ -122,7 +122,7 @@ void lapicsleep(size_t us){
 
 	lapicticks[findid()] = 1;
 	lapic = (uint32_t *)lapicptrs[findid()];
-	lapic[INITCOUNT] = us * ticksper1us;
+	lapic[INITCOUNT] = (uint32_t)(us * ticksper1us);
 
 	while(lapicticks[findid()]){
 		halt();

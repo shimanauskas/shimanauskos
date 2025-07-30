@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <align.h>
 #include <asm.h>
+#include <heap.h>
 #include <kprintf.h>
 #include <mm.h>
 #include <string.h>

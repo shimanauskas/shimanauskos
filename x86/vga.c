@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <asm.h>
 #include <string.h>
+#include <vga.h>
 
 #define WIDTH 80
 #define HEIGHT 25
@@ -55,7 +56,7 @@ void vgaputchar(char c){
 	if(c == '\n'){
 		newline();
 	}else{
-		vga[POSITION] = c | COLOR;
+		vga[POSITION] = (uint16_t)(c | COLOR);
 		x++;
 
 		if(x >= WIDTH){
@@ -66,7 +67,7 @@ void vgaputchar(char c){
 	cursor();
 }
 
-void vgaprints(char *str){
+void vgaprints(const char *str){
 	while(*str){
 		vgaputchar(*str);
 		str++;

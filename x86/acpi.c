@@ -1,5 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
+#include <acpi.h>
 #include <asm.h>
 #include <kprintf.h>
 #include <lapic.h>
@@ -44,7 +45,7 @@ static uint8_t checksum(const void *src, size_t n){
 
 	while(n){
 		n--;
-		sum += s[n];
+		sum = (uint8_t)(sum + s[n]);
 	}
 
 	return sum;
@@ -65,7 +66,7 @@ static void *scanrsdp(const void *start, const void *end){
 
 			if(rsdp->revision == 2){
 				xsdp = (struct xsdp *)rsdp;
-				sum += checksum(xsdp, sizeof(struct xsdp));
+				sum = (uint8_t)(sum + checksum(xsdp, sizeof(struct xsdp)));
 			}
 
 			if(sum == 0){
@@ -81,7 +82,7 @@ static void *scanrsdp(const void *start, const void *end){
 
 static void *mapsdt(const struct sdth *h){
 	size_t vaddr = kbreak + ((size_t)h & (PAGE - 1));
-	size_t paddr = (size_t)h & ~(PAGE - 1);
+	size_t paddr = (size_t)h & ~((size_t)PAGE - 1);
 
 	while(vaddr + sizeof(struct sdth) > kbreak){
 		mappage(kbreak, paddr, PRESENT);
