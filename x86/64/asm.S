@@ -181,11 +181,14 @@ outb:
 	outb %al, %dx
 	ret
 
+0:
+	pause
+
 spinlock:
 	movq $1, %rax
 	xchgq %rax, lock
 	testq %rax, %rax
-	jnz spinlock
+	jnz 0b
 	ret
 
 spinunlock:
