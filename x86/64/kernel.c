@@ -33,6 +33,6 @@ void core(void){
 
 	while(1){
 		lapicsleep(1000000);
-		kprintf("%X\n", currlapicid());
+		kprintf("%u\n", currlapicid());
 	}
 }
