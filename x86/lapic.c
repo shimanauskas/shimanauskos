@@ -61,18 +61,9 @@ void calibratelapic(void){
 }
 
 void registerlapic(size_t lapic, uint8_t lapicid){
-	int i = 0;
-
-	while(i < lapics && lapicids[i] != lapicid){
-		i++;
-	}
-
-	lapicptrs[i] = lapic;
-	lapicids[i] = lapicid;
-
-	if(i == lapics){
-		lapics++;
-	}
+	lapicptrs[lapics] = lapic;
+	lapicids[lapics] = lapicid;
+	lapics++;
 }
 
 void initcores(void){
