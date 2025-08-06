@@ -17,9 +17,9 @@
 
 extern size_t kbreak;
 static uint8_t lapicticks[256];
-static size_t lapicptrs[256];
 static size_t ticksper1us;
 uint8_t lapicids[256];
+volatile uint32_t *lapic;
 int lapics;
 
 static int findid(void){
@@ -33,35 +33,22 @@ static int findid(void){
 }
 
 void maplapics(void){
-	int i = 0;
-
-	while(i < lapics){
-		lapicptrs[i] = (size_t)mappage(kbreak, lapicptrs[i],
-		RW | PRESENT);
-		kbreak += PAGE;
-		i++;
-	}
+	lapic = (uint32_t *)mappage(kbreak, (size_t)lapic, RW | PRESENT);
+	kbreak += PAGE;
 }
 
 void initlapic(void){
-	uint32_t *lapic;
-
-	lapic = (uint32_t *)lapicptrs[findid()];
 	lapic[SPURIOUS] = 0x10F;
 	lapic[TIMER] = 0x30;
 }
 
 void calibratelapic(void){
-	uint32_t *lapic;
-
-	lapic = (uint32_t *)lapicptrs[findid()];
 	lapic[INITCOUNT] = 0xFFFFFFFF;
 	pitsleep(1);
 	ticksper1us = (0xFFFFFFFF - lapic[CURRCOUNT]) / 1000;
 }
 
-void registerlapic(size_t lapic, uint8_t lapicid){
-	lapicptrs[lapics] = lapic;
+void registerlapic(uint8_t lapicid){
 	lapicids[lapics] = lapicid;
 	lapics++;
 }
@@ -69,12 +56,10 @@ void registerlapic(size_t lapic, uint8_t lapicid){
 void initcores(void){
 	size_t trampolinesize = (size_t)&trampolineend - (size_t)&trampoline;
 	int i, j;
-	volatile uint32_t *lapic;
 
 	memcpy((void *)0x8000, (void *)(size_t)&trampoline, trampolinesize);
 	bumpkbreak((size_t)(PAGE * (lapics + 1)));
 	i = 0;
-	lapic = (uint32_t *)lapicptrs[findid()];
 
 	while(i < lapics){
 		if(lapicids[i] != currlapicid()){
@@ -98,21 +83,15 @@ void initcores(void){
 }
 
 void irqlapictimer(void){
-	uint32_t *lapic;
-
 	if(lapicticks[findid()]){
 		lapicticks[findid()] = 0;
 	}
 
-	lapic = (uint32_t *)lapicptrs[findid()];
 	lapic[EOI] = 0;
 }
 
 void lapicsleep(size_t us){
-	uint32_t *lapic;
-
 	lapicticks[findid()] = 1;
-	lapic = (uint32_t *)lapicptrs[findid()];
 	lapic[INITCOUNT] = (uint32_t)(us * ticksper1us);
 
 	while(lapicticks[findid()]){
@@ -129,8 +108,10 @@ void testlapictimer(void){
 void listlapics(void){
 	int i = 0;
 
+	kprintf("LAPIC: %X\n", lapic);
+
 	while(i < lapics){
-		kprintf("ID: %u; LAPIC: %X\n", lapicids[i], lapicptrs[i]);
+		kprintf("ID: %u\n", lapicids[i]);
 		i++;
 	}
 }

@@ -36,6 +36,7 @@ struct sdth{
 };
 
 extern size_t kbreak;
+extern uint32_t *lapic;
 extern int lapics;
 uint16_t *toebda = (uint16_t *)0x40E;
 
@@ -101,27 +102,26 @@ static void *mapsdt(const struct sdth *h){
 	return (struct sdth *)vaddr;
 }
 
-static void handlelapic(size_t lapic, uint8_t *ptr){
+static void handlelapic(uint8_t *ptr){
 	if(*(ptr + 4) & 1){
-		registerlapic(lapic, *(ptr + 3));
+		registerlapic(*(ptr + 3));
 	}else{
 		if(*(ptr + 4) & 2){
-			registerlapic(lapic, *(ptr + 3));
+			registerlapic(*(ptr + 3));
 		}
 	}
 }
 
 static void handlemadt(const struct sdth *h){
-	size_t lapic;
 	uint8_t *ptr;
 
 	if(memcmp(h, "APIC", 4) == 0 && checksum(h, h->size) == 0){
-		lapic = (size_t) *(uint32_t *)(h + 1);
+		lapic = (uint32_t *)(size_t) *(uint32_t *)(h + 1);
 		ptr = (uint8_t *)(h + 1) + 8;
 
 		while(ptr < (uint8_t *)h + h->size){
 			if(*ptr == 5){
-				lapic = *(size_t *)(ptr + 4);
+				lapic = (uint32_t *) *(size_t *)(ptr + 4);
 			}
 
 			ptr += *(ptr + 1);
@@ -131,7 +131,7 @@ static void handlemadt(const struct sdth *h){
 
 		while(ptr < (uint8_t *)h + h->size){
 			if(*ptr == 0){
-				handlelapic(lapic, ptr);
+				handlelapic(ptr);
 			}
 
 			ptr += *(ptr + 1);
