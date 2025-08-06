@@ -67,7 +67,7 @@ static void *scanrsdp(const void *start, const void *end){
 
 			if(rsdp->revision == 2){
 				xsdp = (struct xsdp *)rsdp;
-				sum = (uint8_t)(sum + checksum(xsdp, sizeof(struct xsdp)));
+				sum = checksum(xsdp, sizeof(struct xsdp));
 			}
 
 			if(sum == 0){
