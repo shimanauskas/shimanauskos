@@ -22,16 +22,6 @@ uint8_t lapicids[256];
 volatile uint32_t *lapic;
 int lapics;
 
-static int findid(void){
-	int i = 0;
-
-	while(lapicids[i] != currlapicid()){
-		i++;
-	}
-
-	return i;
-}
-
 void maplapics(void){
 	lapic = (uint32_t *)mappage(kbreak, (size_t)lapic, RW | PRESENT);
 	kbreak += PAGE;
@@ -83,18 +73,18 @@ void initcores(void){
 }
 
 void irqlapictimer(void){
-	if(lapicticks[findid()]){
-		lapicticks[findid()] = 0;
+	if(lapicticks[currlapicid()]){
+		lapicticks[currlapicid()] = 0;
 	}
 
 	lapic[EOI] = 0;
 }
 
 void lapicsleep(size_t us){
-	lapicticks[findid()] = 1;
+	lapicticks[currlapicid()] = 1;
 	lapic[INITCOUNT] = (uint32_t)(us * ticksper1us);
 
-	while(lapicticks[findid()]){
+	while(lapicticks[currlapicid()]){
 		halt();
 	}
 }
