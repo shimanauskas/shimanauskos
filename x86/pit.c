@@ -4,22 +4,21 @@
 #include <kprintf.h>
 #include <pit.h>
 
-#define DIVIDER 1193
+#define FREQ 1193182
 
 static size_t pitticks;
 
 void irqpit(void){
-	if(pitticks){
-		pitticks--;
-	}
+	pitticks = 0;
 }
 
 void pitsleep(size_t ms){
-	outb(0x43, 0x34);
-	outb(0x40, (uint8_t)DIVIDER);
-	outb(0x40, (uint8_t)(DIVIDER >> 8));
+	uint64_t count = FREQ * (uint64_t)ms / 1000;
 
-	pitticks = ms;
+	pitticks = 1;
+	outb(0x43, 0x30);
+	outb(0x40, (uint8_t)count);
+	outb(0x40, (uint8_t)(count >> 8));
 
 	while(pitticks){
 		halt();
