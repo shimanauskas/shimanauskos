@@ -17,7 +17,7 @@
 
 extern size_t kbreak;
 static uint8_t lapicticks[256];
-static size_t ticksper1us;
+static uint64_t freq;
 uint8_t lapicids[256];
 volatile uint32_t *lapic;
 int lapics;
@@ -35,7 +35,7 @@ void initlapic(void){
 void calibratelapic(void){
 	lapic[INITCOUNT] = 0xFFFFFFFF;
 	pitsleep(1);
-	ticksper1us = (0xFFFFFFFF - lapic[CURRCOUNT]) / 1000;
+	freq = (lapic[INITCOUNT] - lapic[CURRCOUNT]) * 1000;
 }
 
 void registerlapic(uint8_t lapicid){
@@ -73,16 +73,13 @@ void initcores(void){
 }
 
 void irqlapictimer(void){
-	if(lapicticks[currlapicid()]){
-		lapicticks[currlapicid()] = 0;
-	}
-
+	lapicticks[currlapicid()] = 0;
 	lapic[EOI] = 0;
 }
 
 void lapicsleep(size_t us){
 	lapicticks[currlapicid()] = 1;
-	lapic[INITCOUNT] = (uint32_t)(us * ticksper1us);
+	lapic[INITCOUNT] = (uint32_t)(freq * (uint64_t)us / 1000000);
 
 	while(lapicticks[currlapicid()]){
 		halt();
