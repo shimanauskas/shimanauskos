@@ -92,6 +92,7 @@ isr\n:
 .global hang
 .global currlapicid
 .global halt
+.global pause
 .global invlpg
 .global outb
 .global spinlock
@@ -169,6 +170,10 @@ currlapicid:
 
 halt:
 	hlt
+	ret
+
+pause:
+	pause
 	ret
 
 invlpg:

@@ -21,7 +21,7 @@ void pitsleep(size_t ms){
 	outb(0x40, (uint8_t)(count >> 8));
 
 	while(pitticks){
-		halt();
+		pause();
 	}
 }
 
