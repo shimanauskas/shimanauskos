@@ -34,8 +34,8 @@ void initlapic(void){
 
 void calibratelapic(void){
 	lapic[INITCOUNT] = 0xFFFFFFFF;
-	pitsleep(1);
-	freq = (lapic[INITCOUNT] - lapic[CURRCOUNT]) * 1000;
+	pitsleep(50);
+	freq = (lapic[INITCOUNT] - lapic[CURRCOUNT]) * 20;
 }
 
 void registerlapic(uint8_t lapicid){
