@@ -35,6 +35,30 @@ struct sdth{
 	uint32_t creatorrevision;
 };
 
+struct madth{
+	struct sdth h;
+	uint32_t addr;
+	uint32_t flags;
+};
+
+struct madtentry{
+	uint8_t type;
+	uint8_t size;
+};
+
+struct madtentry0{
+	struct madtentry h;
+	uint8_t processorid;
+	uint8_t lapicid;
+	uint32_t flags;
+};
+
+struct madtentry5{
+	struct madtentry h;
+	uint16_t reserved;
+	uint64_t addroverride;
+};
+
 extern size_t kbreak;
 extern uint32_t *lapic;
 extern int lapics;
@@ -102,33 +126,42 @@ static void *mapsdt(const struct sdth *h){
 	return (struct sdth *)vaddr;
 }
 
-static void handlelapic(uint8_t *ptr){
-	if(*(ptr + 4) & 1){
-		registerlapic(*(ptr + 3));
+static void handlelapic(struct madtentry0 *madtentry0){
+	if(madtentry0->flags & 1){
+		registerlapic(madtentry0->lapicid);
 	}else{
-		if(*(ptr + 4) & 2){
-			registerlapic(*(ptr + 3));
+		if(madtentry0->flags & 2){
+			registerlapic(madtentry0->lapicid);
 		}
 	}
 }
 
 static void handlemadt(const struct sdth *h){
-	uint8_t *ptr;
+	uint8_t *ptr = (uint8_t *)h;
+	struct madth *madth;
+	struct madtentry *madtentry;
+	struct madtentry0 *madtentry0;
+	struct madtentry5 *madtentry5;
 
 	if(memcmp(h, "APIC", 4) == 0 && checksum(h, h->size) == 0){
-		lapic = (uint32_t *)(size_t) *(uint32_t *)(h + 1);
-		ptr = (uint8_t *)(h + 1) + 8;
+		madth = (struct madth *)ptr;
+		lapic = (uint32_t *)(size_t)madth->addr;
+		ptr = (uint8_t *)(madth + 1);
 
 		while(ptr < (uint8_t *)h + h->size){
-			if(*ptr == 0){
-				handlelapic(ptr);
+			madtentry = (struct madtentry *)ptr;
+
+			if(madtentry->type == 0){
+				madtentry0 = (struct madtentry0 *)madtentry;
+				handlelapic(madtentry0);
 			}
 
-			if(*ptr == 5){
-				lapic = (uint32_t *) *(size_t *)(ptr + 4);
+			if(madtentry->type == 5){
+				madtentry5 = (struct madtentry5 *)madtentry;
+				lapic = (uint32_t *)madtentry5->addroverride;
 			}
 
-			ptr += *(ptr + 1);
+			ptr += madtentry->size;
 		}
 	}
 }
