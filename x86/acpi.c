@@ -151,12 +151,12 @@ static void handlemadt(const struct sdth *h){
 		while(ptr < (uint8_t *)h + h->size){
 			madtentry = (struct madtentry *)ptr;
 
-			if(madtentry->type == 0){
+			switch(madtentry->type){
+			case 0:
 				madtentry0 = (struct madtentry0 *)madtentry;
 				handlelapic(madtentry0);
-			}
-
-			if(madtentry->type == 5){
+				break;
+			case 5:
 				madtentry5 = (struct madtentry5 *)madtentry;
 				lapic = (uint32_t *)madtentry5->addroverride;
 			}
