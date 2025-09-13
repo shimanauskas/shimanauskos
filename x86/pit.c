@@ -6,21 +6,21 @@
 
 #define FREQ 1193182
 
-static size_t pitticks;
+static size_t tick;
 
 void irqpit(void){
-	pitticks = 0;
+	tick = 0;
 }
 
 void pitsleep(size_t ms){
 	uint64_t count = FREQ * (uint64_t)ms / 1000;
 
-	pitticks = 1;
+	tick = 1;
 	outb(0x43, 0x30);
 	outb(0x40, (uint8_t)count);
 	outb(0x40, (uint8_t)(count >> 8));
 
-	while(pitticks){
+	while(tick){
 		pause();
 	}
 }

@@ -16,7 +16,7 @@
 #define CURRCOUNT (0x390 / 4)
 
 extern size_t kbreak;
-static uint8_t lapicticks[256];
+static uint8_t tick[256];
 static uint64_t freq;
 uint8_t lapicids[256];
 volatile uint32_t *lapic;
@@ -73,15 +73,15 @@ void initcores(void){
 }
 
 void irqlapictimer(void){
-	lapicticks[currlapicid()] = 0;
+	tick[currlapicid()] = 0;
 	lapic[EOI] = 0;
 }
 
 void lapicsleep(size_t us){
-	lapicticks[currlapicid()] = 1;
+	tick[currlapicid()] = 1;
 	lapic[INITCOUNT] = (uint32_t)(freq * (uint64_t)us / 1000000);
 
-	while(lapicticks[currlapicid()]){
+	while(tick[currlapicid()]){
 		pause();
 	}
 }
