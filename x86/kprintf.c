@@ -25,7 +25,6 @@ void kprintf(const char *fmt, ...){
 			case 'X':
 				vgaprints("0x");
 				vgaprintu(va_arg(args, size_t), 16);
-				break;
 			}
 		}else{
 			vgaputchar(*fmt);
