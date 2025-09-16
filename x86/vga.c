@@ -76,10 +76,10 @@ void vgaprints(const char *str){
 
 void vgaprintu(size_t val, size_t base){
 	char digits[] = "0123456789ABCDEF";
-	size_t remainder = val / base;
+	size_t quotient = val / base;
 
-	if(remainder){
-		vgaprintu(remainder, base);
+	if(quotient){
+		vgaprintu(quotient, base);
 	}
 
 	vgaputchar(digits[val % base]);
