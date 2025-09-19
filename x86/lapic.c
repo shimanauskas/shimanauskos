@@ -28,7 +28,7 @@ void maplapics(void){
 }
 
 void initlapic(void){
-	lapic[SPURIOUS] = 0x10F;
+	lapic[SPURIOUS] = 0x13F;
 	lapic[TIMER] = 0x30;
 }
 
@@ -90,6 +90,10 @@ void testlapictimer(void){
 	kprintf("Testing local APIC timer... ");
 	lapicsleep(1);
 	kprintf("OK\n");
+}
+
+void irqlapicdefault(void){
+	lapic[EOI] = 0;
 }
 
 void listlapics(void){

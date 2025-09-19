@@ -6,4 +6,5 @@ void initcores(void);
 void irqlapictimer(void);
 void lapicsleep(size_t us);
 void testlapictimer(void);
+void irqlapicdefault(void);
 void listlapics(void);

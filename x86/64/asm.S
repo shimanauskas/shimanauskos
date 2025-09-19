@@ -324,6 +324,96 @@ isr0x30:
 	POPALL
 	iretq
 
+isr0x31:
+	PUSHALL
+	call irqlapicdefault
+	POPALL
+	iretq
+
+isr0x32:
+	PUSHALL
+	call irqlapicdefault
+	POPALL
+	iretq
+
+isr0x33:
+	PUSHALL
+	call irqlapicdefault
+	POPALL
+	iretq
+
+isr0x34:
+	PUSHALL
+	call irqlapicdefault
+	POPALL
+	iretq
+
+isr0x35:
+	PUSHALL
+	call irqlapicdefault
+	POPALL
+	iretq
+
+isr0x36:
+	PUSHALL
+	call irqlapicdefault
+	POPALL
+	iretq
+
+isr0x37:
+	PUSHALL
+	call irqlapicdefault
+	POPALL
+	iretq
+
+isr0x38:
+	PUSHALL
+	call irqlapicdefault
+	POPALL
+	iretq
+
+isr0x39:
+	PUSHALL
+	call irqlapicdefault
+	POPALL
+	iretq
+
+isr0x3A:
+	PUSHALL
+	call irqlapicdefault
+	POPALL
+	iretq
+
+isr0x3B:
+	PUSHALL
+	call irqlapicdefault
+	POPALL
+	iretq
+
+isr0x3C:
+	PUSHALL
+	call irqlapicdefault
+	POPALL
+	iretq
+
+isr0x3D:
+	PUSHALL
+	call irqlapicdefault
+	POPALL
+	iretq
+
+isr0x3E:
+	PUSHALL
+	call irqlapicdefault
+	POPALL
+	iretq
+
+isr0x3F:
+	PUSHALL
+	call irqlapicdefault
+	POPALL
+	iretq
+
 .data
 
 .align 8
@@ -378,6 +468,21 @@ idt:
 	IDTENTRY isr0x2E, INTERRUPT
 	IDTENTRY isr0x2F, INTERRUPT
 	IDTENTRY isr0x30, INTERRUPT
+	IDTENTRY isr0x31, INTERRUPT
+	IDTENTRY isr0x32, INTERRUPT
+	IDTENTRY isr0x33, INTERRUPT
+	IDTENTRY isr0x34, INTERRUPT
+	IDTENTRY isr0x35, INTERRUPT
+	IDTENTRY isr0x36, INTERRUPT
+	IDTENTRY isr0x37, INTERRUPT
+	IDTENTRY isr0x38, INTERRUPT
+	IDTENTRY isr0x39, INTERRUPT
+	IDTENTRY isr0x3A, INTERRUPT
+	IDTENTRY isr0x3B, INTERRUPT
+	IDTENTRY isr0x3C, INTERRUPT
+	IDTENTRY isr0x3D, INTERRUPT
+	IDTENTRY isr0x3E, INTERRUPT
+	IDTENTRY isr0x3F, INTERRUPT
 
 idtr:
 	.word (idtr - idt) - 1
