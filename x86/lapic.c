@@ -44,10 +44,8 @@ void registerlapic(uint8_t lapicid){
 }
 
 void initcores(void){
-	size_t trampolinesize = (size_t)&trampolineend - (size_t)&trampoline;
 	int i, j;
 
-	memcpy((void *)0x8000, (void *)(size_t)&trampoline, trampolinesize);
 	bumpkbreak((size_t)(PAGE * (lapics + 1)));
 	i = 0;
 

@@ -97,8 +97,6 @@ isr\n:
 .global outb
 .global spinlock
 .global spinunlock
-.global trampoline
-.global trampolineend
 
 .code64
 
@@ -129,6 +127,10 @@ _start:
 	sti
 
 	call kernel
+
+	jmp allcores
+
+. = 0x40
 
 allcores:
 	movl $1, %eax
@@ -200,59 +202,6 @@ spinunlock:
 	xorq %rax, %rax
 	xchgq %rax, lock
 	ret
-
-.align 0x40
-
-.code16
-
-trampoline:
-	cli
-	cld
-
-	movl $0xA0, %eax
-	movl %eax, %cr4
-
-	movl $0x7F000, %eax
-	movl %eax, %cr3
-
-	movl $0xC0000080, %ecx
-	rdmsr
-	orl $0x100, %eax
-	wrmsr
-
-	movl $0x80010001, %eax
-	movl %eax, %cr0
-
-	lgdt 0x8078
-
-	ljmp $8, $0x8040
-
-.align 0x40
-
-.code64
-
-	movw $0x10, %ax
-	movw %ax, %ds
-	movw %ax, %es
-	movw %ax, %fs
-	movw %ax, %gs
-	movw %ax, %ss
-
-	movq $allcores, %rax
-	jmp *%rax
-
-.align 0x20
-
-gdt:
-	.quad 0
-	.quad 0x00AF98000000FFFF
-	.quad 0x00CF92000000FFFF
-
-gdtr:
-	.word (gdtr - gdt) - 1
-	.quad 0x8060
-
-trampolineend:
 
 ISREXCNOERRORCODE 0x00
 ISREXCNOERRORCODE 0x01

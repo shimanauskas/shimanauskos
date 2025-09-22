@@ -34,9 +34,9 @@ x86/64/kernel: $(OBJ) x86/64/kernel.ld
 	$(LD) -o x86/64/kernel --oformat binary -T x86/64/kernel.ld $(OBJ)
 
 x86/64/disk: x86/64/loader x86/64/kernel
-	dd if=/dev/zero of=x86/64/disk count=66
+	dd if=/dev/zero of=x86/64/disk count=68
 	dd if=x86/64/loader of=x86/64/disk conv=notrunc
-	dd if=x86/64/kernel of=x86/64/disk conv=notrunc seek=2
+	dd if=x86/64/kernel of=x86/64/disk conv=notrunc seek=4
 
 x86/64/run:
 	qemu-system-x86_64 -drive format=raw,file=x86/64/disk -smp cores=2

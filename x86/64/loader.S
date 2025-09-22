@@ -172,7 +172,7 @@ map:
 daploader:
 	.byte 16
 	.byte 0
-	.word 1
+	.word 3
 	.word 0x7E00
 	.word 0
 	.quad 1
@@ -182,7 +182,7 @@ msgloader:
 
 . = 446
 
-PARTITION 0x80, 0x7F, 2, 64
+PARTITION 0x80, 0x7F, 4, 64
 PARTITION 0, 0, 0, 0
 PARTITION 0, 0, 0, 0
 PARTITION 0, 0, 0, 0
@@ -211,7 +211,7 @@ dapkernel:
 	.word 64
 	.word 0
 	.word 0x1000
-	.quad 2
+	.quad 4
 
 gdt:
 	.quad 0
@@ -226,3 +226,41 @@ msgkernel:
 	.asciz "Can not load kernel\r\n"
 
 . = 0x400
+
+.code16
+
+	cli
+	cld
+
+	movl $0xA0, %eax
+	movl %eax, %cr4
+
+	movl $0x7F000, %eax
+	movl %eax, %cr3
+
+	movl $0xC0000080, %ecx
+	rdmsr
+	orl $0x100, %eax
+	wrmsr
+
+	movl $0x80010001, %eax
+	movl %eax, %cr0
+
+	lgdt gdtr
+
+	ljmp $8, $aptrampoline
+
+.code64
+
+aptrampoline:
+	movw $0x10, %ax
+	movw %ax, %ds
+	movw %ax, %es
+	movw %ax, %fs
+	movw %ax, %gs
+	movw %ax, %ss
+
+	movq $0xFFFFFFFF80000040, %rax
+	jmp *%rax
+
+. = 0x800
