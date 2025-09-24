@@ -193,14 +193,14 @@ outb:
 
 spinlock:
 	movq $1, %rax
-	xchgq %rax, lock
+	xchgq %rax, (%rdi)
 	testq %rax, %rax
 	jnz 0b
 	ret
 
 spinunlock:
 	xorq %rax, %rax
-	xchgq %rax, lock
+	xchgq %rax, (%rdi)
 	ret
 
 ISREXCNOERRORCODE 0x00
@@ -442,10 +442,3 @@ intnoerrorcode:
 
 interrorcode:
 	.asciz "Interrupt: %X; error code: %X\n"
-
-.bss
-
-.align 8
-
-lock:
-	.skip 8

@@ -5,10 +5,12 @@
 #include <kprintf.h>
 #include <vga.h>
 
+static size_t lock;
+
 void kprintf(const char *fmt, ...){
 	va_list args;
 
-	spinlock();
+	spinlock(&lock);
 	va_start(args, fmt);
 
 	while(*fmt){
@@ -34,5 +36,5 @@ void kprintf(const char *fmt, ...){
 	}
 
 	va_end(args);
-	spinunlock();
+	spinunlock(&lock);
 }
