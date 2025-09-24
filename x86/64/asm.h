@@ -1,5 +1,4 @@
 void hang(void);
-void halt(void);
 void pause(void);
 uint8_t currlapicid(void);
 void invlpg(void *vaddr);

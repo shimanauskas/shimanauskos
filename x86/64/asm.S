@@ -91,7 +91,6 @@ isr\n:
 .global _start
 .global hang
 .global currlapicid
-.global halt
 .global pause
 .global invlpg
 .global outb
@@ -168,10 +167,6 @@ currlapicid:
 	shrl $24, %ebx
 	movb %bl, %al
 	popq %rbx
-	ret
-
-halt:
-	hlt
 	ret
 
 pause:
