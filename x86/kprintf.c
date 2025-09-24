@@ -10,8 +10,8 @@ static size_t lock;
 void kprintf(const char *fmt, ...){
 	va_list args;
 
-	spinlock(&lock);
 	va_start(args, fmt);
+	spinlock(&lock);
 
 	while(*fmt){
 		if(*fmt == '%'){
@@ -35,6 +35,6 @@ void kprintf(const char *fmt, ...){
 		fmt++;
 	}
 
-	va_end(args);
 	spinunlock(&lock);
+	va_end(args);
 }
