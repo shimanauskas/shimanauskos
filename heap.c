@@ -62,8 +62,7 @@ void *kmalloc(size_t size){
 void kfree(void *ptr){
 	struct chunk *curr, *next, *prev;
 
-	curr = (struct chunk *)ptr;
-	curr--;
+	curr = (struct chunk *)((size_t)ptr - sizeof(struct chunk));
 	next = curr->next;
 	prev = curr->prev;
 	curr->state = FREE;
