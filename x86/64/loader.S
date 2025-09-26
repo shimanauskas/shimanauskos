@@ -260,7 +260,7 @@ aptrampoline:
 	movw %ax, %gs
 	movw %ax, %ss
 
-	movq $0xFFFFFFFF80000040, %rax
+	movq $0xFFFFFFFF80000080, %rax
 	jmp *%rax
 
 . = 0x800
