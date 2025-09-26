@@ -4,21 +4,18 @@ SECTIONS{
 	. = 0xFFFFFFFF80000000;
 
 	.text : {
-		*(.text)
-	}
-
-	.rodata : {
-		*(.rodata)
+		*(.text*)
+		*(.rodata*)
 	}
 
 	.data : {
-		*(.data)
+		*(.data*)
 	}
 
 	bss = .;
 
 	.bss : {
-		*(.bss)
+		*(.bss*)
 	}
 
 	end = .;

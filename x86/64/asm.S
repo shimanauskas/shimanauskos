@@ -97,6 +97,8 @@ isr\n:
 .global spinlock
 .global spinunlock
 
+.section .text
+
 .code64
 
 _start:
@@ -368,7 +370,7 @@ isr0x3F:
 	POPALL
 	iretq
 
-.data
+.section .rodata
 
 .align 8
 
