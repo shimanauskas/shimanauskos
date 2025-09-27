@@ -4,7 +4,7 @@ CC = x86_64-elf-gcc
 AS = x86_64-elf-as
 LD = x86_64-elf-ld
 
-x86/OBJ = x86/acpi.o x86/kprintf.o x86/lapic.o x86/pit.o x86/vga.o
+x86/OBJ = x86/acpi.o x86/isr.o x86/kprintf.o x86/lapic.o x86/pit.o x86/vga.o
 
 x86/64/OBJ = x86/64/asm.o x86/64/kernel.o x86/64/mm.o $(x86/OBJ)
 

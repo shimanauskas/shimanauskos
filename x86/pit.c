@@ -8,7 +8,7 @@
 
 static size_t tick;
 
-void irqpit(void){
+void isrpit(void){
 	tick = 0;
 }
 

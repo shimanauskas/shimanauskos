@@ -1,6 +1,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <asm.h>
+#include <isr.h>
 #include <kprintf.h>
 #include <lapic.h>
 #include <mm.h>
@@ -70,7 +71,7 @@ void initcores(void){
 	}
 }
 
-void irqlapictimer(void){
+void isrlapictimer(void){
 	tick[currlapicid()] = 0;
 	lapic[EOI] = 0;
 }
@@ -90,7 +91,13 @@ void testlapictimer(void){
 	kprintf("OK\n");
 }
 
-void irqlapicdefault(void){
+void isrlapicdefault(size_t n){
+	isrcommon(n);
+	lapic[EOI] = 0;
+}
+
+void isrlapicspurious(size_t n){
+	isrspurious(n);
 	lapic[EOI] = 0;
 }
 

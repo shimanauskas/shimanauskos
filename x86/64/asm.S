@@ -39,27 +39,24 @@
 
 .macro ISREXCNOERRORCODE n
 isr\n:
-	movq $intnoerrorcode, %rdi
-	movq $\n, %rsi
-	call kprintf
+	movq $\n, %rdi
+	call isrcommon
 	jmp hang
 .endm
 
 .macro ISREXCERRORCODE n
 isr\n:
-	movq $interrorcode, %rdi
-	movq $\n, %rsi
-	popq %rdx
-	call kprintf
+	movq $\n, %rdi
+	popq %rsi
+	call isrerrorcode
 	jmp hang
 .endm
 
 .macro ISRPIC1 n
 isr\n:
 	PUSHALL
-	movq $intnoerrorcode, %rdi
-	movq $\n, %rsi
-	call kprintf
+	movq $\n, %rdi
+	call isrcommon
 	movb $0x20, %al
 	outb %al, $0x20
 	POPALL
@@ -69,9 +66,8 @@ isr\n:
 .macro ISRPIC2 n
 isr\n:
 	PUSHALL
-	movq $intnoerrorcode, %rdi
-	movq $\n, %rsi
-	call kprintf
+	movq $\n, %rdi
+	call isrcommon
 	movb $0x20, %al
 	outb %al, $0xA0
 	outb %al, $0x20
@@ -224,7 +220,13 @@ ISREXCERRORCODE   0x0A
 ISREXCERRORCODE   0x0B
 ISREXCERRORCODE   0x0C
 ISREXCERRORCODE   0x0D
-ISREXCERRORCODE   0x0E
+
+isr0x0E:
+	popq %rdi
+	movq %cr2, %rsi
+	call isrpagefault
+	jmp hang
+
 ISREXCNOERRORCODE 0x0F
 ISREXCNOERRORCODE 0x10
 ISREXCERRORCODE   0x11
@@ -245,7 +247,7 @@ ISREXCNOERRORCODE 0x1F
 
 isr0x20:
 	PUSHALL
-	call irqpit
+	call isrpit
 	movb $0x20, %al
 	outb %al, $0x20
 	POPALL
@@ -276,97 +278,112 @@ ISRPIC2 0x2F
 
 isr0x30:
 	PUSHALL
-	call irqlapictimer
+	call isrlapictimer
 	POPALL
 	iretq
 
 isr0x31:
 	PUSHALL
-	call irqlapicdefault
+	movq $0x31, %rdi
+	call isrlapicdefault
 	POPALL
 	iretq
 
 isr0x32:
 	PUSHALL
-	call irqlapicdefault
+	movq $0x32, %rdi
+	call isrlapicdefault
 	POPALL
 	iretq
 
 isr0x33:
 	PUSHALL
-	call irqlapicdefault
+	movq $0x33, %rdi
+	call isrlapicdefault
 	POPALL
 	iretq
 
 isr0x34:
 	PUSHALL
-	call irqlapicdefault
+	movq $0x34, %rdi
+	call isrlapicdefault
 	POPALL
 	iretq
 
 isr0x35:
 	PUSHALL
-	call irqlapicdefault
+	movq $0x35, %rdi
+	call isrlapicdefault
 	POPALL
 	iretq
 
 isr0x36:
 	PUSHALL
-	call irqlapicdefault
+	movq $0x36, %rdi
+	call isrlapicdefault
 	POPALL
 	iretq
 
 isr0x37:
 	PUSHALL
-	call irqlapicdefault
+	movq $0x37, %rdi
+	call isrlapicdefault
 	POPALL
 	iretq
 
 isr0x38:
 	PUSHALL
-	call irqlapicdefault
+	movq $0x38, %rdi
+	call isrlapicdefault
 	POPALL
 	iretq
 
 isr0x39:
 	PUSHALL
-	call irqlapicdefault
+	movq $0x39, %rdi
+	call isrlapicdefault
 	POPALL
 	iretq
 
 isr0x3A:
 	PUSHALL
-	call irqlapicdefault
+	movq $0x3A, %rdi
+	call isrlapicdefault
 	POPALL
 	iretq
 
 isr0x3B:
 	PUSHALL
-	call irqlapicdefault
+	movq $0x3B, %rdi
+	call isrlapicdefault
 	POPALL
 	iretq
 
 isr0x3C:
 	PUSHALL
-	call irqlapicdefault
+	movq $0x3C, %rdi
+	call isrlapicdefault
 	POPALL
 	iretq
 
 isr0x3D:
 	PUSHALL
-	call irqlapicdefault
+	movq $0x3D, %rdi
+	call isrlapicdefault
 	POPALL
 	iretq
 
 isr0x3E:
 	PUSHALL
-	call irqlapicdefault
+	movq $0x3E, %rdi
+	call isrlapicdefault
 	POPALL
 	iretq
 
 isr0x3F:
 	PUSHALL
-	call irqlapicdefault
+	movq $0x3F, %rdi
+	call isrlapicspurious
 	POPALL
 	iretq
 
@@ -443,9 +460,3 @@ idt:
 idtr:
 	.word (idtr - idt) - 1
 	.quad idt
-
-intnoerrorcode:
-	.asciz "Interrupt: %X\n"
-
-interrorcode:
-	.asciz "Interrupt: %X; error code: %X\n"
