@@ -266,7 +266,32 @@ ISRPIC1 0x23
 ISRPIC1 0x24
 ISRPIC1 0x25
 ISRPIC1 0x26
-ISRPIC1 0x27
+
+isr0x27:
+	PUSHALL
+
+	movb $0xB, %al
+	outb %al, $0x20
+	inb $0x20, %al
+	testb $0x80, %al
+	movq $0x27, %rdi
+
+	jz 0f
+
+	call isrcommon
+	movb $0x20, %al
+	outb %al, $0x20
+
+	jmp 1f
+
+0:
+	call isrspurious
+
+1:
+	POPALL
+
+	iretq
+
 ISRPIC2 0x28
 ISRPIC2 0x29
 ISRPIC2 0x2A
@@ -274,7 +299,34 @@ ISRPIC2 0x2B
 ISRPIC2 0x2C
 ISRPIC2 0x2D
 ISRPIC2 0x2E
-ISRPIC2 0x2F
+
+isr0x2F:
+	PUSHALL
+
+	movb $0xB, %al
+	outb %al, $0xA0
+	inb $0xA0, %al
+	testb $0x80, %al
+	movq $0x2F, %rdi
+
+	jz 0f
+
+	call isrcommon
+	movb $0x20, %al
+	outb %al, $0xA0
+
+	jmp 1f
+
+0:
+	call isrspurious
+	movb $0x20, %al
+
+1:
+	outb %al, $0x20
+
+	POPALL
+
+	iretq
 
 isr0x30:
 	PUSHALL
