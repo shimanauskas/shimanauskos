@@ -80,7 +80,7 @@ isr\n:
 	.word 8
 	.byte 0
 	.byte 0x80 | \type
-	.word ((isr\n - _start + 0xFFFFFFFF80000000) >> 0x10) & 0xFFFF
+	.word (isr\n - _start + 0xFFFFFFFF80000000) >> 0x10 & 0xFFFF
 	.quad (isr\n - _start + 0xFFFFFFFF80000000) >> 0x20
 .endm
 
@@ -510,5 +510,5 @@ idt:
 	IDTENTRY 0x3F, INTERRUPT
 
 idtr:
-	.word (idtr - idt) - 1
+	.word idtr - idt - 1
 	.quad idt

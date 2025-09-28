@@ -224,7 +224,7 @@ gdt:
 	.quad 0x00CF92000000FFFF
 
 gdtr:
-	.word (gdtr - gdt) - 1
+	.word gdtr - gdt - 1
 	.quad gdt
 
 msgkernel:
