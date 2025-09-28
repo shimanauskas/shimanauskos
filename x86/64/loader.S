@@ -220,7 +220,7 @@ dapkernel:
 
 gdt:
 	.quad 0
-	.quad 0x00AF98000000FFFF
+	.quad 0x00AF9A000000FFFF
 	.quad 0x00CF92000000FFFF
 
 gdtr:
