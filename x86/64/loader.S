@@ -66,14 +66,19 @@ a20waitin:
 
 0:
 	movl $0xE820, %eax
-	movw $24, %cx
-	movl $0x534D4150, %edx
+	movl $24, %ecx
+	movl $0x534D4150, %edx # Big-endian "SMAP".
 	movl $1, 20(%di)
 	int $0x15
+
+	jc 0f
+
 	addw $24, %di
 	testl %ebx, %ebx
+
 	jnz 0b
 
+0:
 	cld
 
 	xorl %eax, %eax
