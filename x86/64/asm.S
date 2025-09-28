@@ -80,8 +80,8 @@ isr\n:
 	.word 8
 	.byte 0
 	.byte 0x80 | \type
-	.word (isr\n - _start + 0xFFFFFFFF80000000) >> 0x10 & 0xFFFF
-	.quad (isr\n - _start + 0xFFFFFFFF80000000) >> 0x20
+	.word (isr\n - _start + 0xFFFFFFFF80000000) >> 16 & 0xFFFF
+	.quad (isr\n - _start + 0xFFFFFFFF80000000) >> 32
 .endm
 
 .global _start
