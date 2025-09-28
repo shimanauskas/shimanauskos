@@ -174,6 +174,8 @@ map:
 	loop map
 	ret
 
+.align 16
+
 daploader:
 	.byte 16
 	.byte 0
@@ -208,7 +210,7 @@ trampoline:
 	movq $0xFFFFFFFF80000000, %rax
 	jmp *%rax
 
-.align 8
+.align 16
 
 dapkernel:
 	.byte 16

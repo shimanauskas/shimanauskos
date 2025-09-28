@@ -441,7 +441,7 @@ isr0x3F:
 
 .section .rodata
 
-.align 8
+.align 16
 
 idt:
 	IDTENTRY 0x00, TRAP
