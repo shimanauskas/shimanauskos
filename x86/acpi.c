@@ -132,7 +132,7 @@ static void handlelapic(struct madtentry0 *madtentry0){
 }
 
 static void handlemadt(const struct sdth *h){
-	uint8_t *ptr;
+	char *ptr;
 	struct madth *madth = (struct madth *)h;
 	struct madtentry *madtentry;
 	struct madtentry0 *madtentry0;
@@ -140,9 +140,9 @@ static void handlemadt(const struct sdth *h){
 
 	if(memcmp(h->sig, "APIC", 4) == 0 && checksum(h, h->size) == 0){
 		maplapic((size_t)madth->addr);
-		ptr = (uint8_t *)(madth + 1);
+		ptr = (char *)(madth + 1);
 
-		while(ptr < (uint8_t *)h + h->size){
+		while(ptr < (char *)h + h->size){
 			madtentry = (struct madtentry *)ptr;
 
 			switch(madtentry->type){
