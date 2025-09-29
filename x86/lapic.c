@@ -23,7 +23,7 @@ uint8_t lapicids[256];
 volatile uint32_t *lapic;
 size_t lapics;
 
-void maplapics(void){
+void maplapic(void){
 	lapic = (uint32_t *)mappage(kbreak, (size_t)lapic, RW | PRESENT);
 	kbreak += PAGE;
 }

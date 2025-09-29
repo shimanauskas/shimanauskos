@@ -1,4 +1,4 @@
-void maplapics(void);
+void maplapic(void);
 void initlapic(void);
 void calibratelapic(void);
 void registerlapic(uint8_t lapicid);
