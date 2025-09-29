@@ -52,15 +52,15 @@ void initcores(void){
 
 	while(i < lapics){
 		if(lapicids[i] != currlapicid()){
-			lapic[CMDHI] = (uint32_t)(lapicids[i] << 24);
+			lapic[CMDHI] = (uint32_t)lapicids[i] << 24;
 			lapic[CMDLO] = 0xC500;
-			lapic[CMDHI] = (uint32_t)(lapicids[i] << 24);
+			lapic[CMDHI] = (uint32_t)lapicids[i] << 24;
 			lapic[CMDLO] = 0x8500;
 			lapicsleep(10000);
 			j = 0;
 
 			while(j < 2) {
-				lapic[CMDHI] = (uint32_t)(lapicids[i] << 24);
+				lapic[CMDHI] = (uint32_t)lapicids[i] << 24;
 				lapic[CMDLO] = 0x608;
 				lapicsleep(200);
 				j++;
