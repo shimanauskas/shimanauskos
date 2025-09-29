@@ -74,15 +74,13 @@ static uint8_t checksum(const void *src, size_t n){
 	return sum;
 }
 
-static void *scanrsdp(const void *start, const void *end){
-	char *s = (char *)start;
-	char *e = (char *)end;
+static void *scanrsdp(const char *ptr, const char *end){
 	struct rsdp *rsdp;
 	struct xsdp *xsdp;
 	uint8_t sum;
 
-	while(s < e){
-		rsdp = (struct rsdp *)s;
+	while(ptr < end){
+		rsdp = (struct rsdp *)ptr;
 
 		if(memcmp(rsdp->sig, "RSD PTR ", 8) == 0){
 			sum = checksum(rsdp, sizeof(struct rsdp));
@@ -97,7 +95,7 @@ static void *scanrsdp(const void *start, const void *end){
 			}
 		}
 
-		s += 16;
+		ptr += 16;
 	}
 
 	return 0;
@@ -205,7 +203,7 @@ void parseacpi(void){
 	char *end = start + 0x400;
 
 	if(!(rsdp = scanrsdp(start, end))){
-		rsdp = scanrsdp((void *)0xE0000, (void *)0x100000);
+		rsdp = scanrsdp((char *)0xE0000, (char *)0x100000);
 	}
 
 	if(rsdp){
