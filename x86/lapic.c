@@ -21,7 +21,7 @@ static uint8_t tick[256];
 static uint64_t freq;
 uint8_t lapicids[256];
 volatile uint32_t *lapic;
-int lapics;
+size_t lapics;
 
 void maplapics(void){
 	lapic = (uint32_t *)mappage(kbreak, (size_t)lapic, RW | PRESENT);
@@ -45,9 +45,9 @@ void registerlapic(uint8_t lapicid){
 }
 
 void initcores(void){
-	int i, j;
+	size_t i, j;
 
-	bumpkbreak((size_t)(PAGE * (lapics + 1)));
+	bumpkbreak(PAGE * (lapics + 1));
 	i = 0;
 
 	while(i < lapics){
@@ -102,7 +102,7 @@ void isrlapicspurious(size_t n){
 }
 
 void listlapics(void){
-	int i = 0;
+	size_t i = 0;
 
 	kprintf("LAPIC: %X\n", lapic);
 
