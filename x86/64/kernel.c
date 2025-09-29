@@ -21,7 +21,7 @@ void kernel(void){
 	listlapics();
 	maplapic();
 	initlapic();
-	calibratelapic();
+	calibratelapictimer();
 	initheap();
 	testpit();
 	testlapictimer();

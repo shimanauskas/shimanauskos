@@ -1,6 +1,6 @@
 void maplapic(void);
 void initlapic(void);
-void calibratelapic(void);
+void calibratelapictimer(void);
 void registerlapic(uint8_t lapicid);
 void initcores(void);
 void isrlapictimer(void);
