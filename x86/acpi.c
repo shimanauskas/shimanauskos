@@ -87,7 +87,7 @@ static void *scanrsdp(const void *start, const void *end){
 		if(memcmp(rsdp->sig, "RSD PTR ", 8) == 0){
 			sum = checksum(rsdp, sizeof(struct rsdp));
 
-			if(rsdp->revision == 2){
+			if(rsdp->revision >= 2){
 				xsdp = (struct xsdp *)rsdp;
 				sum = checksum(xsdp, sizeof(struct xsdp));
 			}
@@ -209,11 +209,9 @@ void parseacpi(void){
 	}
 
 	if(rsdp){
-		if(rsdp->revision == 0){
+		if(rsdp->revision < 2){
 			handlersdt(mapsdt((void *)(size_t)rsdp->rsdt));
-		}
-
-		if(rsdp->revision == 2){
+		}else{
 			xsdp = (struct xsdp *)rsdp;
 			handlexsdt(mapsdt((void *)(size_t)xsdp->xsdt));
 		}
