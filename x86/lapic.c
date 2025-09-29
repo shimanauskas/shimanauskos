@@ -15,6 +15,7 @@
 #define TIMER (0x320 / 4)
 #define INITCOUNT (0x380 / 4)
 #define CURRCOUNT (0x390 / 4)
+#define DIVCONF (0x3E0 / 4)
 
 extern size_t kbreak;
 static uint8_t tick[256];
@@ -30,6 +31,7 @@ void maplapic(void){
 
 void initlapic(void){
 	lapic[SPURIOUS] = 0x13F;
+	lapic[DIVCONF] = 3;
 	lapic[TIMER] = 0x30;
 }
 
