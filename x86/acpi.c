@@ -198,7 +198,7 @@ void parseacpi(void){
 	struct rsdp *rsdp;
 	struct xsdp *xsdp;
 
-	char *start = (char *)((size_t)(uint16_t *)0x40E << 4);
+	char *start = (char *)((size_t) *(uint16_t *)0x40E << 4);
 	char *end = start + 0x400;
 
 	if(!(rsdp = scanrsdp(start, end))){

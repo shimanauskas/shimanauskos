@@ -15,9 +15,9 @@ x86/64/CFLAGS = -Ix86/64 -Ix86
 CFLAGS = $($(ARCH)/CFLAGS) -I. -std=c99 -fno-pic -O3 -ffreestanding \
 	-mcmodel=kernel -mno-red-zone -mno-sse -mno-sse2 \
 	-Wall -Wextra -Wpedantic -Wcast-align -Wconversion -Winline \
-	-Wmissing-declarations -Wnested-externs -Wno-long-long \
-	-Wpointer-arith -Wredundant-decls -Wshadow -Wstrict-prototypes \
-	-Wwrite-strings
+	-Wno-array-bounds -Wmissing-declarations -Wnested-externs \
+	-Wno-long-long -Wpointer-arith -Wredundant-decls -Wshadow \
+	-Wstrict-prototypes -Wwrite-strings
 
 all: $(ARCH)/disk
 
