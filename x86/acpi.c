@@ -60,7 +60,6 @@ struct madtentry5{
 };
 
 extern size_t kbreak;
-extern uint32_t *lapic;
 extern int lapics;
 uint16_t *toebda = (uint16_t *)0x40E;
 
@@ -144,7 +143,7 @@ static void handlemadt(const struct sdth *h){
 	struct madtentry5 *madtentry5;
 
 	if(memcmp(h->sig, "APIC", 4) == 0 && checksum(h, h->size) == 0){
-		lapic = (uint32_t *)(size_t)madth->addr;
+		maplapic((size_t)madth->addr);
 		ptr = (uint8_t *)(madth + 1);
 
 		while(ptr < (uint8_t *)h + h->size){
@@ -157,7 +156,7 @@ static void handlemadt(const struct sdth *h){
 				break;
 			case 5:
 				madtentry5 = (struct madtentry5 *)madtentry;
-				lapic = (uint32_t *)madtentry5->addroverride;
+				maplapic((size_t)madtentry5->addroverride);
 			}
 
 			ptr += madtentry->size;
