@@ -31,9 +31,14 @@ void maplapic(size_t addr){
 }
 
 void initlapic(void){
-	lapic[SPURIOUS] = 0x13F;
-	lapic[DIVCONF] = 3;
-	lapic[TIMER] = 0x30;
+	if(lapics){
+		lapic[SPURIOUS] = 0x13F;
+		lapic[DIVCONF] = 3;
+		lapic[TIMER] = 0x30;
+	}else{
+		kprintf("No local APICs present, can not continue\n");
+		hang();
+	}
 }
 
 void setlapictimerfreq(void){

@@ -60,7 +60,6 @@ struct madtentry5{
 };
 
 extern size_t kbreak;
-extern int lapics;
 uint16_t *toebda = (uint16_t *)0x40E;
 
 static uint8_t checksum(const void *src, size_t n){
@@ -175,6 +174,9 @@ static void handlersdt(const struct sdth *h){
 		while(i--){
 			handlemadt(mapsdt((void *)(size_t)sdt[i]));
 		}
+	}else{
+		kprintf("RSDT not valid, can not continue\n");
+		hang();
 	}
 }
 
@@ -189,6 +191,9 @@ static void handlexsdt(const struct sdth *h){
 		while(i--){
 			handlemadt(mapsdt((void *)(size_t)sdt[i]));
 		}
+	}else{
+		kprintf("XSDT not valid, can not continue\n");
+		hang();
 	}
 }
 
@@ -212,10 +217,8 @@ void parseacpi(void){
 			xsdp = (struct xsdp *)rsdp;
 			handlexsdt(mapsdt((void *)(size_t)xsdp->xsdt));
 		}
-	}
-
-	if(lapics == 0){
-		kprintf("No local APICs found, can not continue\n");
+	}else{
+		kprintf("RSDP/XSDP not found, can not continue\n");
 		hang();
 	}
 }
