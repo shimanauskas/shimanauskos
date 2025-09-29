@@ -39,7 +39,7 @@ void calibratelapictimer(void){
 	freq = (lapic[INITCOUNT] - lapic[CURRCOUNT]) * 20;
 }
 
-void registerlapic(uint8_t lapicid){
+void registerlapicid(uint8_t lapicid){
 	lapicids[lapics] = lapicid;
 	lapics++;
 }

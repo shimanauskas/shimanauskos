@@ -128,10 +128,10 @@ static void *mapsdt(const struct sdth *h){
 
 static void handlelapic(struct madtentry0 *madtentry0){
 	if(madtentry0->flags & 1){
-		registerlapic(madtentry0->lapicid);
+		registerlapicid(madtentry0->lapicid);
 	}else{
 		if(madtentry0->flags & 2){
-			registerlapic(madtentry0->lapicid);
+			registerlapicid(madtentry0->lapicid);
 		}
 	}
 }
