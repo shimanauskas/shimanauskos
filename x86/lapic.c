@@ -33,7 +33,7 @@ void initlapic(void){
 	lapic[TIMER] = 0x30;
 }
 
-void calibratelapictimer(void){
+void setlapictimerfreq(void){
 	lapic[INITCOUNT] = 0xFFFFFFFF;
 	pitsleep(50);
 	freq = (lapic[INITCOUNT] - lapic[CURRCOUNT]) * 20;
