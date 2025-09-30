@@ -16,7 +16,7 @@ struct E820entry{
 };
 
 uint64_t kbreak = (uint64_t)0xFFFFFFFF80009000;
-uint64_t zeropage = (uint64_t)0xFFFFFFFF80008000;
+static uint64_t zeropage = (uint64_t)0xFFFFFFFF80008000;
 static uint64_t *stack = (uint64_t *)0xFFFFFFFF80009000;
 static uint64_t *stackbottom = (uint64_t *)0xFFFFFFFF80009000;
 
