@@ -102,7 +102,7 @@ static void *scanrsdp(const char *ptr, const char *end){
 
 static void *mapsdt(const struct sdth *h){
 	size_t vaddr = kbreak + ((size_t)h & (PAGE - 1));
-	size_t paddr = (size_t)h & ~((size_t)PAGE - 1);
+	size_t paddr = (size_t)h & (size_t)-PAGE;
 
 	while(vaddr + sizeof(struct sdth) > kbreak){
 		mappage(kbreak, paddr, PRESENT);
