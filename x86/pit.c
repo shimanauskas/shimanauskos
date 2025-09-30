@@ -12,7 +12,7 @@ void isrpit(void){
 	tick = 0;
 }
 
-void pitsleep(size_t ms){
+void pitsleep(const size_t ms){
 	uint64_t count = FREQ * (uint64_t)ms / 1000;
 
 	tick = 1;
