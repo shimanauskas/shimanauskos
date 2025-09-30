@@ -2,10 +2,10 @@
 #include <string.h>
 
 void *memset(void *dest, int val, size_t n){
-	char *d = (char *)dest;
+	unsigned char *d = (unsigned char *)dest;
 
 	while(n--){
-		*d++ = (char)val;
+		*d++ = (unsigned char)val;
 	}
 
 	return dest;

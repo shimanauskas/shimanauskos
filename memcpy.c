@@ -2,8 +2,8 @@
 #include <string.h>
 
 void *memcpy(void *dest, const void *src, size_t n){
-	char *d = (char *)dest;
-	char *s = (char *)src;
+	unsigned char *d = (unsigned char *)dest;
+	unsigned char *s = (unsigned char *)src;
 
 	while(n--){
 		*d++ = *s++;

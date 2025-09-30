@@ -2,8 +2,8 @@
 #include <string.h>
 
 int memcmp(const void *str1, const void *str2, size_t n){
-	char *s1 = (char *)str1;
-	char *s2 = (char *)str2;
+	unsigned char *s1 = (unsigned char *)str1;
+	unsigned char *s2 = (unsigned char *)str2;
 	size_t i = 0;
 	int diff;
 
