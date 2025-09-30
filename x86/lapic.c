@@ -24,9 +24,12 @@ uint8_t lapicids[256];
 volatile uint32_t *lapic;
 size_t lapics;
 
-void maplapic(size_t addr){
-	lapic = (uint32_t *)mappage(kbreak, addr, RW | PRESENT);
-	invlpg((void *)lapic);
+void setlapic(size_t addr){
+	lapic = (uint32_t *)addr;
+}
+
+void maplapic(){
+	lapic = (uint32_t *)mappage(kbreak, (size_t)lapic, RW | PRESENT);
 	kbreak += PAGE;
 }
 

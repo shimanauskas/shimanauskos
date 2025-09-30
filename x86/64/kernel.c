@@ -19,6 +19,7 @@ void kernel(void){
 	initmm();
 	parseacpi();
 	listlapics();
+	maplapic();
 	initlapic();
 	setlapictimerfreq();
 	initheap();

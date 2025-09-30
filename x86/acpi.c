@@ -139,7 +139,7 @@ static void handlemadt(const struct sdth *h){
 	struct madtentry5 *madtentry5;
 
 	if(memcmp(h->sig, "APIC", 4) == 0 && checksum(h, h->size) == 0){
-		maplapic((size_t)madth->addr);
+		setlapic((size_t)madth->addr);
 		ptr = (char *)(madth + 1);
 
 		while(ptr < (char *)h + h->size){
@@ -152,7 +152,7 @@ static void handlemadt(const struct sdth *h){
 				break;
 			case 5:
 				madtentry5 = (struct madtentry5 *)madtentry;
-				maplapic((size_t)madtentry5->addroverride);
+				setlapic((size_t)madtentry5->addroverride);
 			}
 
 			ptr += madtentry->size;
