@@ -1,1 +1,1 @@
-size_t align(size_t val, size_t bound);
+size_t align(const size_t val, const size_t bound);
