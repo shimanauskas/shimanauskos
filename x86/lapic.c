@@ -21,8 +21,8 @@ extern size_t kbreak;
 static uint8_t tick[256];
 static uint64_t freq;
 uint8_t lapicids[256];
-volatile uint32_t *lapic;
-size_t lapics;
+static volatile uint32_t *lapic;
+static size_t lapics;
 
 void setlapic(size_t addr){
 	lapic = (uint32_t *)addr;
