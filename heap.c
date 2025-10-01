@@ -56,7 +56,7 @@ void *kmalloc(size_t size){
 
 	curr->state = USED;
 
-	return ++curr;
+	return (char *)curr + sizeof(struct chunk);
 }
 
 void kfree(void *ptr){
