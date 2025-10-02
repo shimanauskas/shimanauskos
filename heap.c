@@ -23,40 +23,40 @@ void initheap(void){
 }
 
 void *kmalloc(size_t size){
-	struct chunk *curr, *next;
+	struct chunk *curr, *new;
 	size_t alloc;
 
 	curr = head;
 	size = align(size, sizeof(struct chunk));
-	alloc = size + sizeof(struct chunk) * 2;
+	alloc = size + sizeof(struct chunk);
 
-	while(curr->next && (curr->state || curr->size < size)){
+	while(curr->next && (curr->state == USED || curr->size < size)){
 		curr = curr->next;
 	}
 
-	if(curr->next == 0 && curr->size < alloc){
-		bumpkbreak(alloc);
-		curr->size += alloc;
+	if(!curr->next && curr->size < alloc){
+		bumpkbreak(alloc - curr->size);
+		curr->size += alloc - curr->size;
 	}
 
 	if(curr->size >= alloc){
-		next = (struct chunk *)((char *)(curr + 1) + size);
-		next->state = FREE;
-		next->size = curr->size - size - sizeof(struct chunk);
-		next->prev = curr;
-		next->next = curr->next;
+		new = (struct chunk *)((char *)curr + alloc);
+		new->next = curr->next;
+		new->prev = curr;
+		new->state = FREE;
+		new->size = curr->size - alloc;
 
 		if(curr->next){
-			curr->next->prev = next;
+			curr->next->prev = new;
 		}
 
-		curr->next = next;
+		curr->next = new;
 		curr->size = size;
 	}
 
 	curr->state = USED;
 
-	return (char *)curr + sizeof(struct chunk);
+	return (char *)curr + sizeof(*curr);
 }
 
 void kfree(void *ptr){
