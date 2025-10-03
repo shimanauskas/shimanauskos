@@ -62,13 +62,13 @@ void *kmalloc(size_t size){
 void kfree(void *ptr){
 	struct chunk *curr, *next, *prev;
 
-	curr = (struct chunk *)((size_t)ptr - sizeof(struct chunk));
+	curr = (struct chunk *)((size_t)ptr - sizeof(*curr));
 	next = curr->next;
 	prev = curr->prev;
 	curr->state = FREE;
 
-	if(next && next->state == FREE){
-		curr->size += next->size + sizeof(struct chunk);
+	if(next->state == FREE){
+		curr->size += sizeof(*next) + next->size;
 
 		if(next->next){
 			next->next->prev = curr;
@@ -78,11 +78,10 @@ void kfree(void *ptr){
 		next = next->next;
 	}
 
-	if(prev && prev->state == FREE){
-		prev->size += curr->size + sizeof(struct chunk);
-		prev->next = next;
-
-		if(next){
+	if(prev){
+		if(prev->state == FREE){
+			prev->size += sizeof(*curr) + curr->size;
+			prev->next = next;
 			next->prev = prev;
 		}
 	}
