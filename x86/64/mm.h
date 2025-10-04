@@ -6,5 +6,6 @@ void initmm(void);
 uint64_t allocframe(void);
 void freeframe(uint64_t frame);
 void *mappage(uint64_t vaddr, uint64_t paddr, uint16_t flags);
+uint64_t unmappage(uint64_t vaddr);
 void *bumpkbreak(uint64_t size);
 void printE820(void);
