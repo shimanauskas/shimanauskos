@@ -75,14 +75,12 @@ void freeframe(uint64_t frame){
 	stack++;
 }
 
-static void *mapzeropage(uint64_t vaddr, uint64_t paddr){
-	uint64_t pml1index = (vaddr & 0xFFFFFFFFFFFF) >> 12;
+static void mapzeropage(uint64_t paddr){
+	uint64_t pml1index = (zeropage & 0xFFFFFFFFFFFF) >> 12;
 
 	pml1[pml1index] = paddr | RW | PRESENT;
-	invlpg((void *)vaddr);
-	memset((void *)vaddr, 0, PAGE);
-
-	return (void *)vaddr;
+	invlpg((void *)zeropage);
+	memset((void *)zeropage, 0, PAGE);
 }
 
 void *mappage(uint64_t vaddr, uint64_t paddr, uint16_t flags){
@@ -94,17 +92,17 @@ void *mappage(uint64_t vaddr, uint64_t paddr, uint16_t flags){
 	uint64_t tmp;
 
 	if(!(pml4[pml4index] & PRESENT)){
-		mapzeropage(zeropage, tmp = allocframe());
+		mapzeropage(tmp = allocframe());
 		pml4[pml4index] = tmp | RW | PRESENT;
 	}
 
 	if(!(pml3[pml3index] & PRESENT)){
-		mapzeropage(zeropage, tmp = allocframe());
+		mapzeropage(tmp = allocframe());
 		pml3[pml3index] = tmp | RW | PRESENT;
 	}
 
 	if(!(pml2[pml2index] & PRESENT)){
-		mapzeropage(zeropage, tmp = allocframe());
+		mapzeropage(tmp = allocframe());
 		pml2[pml2index] = tmp | RW | PRESENT;
 	}
 
