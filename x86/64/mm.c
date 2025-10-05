@@ -114,9 +114,10 @@ void *mappage(uint64_t vaddr, uint64_t paddr, uint16_t flags){
 	return (void *)vaddr;
 }
 
-static uint64_t pageempty(uint64_t addr){
+static uint64_t pageempty(uint64_t *page){
 	uint64_t i = 0, present = 0;
-	uint64_t *page = (uint64_t *)(addr & (uint64_t)-PAGE);
+
+	page = (uint64_t *)((int64_t)page & -PAGE);
 
 	while(i < 512){
 		present |= page[i] & PRESENT;
@@ -141,15 +142,15 @@ uint64_t unmappage(uint64_t vaddr){
 
 	pml1[pml1index] = 0;
 
-	if(pageempty((uint64_t)&pml1[pml1index])){
+	if(pageempty(&pml1[pml1index])){
 		freeframe(pml2[pml2index] & 0xFFFFFFFFFF000);
 		pml2[pml2index] = 0;
 
-		if(pageempty((uint64_t)&pml2[pml2index])){
+		if(pageempty(&pml2[pml2index])){
 			freeframe(pml3[pml3index] & 0xFFFFFFFFFF000);
 			pml3[pml3index] = 0;
 
-			if(pageempty((uint64_t)&pml3[pml3index])){
+			if(pageempty(&pml3[pml3index])){
 				freeframe(pml4[pml4index] & 0xFFFFFFFFFF000);
 				pml4[pml4index] = 0;
 			}
