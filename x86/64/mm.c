@@ -89,21 +89,21 @@ void *mappage(uint64_t vaddr, uint64_t paddr, uint16_t flags){
 	uint64_t pml2index = (vaddr & 0xFFFFFFFFFFFF) >> 21;
 	uint64_t pml1index = (vaddr & 0xFFFFFFFFFFFF) >> 12;
 
-	uint64_t tmp;
+	uint64_t frame;
 
 	if(!(pml4[pml4index] & PRESENT)){
-		mapzeropage(tmp = allocframe());
-		pml4[pml4index] = tmp | RW | PRESENT;
+		mapzeropage(frame = allocframe());
+		pml4[pml4index] = frame | RW | PRESENT;
 	}
 
 	if(!(pml3[pml3index] & PRESENT)){
-		mapzeropage(tmp = allocframe());
-		pml3[pml3index] = tmp | RW | PRESENT;
+		mapzeropage(frame = allocframe());
+		pml3[pml3index] = frame | RW | PRESENT;
 	}
 
 	if(!(pml2[pml2index] & PRESENT)){
-		mapzeropage(tmp = allocframe());
-		pml2[pml2index] = tmp | RW | PRESENT;
+		mapzeropage(frame = allocframe());
+		pml2[pml2index] = frame | RW | PRESENT;
 	}
 
 	pml1[pml1index] = paddr | flags;
