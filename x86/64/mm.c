@@ -71,7 +71,7 @@ uint64_t allocframe(void){
 }
 
 void freeframe(uint64_t frame){
-	*stack = frame;
+	*stack = frame & 0xFFFFFFFFFF000;
 	stack++;
 }
 
@@ -135,15 +135,15 @@ uint64_t unmappage(uint64_t vaddr){
 	pml1[pml1index] = 0;
 
 	if(pageempty(&pml1[pml1index])){
-		freeframe(pml2[pml2index] & 0xFFFFFFFFFF000);
+		freeframe(pml2[pml2index]);
 		pml2[pml2index] = 0;
 
 		if(pageempty(&pml2[pml2index])){
-			freeframe(pml3[pml3index] & 0xFFFFFFFFFF000);
+			freeframe(pml3[pml3index]);
 			pml3[pml3index] = 0;
 
 			if(pageempty(&pml3[pml3index])){
-				freeframe(pml4[pml4index] & 0xFFFFFFFFFF000);
+				freeframe(pml4[pml4index]);
 				pml4[pml4index] = 0;
 			}
 		}
