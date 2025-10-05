@@ -166,7 +166,7 @@ static void handlersdt(const struct sdth *sdt){
 
 	if(memcmp(sdt->sig, "RSDT", 4) == 0 && checksum(sdt, sdt->size) == 0){
 		i = (sdt->size - sizeof(struct sdth)) / 4;
-		indirectsdt = (uint32_t *)(sdt + 1);
+		indirectsdt = (uint32_t *)((size_t)sdt + sizeof(struct sdth));
 
 		while(i--){
 			handlemadt(mapsdt((void *)(size_t)indirectsdt[i]));
@@ -183,7 +183,7 @@ static void handlexsdt(const struct sdth *sdt){
 
 	if(memcmp(sdt->sig, "XSDT", 4) == 0 && checksum(sdt, sdt->size) == 0){
 		i = (sdt->size - sizeof(struct sdth)) / 8;
-		indirectsdt = (size_t *)(sdt + 1);
+		indirectsdt = (size_t *)((size_t)sdt + sizeof(struct sdth));
 
 		while(i--){
 			handlemadt(mapsdt((void *)(size_t)indirectsdt[i]));
