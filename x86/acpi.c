@@ -100,9 +100,9 @@ static void *scanrsdp(const char *ptr, const char *end){
 	return 0;
 }
 
-static void *mapsdt(const struct sdth *h){
-	size_t vaddr = kbreak + ((size_t)h & (PAGE - 1));
-	size_t paddr = (size_t)h & (size_t)-PAGE;
+static void *mapsdt(const struct sdth *sdt){
+	size_t vaddr = kbreak + ((size_t)sdt & (PAGE - 1));
+	size_t paddr = (size_t)sdt & (size_t)-PAGE;
 
 	while(vaddr + sizeof(struct sdth) > kbreak){
 		mappage(kbreak, paddr, PRESENT);
@@ -110,9 +110,9 @@ static void *mapsdt(const struct sdth *h){
 		paddr += PAGE;
 	}
 
-	h = (struct sdth *)vaddr;
+	sdt = (struct sdth *)vaddr;
 
-	while(vaddr + h->size > kbreak){
+	while(vaddr + sdt->size > kbreak){
 		mappage(kbreak, paddr, PRESENT);
 		kbreak += PAGE;
 		paddr += PAGE;
@@ -131,18 +131,18 @@ static void handlelapic(struct madtentry0 *madtentry0){
 	}
 }
 
-static void handlemadt(const struct sdth *h){
+static void handlemadt(const struct sdth *sdt){
 	char *ptr;
-	struct madth *madth = (struct madth *)h;
+	struct madth *madth = (struct madth *)sdt;
 	struct madtentry *madtentry;
 	struct madtentry0 *madtentry0;
 	struct madtentry5 *madtentry5;
 
-	if(memcmp(h->sig, "APIC", 4) == 0 && checksum(h, h->size) == 0){
+	if(memcmp(sdt->sig, "APIC", 4) == 0 && checksum(sdt, sdt->size) == 0){
 		setlapic((size_t)madth->addr);
 		ptr = (char *)(madth + 1);
 
-		while(ptr < (char *)h + h->size){
+		while(ptr < (char *)sdt + sdt->size){
 			madtentry = (struct madtentry *)ptr;
 
 			switch(madtentry->type){
@@ -160,16 +160,16 @@ static void handlemadt(const struct sdth *h){
 	}
 }
 
-static void handlersdt(const struct sdth *h){
+static void handlersdt(const struct sdth *sdt){
 	size_t i;
-	uint32_t *sdt;
+	uint32_t *indirectsdt;
 
-	if(memcmp(h->sig, "RSDT", 4) == 0 && checksum(h, h->size) == 0){
-		i = (h->size - sizeof(struct sdth)) / 4;
-		sdt = (uint32_t *)(h + 1);
+	if(memcmp(sdt->sig, "RSDT", 4) == 0 && checksum(sdt, sdt->size) == 0){
+		i = (sdt->size - sizeof(struct sdth)) / 4;
+		indirectsdt = (uint32_t *)(sdt + 1);
 
 		while(i--){
-			handlemadt(mapsdt((void *)(size_t)sdt[i]));
+			handlemadt(mapsdt((void *)(size_t)indirectsdt[i]));
 		}
 	}else{
 		kprintf("RSDT not valid, can not continue\n");
@@ -177,16 +177,16 @@ static void handlersdt(const struct sdth *h){
 	}
 }
 
-static void handlexsdt(const struct sdth *h){
+static void handlexsdt(const struct sdth *sdt){
 	size_t i;
-	size_t *sdt;
+	size_t *indirectsdt;
 
-	if(memcmp(h->sig, "XSDT", 4) == 0 && checksum(h, h->size) == 0){
-		i = (h->size - sizeof(struct sdth)) / 8;
-		sdt = (size_t *)(h + 1);
+	if(memcmp(sdt->sig, "XSDT", 4) == 0 && checksum(sdt, sdt->size) == 0){
+		i = (sdt->size - sizeof(struct sdth)) / 8;
+		indirectsdt = (size_t *)(sdt + 1);
 
 		while(i--){
-			handlemadt(mapsdt((void *)(size_t)sdt[i]));
+			handlemadt(mapsdt((void *)(size_t)indirectsdt[i]));
 		}
 	}else{
 		kprintf("XSDT not valid, can not continue\n");
