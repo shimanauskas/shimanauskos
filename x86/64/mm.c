@@ -20,6 +20,11 @@ static uint64_t zeropage = (uint64_t)0xFFFFFFFF80008000;
 static uint64_t *stack = (uint64_t *)0xFFFFFFFF80009000;
 static uint64_t *stackbottom = (uint64_t *)0xFFFFFFFF80009000;
 
+static uint64_t *pml4 = (uint64_t *)0xFFFF804020100000;
+static uint64_t *pml3 = (uint64_t *)0xFFFF804020000000;
+static uint64_t *pml2 = (uint64_t *)0xFFFF804000000000;
+static uint64_t *pml1 = (uint64_t *)0xFFFF800000000000;
+
 void initmm(void){
 	struct E820entry *entry = (struct E820entry *)E820START;
 	uint64_t frame;
@@ -71,7 +76,6 @@ void freeframe(uint64_t frame){
 }
 
 static void *mapzeropage(uint64_t vaddr, uint64_t paddr){
-	uint64_t *pml1 = (uint64_t *)0xFFFF800000000000;
 	uint64_t pml1index = (vaddr & 0xFFFFFFFFFFFF) >> 12;
 
 	pml1[pml1index] = paddr | RW | PRESENT;
@@ -82,11 +86,6 @@ static void *mapzeropage(uint64_t vaddr, uint64_t paddr){
 }
 
 void *mappage(uint64_t vaddr, uint64_t paddr, uint16_t flags){
-	uint64_t *pml4 = (uint64_t *)0xFFFF804020100000;
-	uint64_t *pml3 = (uint64_t *)0xFFFF804020000000;
-	uint64_t *pml2 = (uint64_t *)0xFFFF804000000000;
-	uint64_t *pml1 = (uint64_t *)0xFFFF800000000000;
-
 	uint64_t pml4index = (vaddr & 0xFFFFFFFFFFFF) >> 39;
 	uint64_t pml3index = (vaddr & 0xFFFFFFFFFFFF) >> 30;
 	uint64_t pml2index = (vaddr & 0xFFFFFFFFFFFF) >> 21;
@@ -128,11 +127,6 @@ static uint64_t pageempty(uint64_t *page){
 }
 
 uint64_t unmappage(uint64_t vaddr){
-	uint64_t *pml4 = (uint64_t *)0xFFFF804020100000;
-	uint64_t *pml3 = (uint64_t *)0xFFFF804020000000;
-	uint64_t *pml2 = (uint64_t *)0xFFFF804000000000;
-	uint64_t *pml1 = (uint64_t *)0xFFFF800000000000;
-
 	uint64_t pml4index = (vaddr & 0xFFFFFFFFFFFF) >> 39;
 	uint64_t pml3index = (vaddr & 0xFFFFFFFFFFFF) >> 30;
 	uint64_t pml2index = (vaddr & 0xFFFFFFFFFFFF) >> 21;
