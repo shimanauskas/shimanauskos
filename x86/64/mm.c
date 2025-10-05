@@ -88,9 +88,9 @@ void *mappage(uint64_t vaddr, uint64_t paddr, uint16_t flags){
 	uint64_t *pml1 = (uint64_t *)0xFFFF800000000000;
 
 	uint64_t pml4index = (vaddr & 0xFFFFFFFFFFFF) >> 39;
-	uint64_t pml3index = (vaddr & 0xFFFFFFFFFFFF) >> 30; 
+	uint64_t pml3index = (vaddr & 0xFFFFFFFFFFFF) >> 30;
 	uint64_t pml2index = (vaddr & 0xFFFFFFFFFFFF) >> 21;
-	uint64_t pml1index = (vaddr & 0xFFFFFFFFFFFF) >> 12; 
+	uint64_t pml1index = (vaddr & 0xFFFFFFFFFFFF) >> 12;
 
 	uint64_t tmp;
 
