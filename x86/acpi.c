@@ -179,11 +179,11 @@ static void handlersdt(const struct sdth *sdt){
 
 static void handlexsdt(const struct sdth *sdt){
 	size_t i;
-	size_t *indirectsdt;
+	uint64_t *indirectsdt;
 
 	if(memcmp(sdt->sig, "XSDT", 4) == 0 && checksum(sdt, sdt->size) == 0){
 		i = (sdt->size - sizeof(struct sdth)) / 8;
-		indirectsdt = (size_t *)((size_t)sdt + sizeof(struct sdth));
+		indirectsdt = (uint64_t *)((size_t)sdt + sizeof(struct sdth));
 
 		while(i--){
 			handlemadt(mapsdt((void *)(size_t)indirectsdt[i]));
