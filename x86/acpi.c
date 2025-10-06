@@ -86,7 +86,7 @@ static void *scanrsdp(const char *ptr, const char *end){
 
 			if(rsdp->revision >= 2){
 				xsdp = (struct xsdp *)rsdp;
-				sum = checksum(xsdp, sizeof(struct xsdp));
+				sum += checksum(xsdp, sizeof(struct xsdp));
 			}
 
 			if(sum == 0){
