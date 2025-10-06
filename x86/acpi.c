@@ -67,7 +67,7 @@ static uint8_t checksum(const void *src, size_t n){
 
 	while(n){
 		n--;
-		sum = (uint8_t)(sum + s[n]);
+		sum += s[n];
 	}
 
 	return sum;
