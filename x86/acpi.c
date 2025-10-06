@@ -140,7 +140,7 @@ static void handlemadt(const struct sdth *sdt){
 
 	if(memcmp(sdt->sig, "APIC", 4) == 0 && checksum(sdt, sdt->size) == 0){
 		setlapic((size_t)madth->addr);
-		ptr = (char *)(madth + 1);
+		ptr = (char *)madth + sizeof(struct madth);
 
 		while(ptr < (char *)sdt + sdt->size){
 			madtentry = (struct madtentry *)ptr;
