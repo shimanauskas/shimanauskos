@@ -138,7 +138,7 @@ static void handlemadt(const struct sdth *sdt){
 	struct madtentry0 *madtentry0;
 	struct madtentry5 *madtentry5;
 
-	if(memcmp(sdt->sig, "APIC", 4) == 0 && checksum(sdt, sdt->size) == 0){
+	if((memcmp(sdt->sig, "APIC", 4) | checksum(sdt, sdt->size)) == 0){
 		setlapic((size_t)madth->addr);
 		ptr = (char *)madth + sizeof(struct madth);
 
@@ -164,7 +164,7 @@ static void handlersdt(const struct sdth *sdt){
 	size_t i;
 	uint32_t *indirectsdt;
 
-	if(memcmp(sdt->sig, "RSDT", 4) == 0 && checksum(sdt, sdt->size) == 0){
+	if((memcmp(sdt->sig, "RSDT", 4) | checksum(sdt, sdt->size)) == 0){
 		i = (sdt->size - sizeof(struct sdth)) / 4;
 		indirectsdt = (uint32_t *)((size_t)sdt + sizeof(struct sdth));
 
@@ -181,7 +181,7 @@ static void handlexsdt(const struct sdth *sdt){
 	size_t i;
 	uint64_t *indirectsdt;
 
-	if(memcmp(sdt->sig, "XSDT", 4) == 0 && checksum(sdt, sdt->size) == 0){
+	if((memcmp(sdt->sig, "XSDT", 4) | checksum(sdt, sdt->size)) == 0){
 		i = (sdt->size - sizeof(struct sdth)) / 8;
 		indirectsdt = (uint64_t *)((size_t)sdt + sizeof(struct sdth));
 
