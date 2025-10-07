@@ -156,12 +156,13 @@ uint64_t unmappage(uint64_t vaddr){
 
 void *bumpkbreak(uint64_t size){
 	uint64_t vaddr = align(kbreak, PAGE);
-	uint64_t i = align(size - (vaddr - kbreak), PAGE) / PAGE;
+	uint64_t n = align(size - (vaddr - kbreak), PAGE) / PAGE;
 	char *ret = (char *)kbreak;
 
-	while(i--){
+	while(n){
 		mappage(vaddr, allocframe(), RW | PRESENT);
 		vaddr += PAGE;	
+		n--;
 	}
 
 	kbreak += size;

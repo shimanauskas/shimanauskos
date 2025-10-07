@@ -4,8 +4,9 @@
 void *memset(void *dest, int val, size_t n){
 	unsigned char *d = (unsigned char *)dest;
 
-	while(n--){
+	while(n){
 		*d++ = (unsigned char)val;
+		n--;
 	}
 
 	return dest;

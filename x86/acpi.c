@@ -66,8 +66,8 @@ static uint8_t checksum(const void *src, size_t n){
 	uint8_t *s = (uint8_t *)src;
 
 	while(n){
+		sum = (uint8_t)(sum + *s++);
 		n--;
-		sum = (uint8_t)(sum + s[n]);
 	}
 
 	return sum;
@@ -161,15 +161,16 @@ static void handlemadt(const struct sdth *sdt){
 }
 
 static void handlersdt(const struct sdth *sdt){
-	size_t i;
+	size_t n;
 	uint32_t *indirectsdt;
 
 	if((memcmp(sdt->sig, "RSDT", 4) | checksum(sdt, sdt->size)) == 0){
-		i = (sdt->size - sizeof(struct sdth)) / 4;
+		n = (sdt->size - sizeof(struct sdth)) / 4;
 		indirectsdt = (uint32_t *)((size_t)sdt + sizeof(struct sdth));
 
-		while(i--){
-			handlemadt(mapsdt((void *)(size_t)indirectsdt[i]));
+		while(n){
+			handlemadt(mapsdt((void *)(size_t)*indirectsdt++));
+			n--;
 		}
 	}else{
 		kprintf("RSDT not valid, can not continue\n");
@@ -178,15 +179,16 @@ static void handlersdt(const struct sdth *sdt){
 }
 
 static void handlexsdt(const struct sdth *sdt){
-	size_t i;
+	size_t n;
 	uint64_t *indirectsdt;
 
 	if((memcmp(sdt->sig, "XSDT", 4) | checksum(sdt, sdt->size)) == 0){
-		i = (sdt->size - sizeof(struct sdth)) / 8;
+		n = (sdt->size - sizeof(struct sdth)) / 8;
 		indirectsdt = (uint64_t *)((size_t)sdt + sizeof(struct sdth));
 
-		while(i--){
-			handlemadt(mapsdt((void *)(size_t)indirectsdt[i]));
+		while(n){
+			handlemadt(mapsdt((void *)(size_t)*indirectsdt++));
+			n--;
 		}
 	}else{
 		kprintf("XSDT not valid, can not continue\n");

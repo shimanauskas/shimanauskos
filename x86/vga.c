@@ -24,7 +24,7 @@ static void cursor(void){
 }
 
 static void newline(void){
-	unsigned int i = WIDTH;
+	unsigned int n = WIDTH;
 
 	x = 0;
 	y++;
@@ -34,16 +34,18 @@ static void newline(void){
 		y = HEIGHT - 1;
 	}
 
-	while(i--){
-		vga[WIDTH * y + i] = COLOR;
+	while(n){
+		vga[WIDTH * y + n] = COLOR;
+		n--;
 	}
 }
 
 void vgaclear(void){
-	unsigned int i = HEIGHT;
+	unsigned int n = HEIGHT;
 
-	while(i--){
+	while(n){
 		newline();
+		n--;
 	}
 
 	x = 0;
