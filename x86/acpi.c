@@ -67,7 +67,7 @@ static uint8_t checksum(const void *src, size_t n){
 
 	while(n){
 		n--;
-		sum += s[n];
+		sum = (uint8_t)(sum + s[n]);
 	}
 
 	return sum;
@@ -86,7 +86,7 @@ static void *scanrsdp(const char *ptr, const char *end){
 
 			if(rsdp->revision >= 2){
 				xsdp = (struct xsdp *)rsdp;
-				sum += checksum(xsdp, sizeof(struct xsdp));
+				sum = checksum(xsdp, sizeof(struct xsdp));
 			}
 
 			if(sum == 0){
