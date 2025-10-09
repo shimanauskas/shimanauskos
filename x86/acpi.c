@@ -121,8 +121,8 @@ static void *mapsdt(const struct sdth *sdt){
 	return (struct sdth *)vaddr;
 }
 
-static void unmapsdt(size_t addr){
-	while(addr < kbreak){
+static void unmapsdt(size_t oldkbreak){
+	while(oldkbreak < kbreak){
 		kbreak -= PAGE;
 		unmappage(kbreak);
 	}
