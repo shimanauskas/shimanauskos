@@ -256,6 +256,8 @@ isr0x20:
 isr0x21:
 	PUSHALL
 	inb $0x60, %al
+	movq $0x21, %rdi
+	call isrcommon
 	movb $0x20, %al
 	outb %al, $0x20
 	POPALL
