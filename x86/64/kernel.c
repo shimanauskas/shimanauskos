@@ -21,10 +21,10 @@ void kernel(void){
 	listlapics();
 	maplapic();
 	initlapic();
-	setlapictimerfreq();
-	initheap();
 	testpit();
+	setlapictimerfreq();
 	testlapictimer();
+	initheap();
 	testheap();
 	initcores();
 }
