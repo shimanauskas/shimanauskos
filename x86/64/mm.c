@@ -83,7 +83,7 @@ static void mapzeropage(uint64_t paddr){
 	memset(zeropage, 0, PAGE);
 }
 
-void *mappage(uint64_t vaddr, uint64_t paddr, uint16_t flags){
+void *mappage(uint64_t vaddr, uint64_t paddr, uint64_t flags){
 	uint64_t pml1index = (vaddr & 0xFFFFFFFFFFFF) >> 12;
 	uint64_t pml2index = (vaddr & 0xFFFFFFFFFFFF) >> 21;
 	uint64_t pml3index = (vaddr & 0xFFFFFFFFFFFF) >> 30;
