@@ -29,7 +29,7 @@ void setlapic(size_t addr){
 }
 
 void maplapic(){
-	lapic = (uint32_t *)mappage(kbreak, (size_t)lapic, RW | PRESENT);
+	lapic = mappage(kbreak, (size_t)lapic, RW | PRESENT);
 	kbreak += PAGE;
 }
 
