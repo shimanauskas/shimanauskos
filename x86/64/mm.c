@@ -4,6 +4,7 @@
 #include <asm.h>
 #include <kprintf.h>
 #include <mm.h>
+#include <panic.h>
 #include <string.h>
 
 #define E820START 0x500
@@ -63,9 +64,7 @@ uint64_t allocframe(void){
 	stack--;
 
 	if(stack < stackbottom){
-		interruptsoff();
-		kprintf("Out of memory\n");
-		hang();
+		panic("Out of memory");
 	}
 
 	return *stack;

@@ -2,9 +2,9 @@
 #include <stdint.h>
 #include <acpi.h>
 #include <asm.h>
-#include <kprintf.h>
 #include <lapic.h>
 #include <mm.h>
+#include <panic.h>
 #include <string.h>
 
 struct rsdp{
@@ -182,9 +182,7 @@ static void handlersdt(const struct sdth *sdt){
 			n--;
 		}
 	}else{
-		interruptsoff();
-		kprintf("RSDT not valid, can not continue\n");
-		hang();
+		panic("RSDT not valid");
 	}
 }
 
@@ -203,9 +201,7 @@ static void handlexsdt(const struct sdth *sdt){
 			n--;
 		}
 	}else{
-		interruptsoff();
-		kprintf("XSDT not valid, can not continue\n");
-		hang();
+		panic("XSDT not valid");
 	}
 }
 
@@ -233,8 +229,6 @@ void parseacpi(void){
 
 		unmapsdt(oldkbreak);
 	}else{
-		interruptsoff();
-		kprintf("RSDP/XSDP not found, can not continue\n");
-		hang();
+		panic("RSDP/XSDP not found");
 	}
 }

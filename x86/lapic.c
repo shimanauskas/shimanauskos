@@ -5,6 +5,7 @@
 #include <kprintf.h>
 #include <lapic.h>
 #include <mm.h>
+#include <panic.h>
 #include <pit.h>
 #include <string.h>
 
@@ -39,9 +40,7 @@ void initlapic(void){
 		lapic[DIVCONF] = 3;
 		lapic[TIMER] = 0x30;
 	}else{
-		interruptsoff();
-		kprintf("No local APICs present, can not continue\n");
-		hang();
+		panic("No local APICs present");
 	}
 }
 
