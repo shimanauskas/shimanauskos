@@ -88,6 +88,8 @@ isr\n:
 .global hang
 .global currlapicid
 .global pause
+.global interruptson
+.global interruptsoff
 .global invlpg
 .global outb
 .global spinlock
@@ -179,6 +181,14 @@ currlapicid:
 
 pause:
 	pause
+	ret
+
+interruptson:
+	sti
+	ret
+
+interruptsoff:
+	cli
 	ret
 
 invlpg:

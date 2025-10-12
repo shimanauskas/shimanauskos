@@ -182,6 +182,7 @@ static void handlersdt(const struct sdth *sdt){
 			n--;
 		}
 	}else{
+		interruptsoff();
 		kprintf("RSDT not valid, can not continue\n");
 		hang();
 	}
@@ -202,6 +203,7 @@ static void handlexsdt(const struct sdth *sdt){
 			n--;
 		}
 	}else{
+		interruptsoff();
 		kprintf("XSDT not valid, can not continue\n");
 		hang();
 	}
@@ -231,6 +233,7 @@ void parseacpi(void){
 
 		unmapsdt(oldkbreak);
 	}else{
+		interruptsoff();
 		kprintf("RSDP/XSDP not found, can not continue\n");
 		hang();
 	}

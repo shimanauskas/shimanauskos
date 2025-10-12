@@ -39,6 +39,7 @@ void initlapic(void){
 		lapic[DIVCONF] = 3;
 		lapic[TIMER] = 0x30;
 	}else{
+		interruptsoff();
 		kprintf("No local APICs present, can not continue\n");
 		hang();
 	}
@@ -96,12 +97,6 @@ void lapicsleep(size_t us){
 	}
 }
 
-void testlapictimer(void){
-	kprintf("Testing local APIC timer... ");
-	lapicsleep(1);
-	kprintf("OK\n");
-}
-
 void isrlapicdefault(size_t n){
 	isrcommon(n);
 	lapic[EOI] = 0;
@@ -115,10 +110,13 @@ void isrlapicspurious(size_t n){
 void listlapics(void){
 	size_t i = 0;
 
+	interruptsoff();
 	kprintf("LAPIC: %X\n", lapic);
 
 	while(i < lapics){
 		kprintf("ID: %u\n", lapicids[i]);
 		i++;
 	}
+
+	interruptson();
 }

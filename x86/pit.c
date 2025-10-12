@@ -24,9 +24,3 @@ void pitsleep(const size_t ms){
 		pause();
 	}
 }
-
-void testpit(void){
-	kprintf("Testing PIT... ");
-	pitsleep(1);
-	kprintf("OK\n");
-}

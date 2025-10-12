@@ -90,6 +90,7 @@ void kfree(void *ptr){
 void testheap(void){
 	void *ptr[4];
 
+	interruptsoff();
 	kprintf("Testing heap... ");
 
 	ptr[0] = kmalloc(0x10000);
@@ -110,4 +111,5 @@ void testheap(void){
 
 	kfree(ptr[1]);
 	kprintf("OK\n");
+	interruptson();
 }

@@ -7,7 +7,6 @@
 #include <kprintf.h>
 #include <lapic.h>
 #include <mm.h>
-#include <pit.h>
 #include <string.h>
 #include <vga.h>
 
@@ -21,9 +20,7 @@ void kernel(void){
 	listlapics();
 	maplapic();
 	initlapic();
-	testpit();
 	setlapictimerfreq();
-	testlapictimer();
 	initheap();
 	testheap();
 	initcores();
@@ -34,6 +31,8 @@ void core(void){
 
 	while(1){
 		lapicsleep(1000000);
+		interruptsoff();
 		kprintf("%u\n", currlapicid());
+		interruptson();
 	}
 }

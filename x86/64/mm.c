@@ -63,6 +63,7 @@ uint64_t allocframe(void){
 	stack--;
 
 	if(stack < stackbottom){
+		interruptsoff();
 		kprintf("Out of memory\n");
 		hang();
 	}
@@ -173,10 +174,13 @@ void *bumpkbreak(uint64_t size){
 void printE820(void){
 	struct E820entry *entry = (struct E820entry *)E820START;
 
+	interruptsoff();
 	kprintf("E820 map:\n");
 
 	while(entry->type){
 		kprintf("%X %X %u\n", entry->start, entry->size, entry->type);
 		entry++;
 	}
+
+	interruptson();
 }
