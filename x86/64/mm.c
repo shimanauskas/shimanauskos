@@ -9,6 +9,7 @@
 #define E820START 0x500
 #define USABLE 1
 #define RESERVED 2
+#define ZEROPAGE 0xFFFFFFFF80008000
 
 struct E820entry{
 	uint64_t start, size;
@@ -16,7 +17,6 @@ struct E820entry{
 };
 
 uint64_t kbreak = (uint64_t)0xFFFFFFFF80009000;
-static uint64_t *zeropage = (uint64_t *)0xFFFFFFFF80008000;
 static uint64_t *stack = (uint64_t *)0xFFFFFFFF80009000;
 static uint64_t *stackbottom = (uint64_t *)0xFFFFFFFF80009000;
 
@@ -77,11 +77,11 @@ void freeframe(uint64_t frame){
 }
 
 static void mapzeropage(uint64_t paddr){
-	uint64_t pml1index = ((uint64_t)zeropage & 0xFFFFFFFFFFFF) >> 12;
+	uint64_t pml1index = (ZEROPAGE & 0xFFFFFFFFFFFF) >> 12;
 
 	pml1[pml1index] = paddr | RW | PRESENT;
-	invlpg(zeropage);
-	memset(zeropage, 0, PAGE);
+	invlpg((void *)ZEROPAGE);
+	memset((void *)ZEROPAGE, 0, PAGE);
 }
 
 void *mappage(uint64_t vaddr, uint64_t paddr, uint64_t flags){
