@@ -85,6 +85,8 @@ a20waitin:
 	movw $6, %cx
 	rep stosl
 
+# Clear page tables.
+
 	movw $0x7000, %ax
 	movw %ax, %ds
 	movw %ax, %es
@@ -93,6 +95,8 @@ a20waitin:
 	movw $0x2800, %cx
 	movw $0x6000, %di
 	rep stosl
+
+# Map the first 1MiB.
 
 	movw $0xF000, %di
 	movl $0x7E003, (%di)
@@ -108,11 +112,26 @@ a20waitin:
 	movl $0xC000, %edi
 	call map
 
+# Set up recursive paging.
+
 	movw $0xF800, %di
 	movl $0x7F003, (%di)
 
+# Map the first page for page frame stack.
+
 	movw $0xFFF8, %di
 	movl $0x7B003, (%di)
+
+	movw $0xBFE8, %di
+	movl $0x7A003, (%di)
+
+	movw $0xAFF8, %di
+	movl $0x79003, (%di)
+
+	movw $0x9FF8, %di
+	movl $0x78003, (%di)
+
+# Map higher half kernel.
 
 	movw $0xBFF0, %di
 	movl $0x77003, (%di)
@@ -167,13 +186,6 @@ a20waitout:
 	jnz a20waitout
 	ret
 
-map:
-	movl %eax, (%di)
-	addl $0x1000, %eax
-	addw $8, %di
-	loop map
-	ret
-
 .align 16
 
 daploader:
@@ -195,6 +207,13 @@ PARTITION 0, 0, 0, 0
 PARTITION 0, 0, 0, 0
 
 .word 0xAA55
+
+map:
+	movl %eax, (%di)
+	addl $0x1000, %eax
+	addw $8, %di
+	loop map
+	ret
 
 .code64
 

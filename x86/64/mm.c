@@ -18,8 +18,8 @@ struct E820entry{
 };
 
 uint64_t kbreak = (uint64_t)0xFFFFFFFF80009000;
-static uint64_t *stack = (uint64_t *)0xFFFFFFFF80009000;
-static uint64_t *stackbottom = (uint64_t *)0xFFFFFFFF80009000;
+static uint64_t *stack = (uint64_t *)0xFFFFFFFF80000000;
+static char *stackbottom = (char *)0xFFFFFFFF7FFFF000;
 
 static uint64_t *pml1 = (uint64_t *)0xFFFF800000000000;
 static uint64_t *pml2 = (uint64_t *)0xFFFF804000000000;
@@ -45,13 +45,7 @@ void initmm(void){
 			frame = entry->start;
 
 			while(frame < entry->start + entry->size){
-				if((uint64_t)stack == kbreak){
-					mappage(kbreak, frame, RW | PRESENT);
-					kbreak += PAGE;
-				}else{
-					freeframe(frame);
-				}
-
+				freeframe(frame);
 				frame += PAGE;
 			}
 		}
@@ -61,18 +55,27 @@ void initmm(void){
 }
 
 uint64_t allocframe(void){
-	stack--;
+	uint64_t ret = *stack;
 
-	if(stack < stackbottom){
+	if(stack >= (uint64_t *)0xFFFFFFFF80000000){
 		panic("Out of memory");
 	}
 
-	return *stack;
+	stack++;
+
+	return ret;
 }
 
 void freeframe(uint64_t frame){
-	*stack = frame & 0xFFFFFFFFFF000;
-	stack++;
+	frame &= 0xFFFFFFFFFF000;
+
+	if((char *)stack <= stackbottom){
+		stackbottom -= PAGE;
+		mappage((uint64_t)stackbottom, frame, RW | PRESENT);
+	}else{
+		stack--;
+		*stack = frame;
+	}
 }
 
 static void mapzeropage(uint64_t paddr){
