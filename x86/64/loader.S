@@ -20,6 +20,8 @@ _start:
 	movw %ax, %ss
 	movw $0x7C00, %sp
 
+# Enable A20.
+
 	call a20waitout
 	movb $0xAD, %al
 	outb %al, $0x64
@@ -49,17 +51,23 @@ a20waitin:
 	movb $0xAE, %al
 	outb %al, $0x64
 
+# Load the rest of loader.
+
 	movb $0x42, %ah
 	movw $daploader, %si
 	int $0x13
 	movw $msgloader, %si
 	jc error
 
+# Load kernel.
+
 	movb $0x42, %ah
 	movw $dapkernel, %si
 	int $0x13
 	movw $msgkernel, %si
 	jc error
+
+# Get memory map.
 
 	xorl %ebx, %ebx
 	movw $0x500, %di
@@ -143,6 +151,8 @@ a20waitin:
 	movw $8, %cx
 	movl $0x6000, %edi
 	call map
+
+# Enter long mode.
 
 	xorw %ax, %ax
 	movw %ax, %ds
