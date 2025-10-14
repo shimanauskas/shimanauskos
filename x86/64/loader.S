@@ -36,14 +36,17 @@ a20waitin:
 	jz a20waitin
 
 	inb $0x60, %al
-	movb %al, %bl
+
+	pushw %ax
 
 	call a20waitout
 	movb $0xD1, %al
 	outb %al, $0x64
 
 	call a20waitout
-	movb %bl, %al
+
+	popw %ax
+
 	orb %al, 2
 	outb %al, $0x60
 
