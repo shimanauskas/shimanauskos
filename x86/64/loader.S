@@ -17,8 +17,6 @@ _start:
 	xorw %ax, %ax
 	movw %ax, %ds
 	movw %ax, %es
-	movw %ax, %fs
-	movw %ax, %gs
 	movw %ax, %ss
 	movw $0x7C00, %sp
 
