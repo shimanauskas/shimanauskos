@@ -1,7 +1,6 @@
 ARCH = x86/64
 
 CC = x86_64-elf-gcc
-AS = x86_64-elf-as
 LD = x86_64-elf-ld
 
 x86/OBJ = x86/acpi.o x86/isr.o x86/kprintf.o x86/lapic.o x86/pit.o x86/vga.o
@@ -25,7 +24,7 @@ all: $(ARCH)/disk
 	$(CC) -c -o $*.o $(CFLAGS) $*.c
 
 %.o: %.S
-	$(AS) -c -o $*.o $*.S
+	$(CC) -c -o $*.o $(CFLAGS) $*.S
 
 x86/64/loader: x86/64/loader.o
 	$(LD) -o x86/64/loader --oformat binary -Ttext 0x7C00 x86/64/loader.o

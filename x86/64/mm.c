@@ -1,5 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
+#include <E820.h>
 #include <align.h>
 #include <asm.h>
 #include <kprintf.h>
@@ -7,7 +8,6 @@
 #include <panic.h>
 #include <string.h>
 
-#define E820START 0x500
 #define USABLE 1
 #define RESERVED 2
 #define ZEROPAGE 0xFFFFFFFF80008000

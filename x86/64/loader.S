@@ -1,3 +1,5 @@
+#include <E820.h>
+
 .macro PARTITION flag, type, start, size
 	.byte \flag
 	.skip 3
@@ -70,7 +72,7 @@ a20waitin:
 # Get memory map.
 
 	xorl %ebx, %ebx
-	movw $0x500, %di
+	movw $E820START, %di
 
 0:
 	movl $0xE820, %eax

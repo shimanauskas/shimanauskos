@@ -1,0 +1,1 @@
+#define E820START 0x500
