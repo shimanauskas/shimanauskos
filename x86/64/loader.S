@@ -182,6 +182,19 @@ a20waitin:
 
 	ljmp $8, $trampoline
 
+a20waitout:
+	inb $0x64, %al
+	testb $2, %al
+
+	jnz a20waitout
+
+	ret
+
+hang:
+	hlt
+
+	jmp hang
+
 error:
 	cld
 	lodsb
@@ -194,19 +207,6 @@ error:
 	int $0x10
 
 	jmp error
-
-hang:
-	hlt
-
-	jmp hang
-
-a20waitout:
-	inb $0x64, %al
-	testb $2, %al
-
-	jnz a20waitout
-
-	ret
 
 .align 16
 
