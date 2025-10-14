@@ -41,37 +41,47 @@
 isr\n:
 	movq $\n, %rdi
 	call isrcommon
+
 	jmp hang
 .endm
 
 .macro ISREXCERRORCODE n
 isr\n:
 	movq $\n, %rdi
+
 	popq %rsi
+
 	call isrerrorcode
+
 	jmp hang
 .endm
 
 .macro ISRPIC1 n
 isr\n:
 	PUSHALL
+
 	movq $\n, %rdi
 	call isrcommon
 	movb $0x20, %al
 	outb %al, $0x20
+
 	POPALL
+
 	iretq
 .endm
 
 .macro ISRPIC2 n
 isr\n:
 	PUSHALL
+
 	movq $\n, %rdi
 	call isrcommon
 	movb $0x20, %al
 	outb %al, $0xA0
 	outb %al, $0x20
+
 	POPALL
+
 	iretq
 .endm
 
@@ -152,6 +162,7 @@ allcores:
 	movb (%rsi), %al
 	incq %rsi
 	cmpb %al, %bl
+
 	jne 0b
 
 	movq $lapicids + 1, %rbx
@@ -168,37 +179,46 @@ allcores:
 
 hang:
 	hlt
+
 	jmp hang
 
 currlapicid:
 	pushq %rbx
+
 	movl $1, %eax
 	cpuid
 	shrl $24, %ebx
 	movb %bl, %al
+
 	popq %rbx
+
 	ret
 
 pause:
 	pause
+
 	ret
 
 interruptson:
 	sti
+
 	ret
 
 interruptsoff:
 	cli
+
 	ret
 
 invlpg:
 	invlpg (%rdi)
+
 	ret
 
 outb:
 	movw %di, %dx
 	movb %sil, %al
 	outb %al, %dx
+
 	ret
 
 0:
@@ -208,12 +228,15 @@ spinlock:
 	movq $1, %rax
 	xchgq %rax, (%rdi)
 	testq %rax, %rax
+
 	jnz 0b
+
 	ret
 
 spinunlock:
 	xorq %rax, %rax
 	xchgq %rax, (%rdi)
+
 	ret
 
 ISREXCNOERRORCODE 0x00
@@ -233,8 +256,10 @@ ISREXCERRORCODE   0x0D
 
 isr0x0E:
 	popq %rdi
+
 	movq %cr2, %rsi
 	call isrpagefault
+
 	jmp hang
 
 ISREXCNOERRORCODE 0x0F
@@ -257,20 +282,26 @@ ISREXCNOERRORCODE 0x1F
 
 isr0x20:
 	PUSHALL
+
 	call isrpit
 	movb $0x20, %al
 	outb %al, $0x20
+
 	POPALL
+
 	iretq
 
 isr0x21:
 	PUSHALL
+
 	inb $0x60, %al
 	movq $0x21, %rdi
 	call isrcommon
 	movb $0x20, %al
 	outb %al, $0x20
+
 	POPALL
+
 	iretq
 
 ISRPIC1 0x22
@@ -342,113 +373,161 @@ isr0x2F:
 
 isr0x30:
 	PUSHALL
+
 	call isrlapictimer
+
 	POPALL
+
 	iretq
 
 isr0x31:
 	PUSHALL
+
 	movq $0x31, %rdi
 	call isrlapicdefault
+
 	POPALL
+
 	iretq
 
 isr0x32:
 	PUSHALL
+
 	movq $0x32, %rdi
 	call isrlapicdefault
+
 	POPALL
+
 	iretq
 
 isr0x33:
 	PUSHALL
+
 	movq $0x33, %rdi
 	call isrlapicdefault
+
 	POPALL
+
 	iretq
 
 isr0x34:
 	PUSHALL
+
 	movq $0x34, %rdi
 	call isrlapicdefault
+
 	POPALL
+
 	iretq
 
 isr0x35:
 	PUSHALL
+
 	movq $0x35, %rdi
 	call isrlapicdefault
+
 	POPALL
+
 	iretq
 
 isr0x36:
 	PUSHALL
+
 	movq $0x36, %rdi
 	call isrlapicdefault
+
 	POPALL
+
 	iretq
 
 isr0x37:
 	PUSHALL
+
 	movq $0x37, %rdi
 	call isrlapicdefault
+
 	POPALL
+
 	iretq
 
 isr0x38:
 	PUSHALL
+
 	movq $0x38, %rdi
 	call isrlapicdefault
+
 	POPALL
+
 	iretq
 
 isr0x39:
 	PUSHALL
+
 	movq $0x39, %rdi
 	call isrlapicdefault
+
 	POPALL
+
 	iretq
 
 isr0x3A:
 	PUSHALL
+
 	movq $0x3A, %rdi
 	call isrlapicdefault
+
 	POPALL
+
 	iretq
 
 isr0x3B:
 	PUSHALL
+
 	movq $0x3B, %rdi
 	call isrlapicdefault
+
 	POPALL
+
 	iretq
 
 isr0x3C:
 	PUSHALL
+
 	movq $0x3C, %rdi
 	call isrlapicdefault
+
 	POPALL
+
 	iretq
 
 isr0x3D:
 	PUSHALL
+
 	movq $0x3D, %rdi
 	call isrlapicdefault
+
 	POPALL
+
 	iretq
 
 isr0x3E:
 	PUSHALL
+
 	movq $0x3E, %rdi
 	call isrlapicdefault
+
 	POPALL
+
 	iretq
 
 isr0x3F:
 	PUSHALL
+
 	movq $0x3F, %rdi
 	call isrlapicspurious
+
 	POPALL
+
 	iretq
 
 .section .rodata

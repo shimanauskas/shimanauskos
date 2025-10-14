@@ -33,6 +33,7 @@ _start:
 a20waitin:
 	inb $0x64, %al
 	testb $1, %al
+
 	jz a20waitin
 
 	inb $0x60, %al
@@ -60,6 +61,7 @@ a20waitin:
 	movw $daploader, %si
 	int $0x13
 	movw $msgloader, %si
+
 	jc error
 
 # Load kernel.
@@ -68,6 +70,7 @@ a20waitin:
 	movw $dapkernel, %si
 	int $0x13
 	movw $msgkernel, %si
+
 	jc error
 
 # Get memory map.
@@ -183,20 +186,26 @@ error:
 	cld
 	lodsb
 	orb %al, %al
+
 	jz hang
+
 	movb $0xE, %ah
 	xorb %bh, %bh
 	int $0x10
+
 	jmp error
 
 hang:
 	hlt
+
 	jmp hang
 
 a20waitout:
 	inb $0x64, %al
 	testb $2, %al
+
 	jnz a20waitout
+
 	ret
 
 .align 16
@@ -225,7 +234,9 @@ map:
 	movl %eax, (%di)
 	addl $0x1000, %eax
 	addw $8, %di
+
 	loop map
+
 	ret
 
 .code64
@@ -238,8 +249,8 @@ trampoline:
 	movw %ax, %gs
 	movw %ax, %ss
 	movq $0x7C00, %rsp
-
 	movq $0xFFFFFFFF80000000, %rax
+
 	jmp *%rax
 
 .align 16
@@ -298,8 +309,8 @@ aptrampoline:
 	movw %ax, %fs
 	movw %ax, %gs
 	movw %ax, %ss
-
 	movq $0xFFFFFFFF80000080, %rax
+
 	jmp *%rax
 
 . = 0x800
