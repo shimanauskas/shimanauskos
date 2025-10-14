@@ -79,6 +79,10 @@ a20waitin:
 	movw $E820START, %di
 
 0:
+	cmpw $E820START + 24 * 128, %di # Limit number of memory map entries.
+
+	jge 0f
+
 	movl $0xE820, %eax
 	movl $24, %ecx
 	movl $0x534D4150, %edx # Big-endian "SMAP".
