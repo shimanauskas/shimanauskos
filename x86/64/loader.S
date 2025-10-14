@@ -48,7 +48,7 @@ a20waitin:
 
 	popw %ax
 
-	orb %al, 2
+	orb $2, %al
 	outb %al, $0x60
 
 	call a20waitout
