@@ -135,7 +135,7 @@ uint64_t unmappage(uint64_t vaddr){
 	uint64_t pml3index = (vaddr & 0xFFFFFFFFFFFF) >> 30;
 	uint64_t pml4index = (vaddr & 0xFFFFFFFFFFFF) >> 39;
 
-	uint64_t ret = pml1[pml1index] & 0xFFFFFFFFFF000;
+	uint64_t ret = pml1[pml1index];
 
 	pml1[pml1index] = 0;
 
