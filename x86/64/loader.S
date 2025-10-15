@@ -178,7 +178,7 @@ a20waitin:
 	orl $0x100, %eax
 	wrmsr
 
-	movl $0x80010001, %eax
+	movl $0x80000001, %eax
 	movl %eax, %cr0
 
 	cli
@@ -297,7 +297,7 @@ msgkernel:
 	orl $0x100, %eax
 	wrmsr
 
-	movl $0x80010001, %eax
+	movl $0x80000001, %eax
 	movl %eax, %cr0
 
 	lgdt gdtr
