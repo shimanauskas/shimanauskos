@@ -102,23 +102,23 @@ static void *scanrsdp(const char *ptr, const char *end){
 
 static void *mapsdt(const struct sdth *sdt){
 	size_t vaddr = kbreak + ((size_t)sdt & (PAGE - 1));
-	size_t paddr = (size_t)sdt & (size_t)-PAGE;
+	size_t frame = (size_t)sdt & (size_t)-PAGE;
 
 	while(vaddr + sizeof(struct sdth) > kbreak){
-		mappage(kbreak, paddr, PRESENT);
+		mappage(kbreak, frame, PRESENT);
 		kbreak += PAGE;
-		paddr += PAGE;
+		frame += PAGE;
 	}
 
 	sdt = (struct sdth *)vaddr;
 
 	while(vaddr + sdt->size > kbreak){
-		mappage(kbreak, paddr, PRESENT);
+		mappage(kbreak, frame, PRESENT);
 		kbreak += PAGE;
-		paddr += PAGE;
+		frame += PAGE;
 	}
 
-	return (struct sdth *)vaddr;
+	return (void *)vaddr;
 }
 
 static void unmapsdt(size_t oldkbreak){
