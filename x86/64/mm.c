@@ -154,7 +154,7 @@ uint64_t unmappage(uint64_t vaddr){
 		}
 	}
 
-	invlpg((uint64_t *)vaddr);
+	invlpg((void *)vaddr);
 
 	return ret;
 }
