@@ -128,7 +128,7 @@ static void unmapsdt(size_t oldkbreak){
 	}
 }
 
-static void handlelapic(struct madtentry0 *madtentry0){
+static void handlemadtentry0(struct madtentry0 *madtentry0){
 	if(madtentry0->flags & 1){
 		registerlapicid(madtentry0->lapicid);
 	}else{
@@ -146,7 +146,7 @@ static void handlemadt(const struct sdth *sdt){
 	struct madtentry5 *madtentry5;
 
 	if((memcmp(sdt->sig, "APIC", 4) | checksum(sdt, sdt->size)) == 0){
-		setlapic((size_t)madth->addr);
+		setlapicaddr((size_t)madth->addr);
 		ptr = (char *)madth + sizeof(struct madth);
 
 		while(ptr < (char *)sdt + sdt->size){
@@ -155,11 +155,11 @@ static void handlemadt(const struct sdth *sdt){
 			switch(madtentry->type){
 			case 0:
 				madtentry0 = (struct madtentry0 *)madtentry;
-				handlelapic(madtentry0);
+				handlemadtentry0(madtentry0);
 				break;
 			case 5:
 				madtentry5 = (struct madtentry5 *)madtentry;
-				setlapic((size_t)madtentry5->addroverride);
+				setlapicaddr((size_t)madtentry5->addroverride);
 			}
 
 			ptr += madtentry->size;

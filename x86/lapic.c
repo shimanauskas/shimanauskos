@@ -25,7 +25,7 @@ uint8_t lapicids[256];
 static volatile uint32_t *lapic;
 static size_t lapics;
 
-void setlapic(size_t addr){
+void setlapicaddr(size_t addr){
 	lapic = (uint32_t *)addr;
 }
 

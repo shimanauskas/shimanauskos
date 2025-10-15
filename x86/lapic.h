@@ -1,4 +1,4 @@
-void setlapic(size_t addr);
+void setlapicaddr(size_t addr);
 void maplapic(void);
 void initlapic(void);
 void setlapictimerfreq(void);
