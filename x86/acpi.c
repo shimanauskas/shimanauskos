@@ -1,7 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <acpi.h>
-#include <asm.h>
 #include <lapic.h>
 #include <mm.h>
 #include <panic.h>
