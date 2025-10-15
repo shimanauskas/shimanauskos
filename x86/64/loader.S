@@ -167,7 +167,7 @@ a20waitin:
 	xorw %ax, %ax
 	movw %ax, %ds
 
-	movl $0xA0, %eax
+	movl $0x20, %eax
 	movl %eax, %cr4
 
 	movl $0x7F000, %eax
@@ -286,7 +286,7 @@ msgkernel:
 	cli
 	cld
 
-	movl $0xA0, %eax
+	movl $0x20, %eax
 	movl %eax, %cr4
 
 	movl $0x7F000, %eax
