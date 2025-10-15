@@ -47,10 +47,9 @@ isr\n:
 
 .macro ISREXCERRORCODE n
 isr\n:
-	movq $\n, %rdi
-
 	popq %rsi
 
+	movq $\n, %rdi
 	call isrerrorcode
 
 	jmp hang
