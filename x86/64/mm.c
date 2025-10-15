@@ -10,6 +10,7 @@
 
 #define USABLE 1
 #define RESERVED 2
+
 #define ZEROPAGE 0xFFFFFFFF80008000
 
 struct E820entry{
