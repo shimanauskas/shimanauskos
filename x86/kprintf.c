@@ -1,8 +1,8 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdarg.h>
-#include <asm.h>
 #include <kprintf.h>
+#include <spinlock.h>
 #include <vga.h>
 
 static size_t lock;
