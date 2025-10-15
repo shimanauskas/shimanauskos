@@ -28,30 +28,31 @@ static uint64_t *pml3 = (uint64_t *)0xFFFF804020000000;
 static uint64_t *pml4 = (uint64_t *)0xFFFF804020100000;
 
 void initmm(void){
-	struct E820entry *entry = (struct E820entry *)E820START;
-	uint64_t frame;
+	struct E820entry *e = (struct E820entry *)E820START;
+	uint64_t frame, end;
 
-	while(entry->type){
-		if(entry->type == USABLE && entry->start < 0x100000){
-			entry->type = RESERVED;
+	while(e->type){
+		if(e->type == USABLE && e->start < 0x100000){
+			e->type = RESERVED;
 		}
 
-		entry++;
+		e++;
 	}
 
-	entry = (struct E820entry *)E820START;
+	e = (struct E820entry *)E820START;
 
-	while(entry->type){
-		if(entry->type == USABLE){
-			frame = entry->start;
+	while(e->type){
+		if(e->type == USABLE){
+			frame = align(e->start, PAGE);
+			end = (e->start + e->size) & (uint64_t)-PAGE;
 
-			while(frame < entry->start + entry->size){
+			while(frame < end){
 				freeframe(frame);
 				frame += PAGE;
 			}
 		}
 
-		entry++;
+		e++;
 	}
 }
 
@@ -175,14 +176,14 @@ void *bumpkbreak(uint64_t size){
 }
 
 void printE820(void){
-	struct E820entry *entry = (struct E820entry *)E820START;
+	struct E820entry *e = (struct E820entry *)E820START;
 
 	interruptsoff();
 	kprintf("E820 map:\n");
 
-	while(entry->type){
-		kprintf("%X %X %u\n", entry->start, entry->size, entry->type);
-		entry++;
+	while(e->type){
+		kprintf("%X %X %u\n", e->start, e->size, e->type);
+		e++;
 	}
 
 	interruptson();
