@@ -7,7 +7,6 @@
 #include <mm.h>
 #include <panic.h>
 #include <pit.h>
-#include <string.h>
 
 #define EOI (0xB0 / 4)
 #define SPURIOUS (0xF0 / 4)
