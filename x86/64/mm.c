@@ -57,13 +57,19 @@ void initmm(void){
 }
 
 uint64_t allocframe(void){
-	uint64_t ret = *stack;
+	uint64_t ret;
 
-	if(stack >= (uint64_t *)0xFFFFFFFF80000000){
-		panic("Out of memory");
+	if((char *)stack > stackbottom + PAGE){
+		ret = unmappage((uint64_t)stackbottom);
+		stackbottom += PAGE;
+	}else{
+		if(stack >= (uint64_t *)0xFFFFFFFF80000000){
+			panic("Out of memory");
+		}
+
+		ret = *stack;
+		stack++;
 	}
-
-	stack++;
 
 	return ret;
 }
