@@ -57,21 +57,21 @@ void initmm(void){
 }
 
 uint64_t allocframe(void){
-	uint64_t ret;
+	uint64_t frame;
 
 	if((char *)stack > stackbottom + PAGE){
-		ret = unmappage((uint64_t)stackbottom);
+		frame = unmappage((uint64_t)stackbottom);
 		stackbottom += PAGE;
 	}else{
 		if(stack >= (uint64_t *)0xFFFFFFFF80000000){
 			panic("Out of memory");
 		}
 
-		ret = *stack;
+		frame = *stack;
 		stack++;
 	}
 
-	return ret;
+	return frame;
 }
 
 void freeframe(uint64_t frame){
@@ -141,7 +141,7 @@ uint64_t unmappage(uint64_t vaddr){
 	uint64_t pml3index = (vaddr & 0xFFFFFFFFFFFF) >> 30;
 	uint64_t pml4index = (vaddr & 0xFFFFFFFFFFFF) >> 39;
 
-	uint64_t ret = pml1[pml1index];
+	uint64_t frame = pml1[pml1index];
 
 	pml1[pml1index] = 0;
 
@@ -162,7 +162,7 @@ uint64_t unmappage(uint64_t vaddr){
 
 	invlpg((void *)vaddr);
 
-	return ret;
+	return frame;
 }
 
 void *bumpkbreak(uint64_t size){
