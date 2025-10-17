@@ -59,14 +59,14 @@ void initmm(void){
 uint64_t allocframe(void){
 	uint64_t frame, pml1index = (ZEROPAGE & 0xFFFFFFFFFFFF) >> 12;
 
+	if(stack >= (uint64_t *)0xFFFFFFFF80000000){
+		panic("Out of memory");
+	}
+
 	if((char *)stack > stackbottom + PAGE){
 		frame = unmappage((uint64_t)stackbottom);
 		stackbottom += PAGE;
 	}else{
-		if(stack >= (uint64_t *)0xFFFFFFFF80000000){
-			panic("Out of memory");
-		}
-
 		frame = *stack;
 		stack++;
 	}
