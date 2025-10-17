@@ -34,13 +34,13 @@ void maplapic(){
 }
 
 void initlapic(void){
-	if(lapics){
-		lapic[SPURIOUS] = 0x13F;
-		lapic[DIVCONF] = 3;
-		lapic[TIMER] = 0x30;
-	}else{
+	if(!lapics){
 		panic("No local APICs present");
 	}
+
+	lapic[SPURIOUS] = 0x13F;
+	lapic[DIVCONF] = 3;
+	lapic[TIMER] = 0x30;
 }
 
 void setlapictimerfreq(void){

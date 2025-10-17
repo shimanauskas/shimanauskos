@@ -144,25 +144,27 @@ static void handlemadt(const struct sdth *sdt){
 	struct madtentry0 *madtentry0;
 	struct madtentry5 *madtentry5;
 
-	if((memcmp(sdt->sig, "APIC", 4) | checksum(sdt, sdt->size)) == 0){
-		setlapicaddr((size_t)madth->addr);
-		ptr = (char *)madth + sizeof(struct madth);
+	if((memcmp(sdt->sig, "APIC", 4) | checksum(sdt, sdt->size)) != 0){
+		return;
+	}
 
-		while(ptr < (char *)sdt + sdt->size){
-			madtentry = (struct madtentry *)ptr;
+	setlapicaddr((size_t)madth->addr);
+	ptr = (char *)madth + sizeof(struct madth);
 
-			switch(madtentry->type){
-			case 0:
-				madtentry0 = (struct madtentry0 *)madtentry;
-				handlemadtentry0(madtentry0);
-				break;
-			case 5:
-				madtentry5 = (struct madtentry5 *)madtentry;
-				setlapicaddr((size_t)madtentry5->addroverride);
-			}
+	while(ptr < (char *)sdt + sdt->size){
+		madtentry = (struct madtentry *)ptr;
 
-			ptr += madtentry->size;
+		switch(madtentry->type){
+		case 0:
+			madtentry0 = (struct madtentry0 *)madtentry;
+			handlemadtentry0(madtentry0);
+			break;
+		case 5:
+			madtentry5 = (struct madtentry5 *)madtentry;
+			setlapicaddr((size_t)madtentry5->addroverride);
 		}
+
+		ptr += madtentry->size;
 	}
 }
 
@@ -170,18 +172,18 @@ static void handlersdt(const struct sdth *sdt){
 	size_t n, oldkbreak;
 	uint32_t *indirectsdt;
 
-	if((memcmp(sdt->sig, "RSDT", 4) | checksum(sdt, sdt->size)) == 0){
-		n = (sdt->size - sizeof(struct sdth)) / 4;
-		indirectsdt = (uint32_t *)((size_t)sdt + sizeof(struct sdth));
-
-		while(n){
-			oldkbreak = kbreak;
-			handlemadt(mapsdt((void *)(size_t)*indirectsdt++));
-			unmapsdt(oldkbreak);
-			n--;
-		}
-	}else{
+	if((memcmp(sdt->sig, "RSDT", 4) | checksum(sdt, sdt->size)) != 0){
 		panic("RSDT not valid");
+	}
+
+	n = (sdt->size - sizeof(struct sdth)) / 4;
+	indirectsdt = (uint32_t *)((size_t)sdt + sizeof(struct sdth));
+
+	while(n){
+		oldkbreak = kbreak;
+		handlemadt(mapsdt((void *)(size_t)*indirectsdt++));
+		unmapsdt(oldkbreak);
+		n--;
 	}
 }
 
@@ -189,18 +191,18 @@ static void handlexsdt(const struct sdth *sdt){
 	size_t n, oldkbreak;
 	uint64_t *indirectsdt;
 
-	if((memcmp(sdt->sig, "XSDT", 4) | checksum(sdt, sdt->size)) == 0){
-		n = (sdt->size - sizeof(struct sdth)) / 8;
-		indirectsdt = (uint64_t *)((size_t)sdt + sizeof(struct sdth));
-
-		while(n){
-			oldkbreak = kbreak;
-			handlemadt(mapsdt((void *)(size_t)*indirectsdt++));
-			unmapsdt(oldkbreak);
-			n--;
-		}
-	}else{
+	if((memcmp(sdt->sig, "XSDT", 4) | checksum(sdt, sdt->size)) != 0){
 		panic("XSDT not valid");
+	}
+
+	n = (sdt->size - sizeof(struct sdth)) / 8;
+	indirectsdt = (uint64_t *)((size_t)sdt + sizeof(struct sdth));
+
+	while(n){
+		oldkbreak = kbreak;
+		handlemadt(mapsdt((void *)(size_t)*indirectsdt++));
+		unmapsdt(oldkbreak);
+		n--;
 	}
 }
 
@@ -216,18 +218,18 @@ void parseacpi(void){
 		rsdp = scanrsdp((char *)0xE0000, (char *)0x100000);
 	}
 
-	if(rsdp){
-		oldkbreak = kbreak;
-
-		if(rsdp->revision < 2){
-			handlersdt(mapsdt((void *)(size_t)rsdp->rsdt));
-		}else{
-			xsdp = (struct xsdp *)rsdp;
-			handlexsdt(mapsdt((void *)(size_t)xsdp->xsdt));
-		}
-
-		unmapsdt(oldkbreak);
-	}else{
+	if(!rsdp){
 		panic("RSDP/XSDP not found");
 	}
+
+	oldkbreak = kbreak;
+
+	if(rsdp->revision < 2){
+		handlersdt(mapsdt((void *)(size_t)rsdp->rsdt));
+	}else{
+		xsdp = (struct xsdp *)rsdp;
+		handlexsdt(mapsdt((void *)(size_t)xsdp->xsdt));
+	}
+
+	unmapsdt(oldkbreak);
 }
