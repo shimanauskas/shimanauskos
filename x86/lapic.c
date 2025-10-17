@@ -28,7 +28,7 @@ void setlapicaddr(size_t addr){
 	lapic = (uint32_t *)addr;
 }
 
-void maplapic(){
+void maplapic(void){
 	lapic = mappage(kbreak, (size_t)lapic, RW | PRESENT);
 	kbreak += PAGE;
 }
