@@ -17,9 +17,9 @@ void kernel(void){
 	vgaclear();
 	initmm();
 	parseacpi();
-	listlapics();
 	maplapic();
 	initlapic();
+	listlapics();
 	setlapictimerfreq();
 	initheap();
 	testheap();

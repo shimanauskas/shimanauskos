@@ -29,6 +29,7 @@ void setlapicaddr(size_t addr){
 }
 
 void maplapic(void){
+	kprintf("Mapping local APIC: %X -> %X\n", lapic, kbreak);
 	lapic = mappage(kbreak, (size_t)lapic, RW | PRESENT);
 	kbreak += PAGE;
 }
@@ -109,7 +110,6 @@ void listlapics(void){
 	size_t i = 0;
 
 	interruptsoff();
-	kprintf("LAPIC: %X\n", lapic);
 
 	while(i < lapics){
 		kprintf("ID: %u\n", lapicids[i]);
