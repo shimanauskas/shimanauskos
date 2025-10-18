@@ -126,7 +126,7 @@ a20waitin:
 	movw $0xD000, %di
 	movl $0x7C000 | RW | PRESENT, (%di)
 
-	movl $0 | RW | PRESENT, %eax
+	movl $0 | PCD | PWT | RW | PRESENT, %eax
 	movw $0x100, %cx
 	movl $0xC000, %edi
 	call map

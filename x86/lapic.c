@@ -30,7 +30,7 @@ void setlapicaddr(size_t addr){
 
 void maplapic(void){
 	kprintf("Mapping local APIC: %X -> %X\n", lapic, kbreak);
-	lapic = mappage(kbreak, (size_t)lapic, RW | PRESENT);
+	lapic = mappage(kbreak, (size_t)lapic, PCD | PWT | RW | PRESENT);
 	kbreak += PAGE;
 }
 
