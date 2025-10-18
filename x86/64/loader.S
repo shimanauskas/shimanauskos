@@ -1,4 +1,5 @@
 #include <E820.h>
+#include <paging.h>
 
 .macro PARTITION flag, type, start, size
 	.byte \flag
@@ -117,15 +118,15 @@ a20waitin:
 # Map the first 1MiB.
 
 	movw $0xF000, %di
-	movl $0x7E003, (%di)
+	movl $0x7E000 | RW | PRESENT, (%di)
 
 	movw $0xE000, %di
-	movl $0x7D003, (%di)
+	movl $0x7D000 | RW | PRESENT, (%di)
 
 	movw $0xD000, %di
-	movl $0x7C003, (%di)
+	movl $0x7C000 | RW | PRESENT, (%di)
 
-	movl $3, %eax
+	movl $0 | RW | PRESENT, %eax
 	movw $0x100, %cx
 	movl $0xC000, %edi
 	call map
@@ -133,31 +134,31 @@ a20waitin:
 # Set up recursive paging.
 
 	movw $0xF800, %di
-	movl $0x7F003, (%di)
+	movl $0x7F000 | RW | PRESENT, (%di)
 
 # Map the first page for page frame stack.
 
 	movw $0xFFF8, %di
-	movl $0x7B003, (%di)
+	movl $0x7B000 | RW | PRESENT, (%di)
 
 	movw $0xBFE8, %di
-	movl $0x7A003, (%di)
+	movl $0x7A000 | RW | PRESENT, (%di)
 
 	movw $0xAFF8, %di
-	movl $0x79003, (%di)
+	movl $0x79000 | RW | PRESENT, (%di)
 
 	movw $0x9FF8, %di
-	movl $0x78003, (%di)
+	movl $0x78000 | RW | PRESENT, (%di)
 
 # Map higher half kernel.
 
 	movw $0xBFF0, %di
-	movl $0x77003, (%di)
+	movl $0x77000 | RW | PRESENT, (%di)
 
 	movw $0x7000, %di
-	movl $0x76003, (%di)
+	movl $0x76000 | RW | PRESENT, (%di)
 
-	movl $0x10003, %eax
+	movl $0x10000 | RW | PRESENT, %eax
 	movw $8, %cx
 	movl $0x6000, %edi
 	call map
@@ -236,7 +237,7 @@ PARTITION 0, 0, 0, 0
 
 map:
 	movl %eax, (%di)
-	addl $0x1000, %eax
+	addl $PAGE, %eax
 	addw $8, %di
 
 	loop map
