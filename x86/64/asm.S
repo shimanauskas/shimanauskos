@@ -94,11 +94,7 @@ isr\n:
 .endm
 
 .global _start
-.global hang
 .global currlapicid
-.global pause
-.global interruptson
-.global interruptsoff
 .global invlpg
 .global outb
 .global spinlock
@@ -176,9 +172,6 @@ allcores:
 
 	call core
 
-hang:
-	hlt
-
 	jmp hang
 
 currlapicid:
@@ -190,21 +183,6 @@ currlapicid:
 	movb %bl, %al
 
 	popq %rbx
-
-	ret
-
-pause:
-	pause
-
-	ret
-
-interruptson:
-	sti
-
-	ret
-
-interruptsoff:
-	cli
 
 	ret
 
