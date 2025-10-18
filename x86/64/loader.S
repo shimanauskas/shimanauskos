@@ -128,7 +128,7 @@ a20waitin:
 
 	movl $0 | PCD | PWT | RW | PRESENT, %eax
 	movw $0x100, %cx
-	movl $0xC000, %edi
+	movw $0xC000, %di
 	call map
 
 # Set up recursive paging.
@@ -160,7 +160,7 @@ a20waitin:
 
 	movl $0x10000 | RW | PRESENT, %eax
 	movw $8, %cx
-	movl $0x6000, %edi
+	movw $0x6000, %di
 	call map
 
 # Enter long mode.
