@@ -1,13 +1,13 @@
 #include <E820.h>
 #include <paging.h>
 
-.macro PARTITION flag, type, start, size
+.macro PARTITION flag, type, start, len
 	.byte \flag
 	.skip 3
 	.byte \type
 	.skip 3
 	.long \start
-	.long \size
+	.long \len
 .endm
 
 .global _start
