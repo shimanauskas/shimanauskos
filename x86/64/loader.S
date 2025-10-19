@@ -226,7 +226,10 @@ daploader:
 msgloader:
 	.asciz "Can not load the rest of loader\r\n"
 
-. = 446
+. = 440
+
+.skip 4 # Unique disk ID.
+.skip 2 # Reserved.
 
 PARTITION 0x80, 0x7F, 4, 64
 PARTITION 0, 0, 0, 0
