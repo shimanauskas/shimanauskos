@@ -6,7 +6,9 @@ void *memcpy(void *dest, const void *src, size_t n){
 	unsigned char *s = (unsigned char *)src;
 
 	while(n){
-		*d++ = *s++;
+		*d = *s;
+		s++;
+		d++;
 		n--;
 	}
 

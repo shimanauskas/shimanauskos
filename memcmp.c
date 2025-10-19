@@ -7,10 +7,14 @@ int memcmp(const void *str1, const void *str2, size_t n){
 	int diff;
 
 	while(n){
-		if((diff = *s1++ - *s2++)){
+		diff = *s1 - *s2;
+
+		if(diff){
 			return diff;
 		}
 
+		s1++;
+		s2++;
 		n--;
 	}
 

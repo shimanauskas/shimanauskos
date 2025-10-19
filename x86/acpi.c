@@ -65,7 +65,8 @@ static uint8_t checksum(const void *src, size_t n){
 	uint8_t *s = (uint8_t *)src;
 
 	while(n){
-		sum = (uint8_t)(sum + *s++);
+		sum = (uint8_t)(sum + *s);
+		s++;
 		n--;
 	}
 
@@ -181,8 +182,9 @@ static void handlersdt(const struct sdth *sdt){
 
 	while(n){
 		oldkbreak = kbreak;
-		handlemadt(mapsdt((void *)(size_t)*indirectsdt++));
+		handlemadt(mapsdt((void *)(size_t)*indirectsdt));
 		unmapsdt(oldkbreak);
+		indirectsdt++;
 		n--;
 	}
 }
@@ -200,8 +202,9 @@ static void handlexsdt(const struct sdth *sdt){
 
 	while(n){
 		oldkbreak = kbreak;
-		handlemadt(mapsdt((void *)(size_t)*indirectsdt++));
+		handlemadt(mapsdt((void *)(size_t)*indirectsdt));
 		unmapsdt(oldkbreak);
+		indirectsdt++;
 		n--;
 	}
 }
