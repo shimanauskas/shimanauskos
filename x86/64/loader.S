@@ -80,9 +80,9 @@ a20waitin:
 	movw $E820START, %di
 
 0:
-	cmpw $E820START + 24 * 128, %di # Limit number of memory map entries.
+	cmpw $E820START + 24 * 128, %di
 
-	jge 0f
+	jge 0f # Limit the number of memory map entries.
 
 	movl $0xE820, %eax
 	movl $24, %ecx
