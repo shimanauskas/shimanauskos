@@ -29,7 +29,9 @@ void setlapicaddr(size_t addr){
 }
 
 void maplapic(void){
+	interruptsoff();
 	kprintf("Mapping local APIC: %X -> %X\n", lapic, kbreak);
+	interruptson();
 	lapic = mappage(kbreak, (size_t)lapic, PCD | PWT | RW | PRESENT);
 	kbreak += PAGE;
 }
