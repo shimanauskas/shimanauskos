@@ -17,6 +17,13 @@
 .code16
 
 _start:
+	jmp boot
+
+. = 11
+
+.skip 79 # Space for full DOS 7.1 Extended BIOS Parameter Block for FAT32.
+
+boot:
 	xorw %ax, %ax
 	movw %ax, %ds
 	movw %ax, %es
@@ -106,6 +113,61 @@ a20waitin:
 	movw $6, %cx
 	rep stosl
 
+	jmp continue
+
+a20waitout:
+	inb $0x64, %al
+	testb $2, %al
+
+	jnz a20waitout
+
+	ret
+
+hang:
+	hlt
+
+	jmp hang
+
+error:
+	cld
+	lodsb
+	orb %al, %al
+
+	jz hang
+
+	movb $0xE, %ah
+	xorb %bh, %bh
+	int $0x10
+
+	jmp error
+
+.align 16
+
+daploader:
+	.byte 16
+	.byte 0
+	.word 3
+	.word 0x7E00
+	.word 0
+	.quad 1
+
+msgloader:
+	.asciz "Can not load the rest of loader\r\n"
+
+. = 440
+
+.skip 4 # Unique disk ID.
+.skip 2 # Reserved.
+
+PARTITION BOOT, 0x7F, 4, 64
+PARTITION 0, 0, 0, 0
+PARTITION 0, 0, 0, 0
+PARTITION 0, 0, 0, 0
+
+.word 0xAA55
+
+continue:
+
 # Clear page tables.
 
 	movw $0x7000, %ax
@@ -188,57 +250,6 @@ a20waitin:
 	lgdt gdtr
 
 	ljmp $8, $trampoline
-
-a20waitout:
-	inb $0x64, %al
-	testb $2, %al
-
-	jnz a20waitout
-
-	ret
-
-hang:
-	hlt
-
-	jmp hang
-
-error:
-	cld
-	lodsb
-	orb %al, %al
-
-	jz hang
-
-	movb $0xE, %ah
-	xorb %bh, %bh
-	int $0x10
-
-	jmp error
-
-.align 16
-
-daploader:
-	.byte 16
-	.byte 0
-	.word 3
-	.word 0x7E00
-	.word 0
-	.quad 1
-
-msgloader:
-	.asciz "Can not load the rest of loader\r\n"
-
-. = 440
-
-.skip 4 # Unique disk ID.
-.skip 2 # Reserved.
-
-PARTITION BOOT, 0x7F, 4, 64
-PARTITION 0, 0, 0, 0
-PARTITION 0, 0, 0, 0
-PARTITION 0, 0, 0, 0
-
-.word 0xAA55
 
 map:
 	movl %eax, (%di)
