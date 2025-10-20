@@ -1,6 +1,8 @@
 #include <E820.h>
 #include <paging.h>
 
+.set BOOT, 0x80
+
 .macro PARTITION flag, type, start, len
 	.byte \flag
 	.skip 3
@@ -231,7 +233,7 @@ msgloader:
 .skip 4 # Unique disk ID.
 .skip 2 # Reserved.
 
-PARTITION 0x80, 0x7F, 4, 64
+PARTITION BOOT, 0x7F, 4, 64
 PARTITION 0, 0, 0, 0
 PARTITION 0, 0, 0, 0
 PARTITION 0, 0, 0, 0
