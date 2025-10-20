@@ -73,7 +73,7 @@ static uint8_t checksum(const void *src, size_t n){
 	return sum;
 }
 
-static void *scanrsdp(const char *ptr, const char *end){
+static void *findrsdp(const char *ptr, const char *end){
 	struct rsdp *rsdp;
 	struct xsdp *xsdp;
 	uint8_t sum;
@@ -217,8 +217,8 @@ void parseacpi(void){
 	char *end = start + 0x400;
 	size_t oldkbreak;
 
-	if(!(rsdp = scanrsdp(start, end))){
-		rsdp = scanrsdp((char *)0xE0000, (char *)0x100000);
+	if(!(rsdp = findrsdp(start, end))){
+		rsdp = findrsdp((char *)0xE0000, (char *)0x100000);
 	}
 
 	if(!rsdp){
