@@ -36,12 +36,6 @@ void initmm(void){
 			e->type = RESERVED;
 		}
 
-		e++;
-	}
-
-	e = (struct E820entry *)E820START;
-
-	while(e->type){
 		if(e->type == USABLE){
 			frame = align(e->start, PAGE);
 			end = (e->start + e->size) & (uint64_t)-PAGE;
