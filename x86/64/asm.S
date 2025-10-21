@@ -37,24 +37,6 @@
 	popq %rax
 .endm
 
-.macro ISREXCNOERRORCODE n
-isr\n:
-	movq $\n, %rdi
-	call isrcommon
-
-	jmp hang
-.endm
-
-.macro ISREXCERRORCODE n
-isr\n:
-	popq %rsi
-
-	movq $\n, %rdi
-	call isrerrorcode
-
-	jmp hang
-.endm
-
 .macro ISRPIC1 n
 isr\n:
 	PUSHALL
@@ -216,20 +198,99 @@ spinunlock:
 
 	ret
 
-ISREXCNOERRORCODE 0x00
-ISREXCNOERRORCODE 0x01
-ISREXCNOERRORCODE 0x02
-ISREXCNOERRORCODE 0x03
-ISREXCNOERRORCODE 0x04
-ISREXCNOERRORCODE 0x05
-ISREXCNOERRORCODE 0x06
-ISREXCNOERRORCODE 0x07
-ISREXCERRORCODE   0x08
-ISREXCNOERRORCODE 0x09
-ISREXCERRORCODE   0x0A
-ISREXCERRORCODE   0x0B
-ISREXCERRORCODE   0x0C
-ISREXCERRORCODE   0x0D
+isr0x00:
+	xorq %rdi, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x01:
+	movq $1, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x02:
+	movq $2, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x03:
+	movq $3, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x04:
+	movq $4, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x05:
+	movq $5, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x06:
+	movq $6, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x07:
+	movq $7, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x08:
+	popq %rsi
+
+	movq $8, %rdi
+	call isrerrorcode
+
+	jmp hang
+
+isr0x09:
+	movq $9, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x0A:
+	popq %rsi
+
+	movq $0xA, %rdi
+	call isrerrorcode
+
+	jmp hang
+
+isr0x0B:
+	popq %rsi
+
+	movq $0xB, %rdi
+	call isrerrorcode
+
+	jmp hang
+
+isr0x0C:
+	popq %rsi
+
+	movq $0xC, %rdi
+	call isrerrorcode
+
+	jmp hang
+
+isr0x0D:
+	popq %rsi
+
+	movq $0xD, %rdi
+	call isrerrorcode
+
+	jmp hang
 
 isr0x0E:
 	popq %rdi
@@ -239,23 +300,115 @@ isr0x0E:
 
 	jmp hang
 
-ISREXCNOERRORCODE 0x0F
-ISREXCNOERRORCODE 0x10
-ISREXCERRORCODE   0x11
-ISREXCNOERRORCODE 0x12
-ISREXCNOERRORCODE 0x13
-ISREXCNOERRORCODE 0x14
-ISREXCERRORCODE   0x15
-ISREXCNOERRORCODE 0x16
-ISREXCNOERRORCODE 0x17
-ISREXCNOERRORCODE 0x18
-ISREXCNOERRORCODE 0x19
-ISREXCNOERRORCODE 0x1A
-ISREXCNOERRORCODE 0x1B
-ISREXCNOERRORCODE 0x1C
-ISREXCERRORCODE   0x1D
-ISREXCERRORCODE   0x1E
-ISREXCNOERRORCODE 0x1F
+isr0x0F:
+	movq $0xF, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x10:
+	movq $0x10, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x11:
+	popq %rsi
+
+	movq $0x11, %rdi
+	call isrerrorcode
+
+	jmp hang
+
+isr0x12:
+	movq $0x12, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x13:
+	movq $0x13, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x14:
+	movq $0x14, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x15:
+	popq %rsi
+
+	movq $0x15, %rdi
+	call isrerrorcode
+
+	jmp hang
+
+isr0x16:
+	movq $0x16, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x17:
+	movq $0x17, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x18:
+	movq $0x18, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x19:
+	movq $0x19, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x1A:
+	movq $0x1A, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x1B:
+	movq $0x1B, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x1C:
+	movq $0x1C, %rdi
+	call isrcommon
+
+	jmp hang
+
+isr0x1D:
+	popq %rsi
+
+	movq $0x1D, %rdi
+	call isrerrorcode
+
+	jmp hang
+
+isr0x1E:
+	popq %rsi
+
+	movq $0x1E, %rdi
+	call isrerrorcode
+
+	jmp hang
+
+isr0x1F:
+	movq $0x1F, %rdi
+	call isrcommon
+
+	jmp hang
 
 isr0x20:
 	PUSHALL
