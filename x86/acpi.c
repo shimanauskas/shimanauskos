@@ -177,37 +177,31 @@ static void handlesdts(struct sdth *sdt){
 }
 
 static void handlersdt(const struct sdth *sdt){
-	size_t n;
-	uint32_t *indirectsdt;
+	size_t n = (sdt->size - sizeof(struct sdth)) / 4;
+	uint32_t *sdts = (uint32_t *)((size_t)sdt + sizeof(struct sdth));
 
 	if((memcmp(sdt->sig, "RSDT", 4) | checksum(sdt, sdt->size)) != 0){
 		panic("RSDT not valid");
 	}
 
-	n = (sdt->size - sizeof(struct sdth)) / 4;
-	indirectsdt = (uint32_t *)((size_t)sdt + sizeof(struct sdth));
-
 	while(n){
-		handlesdts((struct sdth *)(size_t)*indirectsdt);
-		indirectsdt++;
+		handlesdts((struct sdth *)(size_t)*sdts);
+		sdts++;
 		n--;
 	}
 }
 
 static void handlexsdt(const struct sdth *sdt){
-	size_t n;
-	uint64_t *indirectsdt;
+	size_t n = (sdt->size - sizeof(struct sdth)) / 8;
+	uint64_t *sdts = (uint64_t *)((size_t)sdt + sizeof(struct sdth));
 
 	if((memcmp(sdt->sig, "XSDT", 4) | checksum(sdt, sdt->size)) != 0){
 		panic("XSDT not valid");
 	}
 
-	n = (sdt->size - sizeof(struct sdth)) / 8;
-	indirectsdt = (uint64_t *)((size_t)sdt + sizeof(struct sdth));
-
 	while(n){
-		handlesdts((struct sdth *)(size_t)*indirectsdt);
-		indirectsdt++;
+		handlesdts((struct sdth *)(size_t)*sdts);
+		sdts++;
 		n--;
 	}
 }
