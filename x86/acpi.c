@@ -169,8 +169,15 @@ static void handlemadt(const struct sdth *sdt){
 	}
 }
 
+static void handlesdts(struct sdth *sdt){
+	size_t oldkbreak = kbreak;
+
+	handlemadt(mapsdt(sdt));
+	unmapsdt(oldkbreak);
+}
+
 static void handlersdt(const struct sdth *sdt){
-	size_t n, oldkbreak;
+	size_t n;
 	uint32_t *indirectsdt;
 
 	if((memcmp(sdt->sig, "RSDT", 4) | checksum(sdt, sdt->size)) != 0){
@@ -181,16 +188,14 @@ static void handlersdt(const struct sdth *sdt){
 	indirectsdt = (uint32_t *)((size_t)sdt + sizeof(struct sdth));
 
 	while(n){
-		oldkbreak = kbreak;
-		handlemadt(mapsdt((void *)(size_t)*indirectsdt));
-		unmapsdt(oldkbreak);
+		handlesdts((struct sdth *)(size_t)*indirectsdt);
 		indirectsdt++;
 		n--;
 	}
 }
 
 static void handlexsdt(const struct sdth *sdt){
-	size_t n, oldkbreak;
+	size_t n;
 	uint64_t *indirectsdt;
 
 	if((memcmp(sdt->sig, "XSDT", 4) | checksum(sdt, sdt->size)) != 0){
@@ -201,9 +206,7 @@ static void handlexsdt(const struct sdth *sdt){
 	indirectsdt = (uint64_t *)((size_t)sdt + sizeof(struct sdth));
 
 	while(n){
-		oldkbreak = kbreak;
-		handlemadt(mapsdt((void *)(size_t)*indirectsdt));
-		unmapsdt(oldkbreak);
+		handlesdts((struct sdth *)(size_t)*indirectsdt);
 		indirectsdt++;
 		n--;
 	}
