@@ -41,12 +41,7 @@ static void newline(void){
 }
 
 void vgaclear(void){
-	unsigned int n = HEIGHT;
-
-	while(n){
-		newline();
-		n--;
-	}
+	memset(vga, 0, WIDTH * HEIGHT * 2);
 
 	x = 0;
 	y = 0;
