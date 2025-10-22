@@ -61,8 +61,7 @@ struct madtentry5{
 extern size_t kbreak;
 
 static uint8_t checksum(const void *src, size_t n){
-	uint8_t sum = 0;
-	uint8_t *s = (uint8_t *)src;
+	uint8_t sum = 0, *s = (uint8_t *)src;
 
 	while(n){
 		sum = (uint8_t)(sum + *s);
@@ -212,7 +211,7 @@ void parseacpi(void){
 
 	char *start = (char *)((size_t) *(uint16_t *)0x40E << 4);
 	char *end = start + 0x400;
-	size_t oldkbreak;
+	size_t oldkbreak = kbreak;
 
 	if(!(rsdp = findrsdp(start, end))){
 		rsdp = findrsdp((char *)0xE0000, (char *)0x100000);
@@ -221,8 +220,6 @@ void parseacpi(void){
 	if(!rsdp){
 		panic("RSDP/XSDP not found");
 	}
-
-	oldkbreak = kbreak;
 
 	if(rsdp->revision < 2){
 		handlersdt(mapsdt((uint64_t)rsdp->rsdt));
