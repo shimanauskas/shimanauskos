@@ -121,14 +121,14 @@ static void *mapsdt(const uint64_t paddr){
 	return (void *)sdt;
 }
 
-static void unmapsdt(size_t oldkbreak){
+static void unmapsdt(const size_t oldkbreak){
 	while(oldkbreak < kbreak){
 		kbreak -= PAGE;
 		unmappage(kbreak);
 	}
 }
 
-static void handlemadtentry0(struct madtentry0 *madtentry0){
+static void handlemadtentry0(const struct madtentry0 *madtentry0){
 	if(madtentry0->flags & 1){
 		registerlapicid(madtentry0->lapicid);
 	}else{
@@ -169,7 +169,7 @@ static void handlemadt(const struct sdth *sdt){
 	}
 }
 
-static void handlesdts(uint64_t sdt){
+static void handlesdts(const uint64_t sdt){
 	size_t oldkbreak = kbreak;
 
 	handlemadt(mapsdt(sdt));
