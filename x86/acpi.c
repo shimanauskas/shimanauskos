@@ -100,9 +100,11 @@ static void *findrsdp(const char *ptr, const char *end){
 	return 0;
 }
 
-static void *mapsdt(const size_t paddr){
-	struct sdth *sdt = (struct sdth *)(kbreak + (paddr & (PAGE - 1)));
-	size_t frame = paddr & (size_t)-PAGE;
+static void *mapsdt(const uint64_t paddr){
+	uint64_t frame = paddr & (uint64_t)-PAGE;
+	struct sdth *sdt;
+
+	sdt = (struct sdth *)(kbreak + (size_t)(paddr & (PAGE - 1)));
 
 	while((size_t)sdt + sizeof(struct sdth) > kbreak){
 		mappage(kbreak, frame, PRESENT);
@@ -167,10 +169,10 @@ static void handlemadt(const struct sdth *sdt){
 	}
 }
 
-static void handlesdts(size_t sdt){
+static void handlesdts(uint64_t sdt){
 	size_t oldkbreak = kbreak;
 
-	handlemadt(mapsdt((size_t)sdt));
+	handlemadt(mapsdt(sdt));
 	unmapsdt(oldkbreak);
 }
 
@@ -183,7 +185,7 @@ static void handlersdt(const struct sdth *sdt){
 	}
 
 	while(n){
-		handlesdts((size_t)*sdts);
+		handlesdts((uint64_t)*sdts);
 		sdts++;
 		n--;
 	}
@@ -198,7 +200,7 @@ static void handlexsdt(const struct sdth *sdt){
 	}
 
 	while(n){
-		handlesdts((size_t)*sdts);
+		handlesdts(*sdts);
 		sdts++;
 		n--;
 	}
@@ -223,10 +225,10 @@ void parseacpi(void){
 	oldkbreak = kbreak;
 
 	if(rsdp->revision < 2){
-		handlersdt(mapsdt((size_t)rsdp->rsdt));
+		handlersdt(mapsdt((uint64_t)rsdp->rsdt));
 	}else{
 		xsdp = (struct xsdp *)rsdp;
-		handlexsdt(mapsdt((size_t)xsdp->xsdt));
+		handlexsdt(mapsdt(xsdp->xsdt));
 	}
 
 	unmapsdt(oldkbreak);
