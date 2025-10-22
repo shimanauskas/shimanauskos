@@ -127,16 +127,6 @@ static void unmapsdt(const size_t oldkbreak){
 	}
 }
 
-static void handlemadtentry0(const struct madtentry0 *madtentry0){
-	if(madtentry0->flags & 1){
-		registerlapicid(madtentry0->lapicid);
-	}else{
-		if(madtentry0->flags & 2){
-			registerlapicid(madtentry0->lapicid);
-		}
-	}
-}
-
 static void handlemadt(const struct sdth *sdt){
 	char *ptr;
 	struct madth *madth = (struct madth *)sdt;
@@ -157,7 +147,16 @@ static void handlemadt(const struct sdth *sdt){
 		switch(madtentry->type){
 		case 0:
 			madtentry0 = (struct madtentry0 *)madtentry;
-			handlemadtentry0(madtentry0);
+
+			if(madtentry0->flags & 1){
+				registerlapicid(madtentry0->lapicid);
+				break;
+			}
+
+			if(madtentry0->flags & 2){
+				registerlapicid(madtentry0->lapicid);
+			}
+
 			break;
 		case 5:
 			madtentry5 = (struct madtentry5 *)madtentry;
