@@ -24,7 +24,7 @@ uint8_t lapicids[256];
 static volatile uint32_t *lapic;
 static size_t lapics;
 
-void setlapicaddr(size_t addr){
+void setlapicaddr(uint64_t addr){
 	lapic = (uint32_t *)addr;
 }
 
@@ -32,7 +32,7 @@ void maplapic(void){
 	interruptsoff();
 	kprintf("Mapping local APIC: %X -> %X\n", lapic, kbreak);
 	interruptson();
-	lapic = mappage(kbreak, (size_t)lapic, PCD | PWT | RW | PRESENT);
+	lapic = mappage(kbreak, (uint64_t)lapic, PCD | PWT | RW | PRESENT);
 	kbreak += PAGE;
 }
 

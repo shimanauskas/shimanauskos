@@ -148,7 +148,7 @@ static void handlemadt(const struct sdth *sdt){
 		return;
 	}
 
-	setlapicaddr((size_t)madth->addr);
+	setlapicaddr((uint64_t)madth->addr);
 	ptr = (char *)madth + sizeof(struct madth);
 
 	while(ptr < (char *)sdt + sdt->size){
@@ -161,7 +161,7 @@ static void handlemadt(const struct sdth *sdt){
 			break;
 		case 5:
 			madtentry5 = (struct madtentry5 *)madtentry;
-			setlapicaddr((size_t)madtentry5->addroverride);
+			setlapicaddr(madtentry5->addroverride);
 		}
 
 		ptr += madtentry->size;
