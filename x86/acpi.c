@@ -106,25 +106,16 @@ static void *mapsdt(const uint64_t paddr){
 	sdt = (struct sdth *)(kbreak + (size_t)(paddr & (PAGE - 1)));
 
 	while((size_t)sdt + sizeof(struct sdth) > kbreak){
-		mappage(kbreak, frame, PRESENT);
-		kbreak += PAGE;
+		mapkbreak(frame, PRESENT);
 		frame += PAGE;
 	}
 
 	while((size_t)sdt + sdt->size > kbreak){
-		mappage(kbreak, frame, PRESENT);
-		kbreak += PAGE;
+		mapkbreak(frame, PRESENT);
 		frame += PAGE;
 	}
 
 	return (void *)sdt;
-}
-
-static void unmapsdt(const size_t oldkbreak){
-	while(oldkbreak < kbreak){
-		kbreak -= PAGE;
-		unmappage(kbreak);
-	}
 }
 
 static void handlemadt(const struct sdth *sdt){
@@ -168,10 +159,7 @@ static void handlemadt(const struct sdth *sdt){
 }
 
 static void handlesdts(const uint64_t sdt){
-	size_t oldkbreak = kbreak;
-
 	handlemadt(mapsdt(sdt));
-	unmapsdt(oldkbreak);
 }
 
 static void handlersdt(const struct sdth *sdt){
@@ -227,5 +215,8 @@ void parseacpi(void){
 		handlexsdt(mapsdt(xsdp->xsdt));
 	}
 
-	unmapsdt(oldkbreak);
+	while(oldkbreak < kbreak){
+		kbreak -= PAGE;
+		unmappage(kbreak);
+	}
 }

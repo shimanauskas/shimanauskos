@@ -152,6 +152,15 @@ uint64_t unmappage(uint64_t vaddr){
 	return frame;
 }
 
+void mapkbreak(uint64_t frame, uint64_t flags){
+	if((int64_t)kbreak >= 0){
+		panic("Out of kernel address space");
+	}
+
+	mappage(kbreak, frame, flags);
+	kbreak += PAGE;
+}
+
 void *bumpkbreak(uint64_t size){
 	uint64_t vaddr = align(kbreak, PAGE);
 	uint64_t n = align(size - (vaddr - kbreak), PAGE) / PAGE;
