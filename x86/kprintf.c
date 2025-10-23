@@ -11,7 +11,7 @@ void kprintf(const char *fmt, ...){
 	va_list args;
 
 	va_start(args, fmt);
-	spinlock(&lock);
+	acquire(&lock);
 
 	while(*fmt){
 		if(*fmt == '%'){
@@ -35,6 +35,6 @@ void kprintf(const char *fmt, ...){
 		fmt++;
 	}
 
-	spinunlock(&lock);
+	release(&lock);
 	va_end(args);
 }

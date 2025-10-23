@@ -1,2 +1,2 @@
-void spinlock(size_t *lock);
-void spinunlock(size_t *lock);
+void acquire(size_t *lock);
+void release(size_t *lock);

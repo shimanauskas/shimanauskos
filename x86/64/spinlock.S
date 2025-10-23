@@ -1,5 +1,5 @@
-.global spinlock
-.global spinunlock
+.global acquire
+.global release
 
 .section .text
 
@@ -8,7 +8,7 @@
 0:
 	pause
 
-spinlock:
+acquire:
 	movq $1, %rax
 	xchgq %rax, (%rdi)
 	testq %rax, %rax
@@ -17,7 +17,7 @@ spinlock:
 
 	ret
 
-spinunlock:
+release:
 	xorq %rax, %rax
 	xchgq %rax, (%rdi)
 
