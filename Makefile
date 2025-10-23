@@ -65,5 +65,8 @@ run: all $(ARCH)/run
 x86/64/clean:
 	rm -f x86/64/loader x86/64/kernel x86/64/disk x86/64/*.o x86/*.o
 
+usb: $(ARCH)/disk
+	dd if=$(ARCH)/disk of=/dev/disk2
+
 clean: $(ARCH)/clean
 	rm -f *.o
