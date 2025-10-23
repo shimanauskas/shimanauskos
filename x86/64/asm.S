@@ -79,8 +79,6 @@ isr\n:
 .global currlapicid
 .global invlpg
 .global outb
-.global spinlock
-.global spinunlock
 
 .section .text
 
@@ -177,24 +175,6 @@ outb:
 	movw %di, %dx
 	movb %sil, %al
 	outb %al, %dx
-
-	ret
-
-0:
-	pause
-
-spinlock:
-	movq $1, %rax
-	xchgq %rax, (%rdi)
-	testq %rax, %rax
-
-	jnz 0b
-
-	ret
-
-spinunlock:
-	xorq %rax, %rax
-	xchgq %rax, (%rdi)
 
 	ret
 
