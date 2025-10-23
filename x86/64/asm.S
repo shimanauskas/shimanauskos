@@ -78,7 +78,6 @@ isr\n:
 .global _start
 .global currlapicid
 .global invlpg
-.global outb
 
 .section .text
 
@@ -168,13 +167,6 @@ currlapicid:
 
 invlpg:
 	invlpg (%rdi)
-
-	ret
-
-outb:
-	movw %di, %dx
-	movb %sil, %al
-	outb %al, %dx
 
 	ret
 

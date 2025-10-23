@@ -3,6 +3,7 @@
 #include <asm.h>
 #include <kprintf.h>
 #include <pit.h>
+#include <portio.h>
 
 #define FREQ 1193182
 

@@ -16,6 +16,7 @@ x86/64/OBJ = \
 	x86/64/asm.o \
 	x86/64/kernel.o \
 	x86/64/mm.o \
+	x86/64/portio.o \
 	x86/64/spinlock.o \
 	$(x86/OBJ)
 
