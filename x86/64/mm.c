@@ -9,7 +9,6 @@
 #include <string.h>
 
 #define USABLE 1
-#define RESERVED 2
 
 #define ZEROPAGE 0xFFFFFFFF80008000
 
@@ -32,11 +31,7 @@ void initmm(void){
 	uint64_t frame, end;
 
 	while(e->type){
-		if(e->type == USABLE && e->start < 0x100000){
-			e->type = RESERVED;
-		}
-
-		if(e->type == USABLE){
+		if(e->type == USABLE && e->start >= 0x100000){
 			frame = align(e->start, PAGE);
 			end = (e->start + e->size) & (uint64_t)-PAGE;
 
