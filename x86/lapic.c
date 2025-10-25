@@ -112,11 +112,13 @@ void listlapics(void){
 	size_t i = 0;
 
 	interruptsoff();
+	kprintf("Local APIC IDs:");
 
 	while(i < lapics){
-		kprintf("ID: %u\n", lapicids[i]);
+		kprintf(" %u", lapicids[i]);
 		i++;
 	}
 
+	kprintf("\n");
 	interruptson();
 }

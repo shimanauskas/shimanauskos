@@ -176,10 +176,10 @@ void printE820(void){
 	struct E820entry *e = (struct E820entry *)E820START;
 
 	interruptsoff();
-	kprintf("E820 map:\n");
+	kprintf("E820 memory map:\n");
 
 	while(e->type){
-		kprintf("%X %X %u\n", e->start, e->size, e->type);
+		kprintf("%X %X %u %u\n", e->start, e->size, e->type, e->acpi);
 		e++;
 	}
 

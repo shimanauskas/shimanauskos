@@ -15,6 +15,7 @@ extern char bss[], end[];
 void kernel(void){
 	memset(bss, 0, (size_t)(end - bss));
 	vgaclear();
+	printE820();
 	initmm();
 	parseacpi();
 	maplapic();
