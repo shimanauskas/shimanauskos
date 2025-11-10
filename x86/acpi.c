@@ -158,8 +158,11 @@ static void handlemadt(const struct sdth *sdt){
 	}
 }
 
-static void handlesdts(const uint64_t sdt){
-	handlemadt(mapsdt(sdt));
+static void handlesdts(uint64_t sdt){
+	sdt = (uint64_t)mapsdt(sdt);
+	handlemadt((void *)sdt);
+
+	// Here we could handle other SDTs as well.
 }
 
 static void handlersdt(const struct sdth *sdt){
