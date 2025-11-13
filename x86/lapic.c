@@ -1,6 +1,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <asm.h>
+#include <cpu.h>
 #include <isr.h>
 #include <kprintf.h>
 #include <lapic.h>

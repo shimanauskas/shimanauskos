@@ -3,6 +3,7 @@
 #include <E820.h>
 #include <align.h>
 #include <asm.h>
+#include <cpu.h>
 #include <kprintf.h>
 #include <mm.h>
 #include <panic.h>

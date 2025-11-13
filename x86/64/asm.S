@@ -76,8 +76,6 @@ isr\n:
 .endm
 
 .global _start
-.global currlapicid
-.global invlpg
 
 .section .text
 
@@ -152,23 +150,6 @@ allcores:
 	call core
 
 	jmp hang
-
-currlapicid:
-	pushq %rbx
-
-	movl $1, %eax
-	cpuid
-	shrl $24, %ebx
-	movb %bl, %al
-
-	popq %rbx
-
-	ret
-
-invlpg:
-	invlpg (%rdi)
-
-	ret
 
 isr0x00:
 	xorq %rdi, %rdi

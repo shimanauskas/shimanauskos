@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <acpi.h>
 #include <asm.h>
+#include <cpu.h>
 #include <heap.h>
 #include <kernel.h>
 #include <kprintf.h>
