@@ -24,7 +24,6 @@ x86/64/OBJ = \
 OBJ = \
 	$($(ARCH)/OBJ) \
 	align.o \
-	heap.o \
 	memcmp.o \
 	memcpy.o \
 	memset.o \

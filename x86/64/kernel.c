@@ -3,7 +3,6 @@
 #include <acpi.h>
 #include <asm.h>
 #include <cpu.h>
-#include <heap.h>
 #include <kernel.h>
 #include <kprintf.h>
 #include <lapic.h>
@@ -23,8 +22,6 @@ void kernel(void){
 	initlapic();
 	listlapics();
 	setlapictimerfreq();
-	initheap();
-	testheap();
 	initcores();
 }
 
