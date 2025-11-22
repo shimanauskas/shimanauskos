@@ -158,17 +158,13 @@ void mapkbreak(uint64_t frame, uint64_t flags){
 }
 
 void *bumpkbreak(uint64_t size){
-	uint64_t vaddr = align(kbreak, PAGE);
-	uint64_t n = align(size - (vaddr - kbreak), PAGE) / PAGE;
+	uint64_t n = align(size, PAGE) / PAGE;
 	char *ret = (char *)kbreak;
 
 	while(n){
-		mappage(vaddr, allocframe(), RW | PRESENT);
-		vaddr += PAGE;	
+		mapkbreak(allocframe(), RW | PRESENT);
 		n--;
 	}
-
-	kbreak += size;
 
 	return ret;
 }
