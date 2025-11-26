@@ -21,12 +21,15 @@ x86/64/OBJ = \
 	x86/64/spinlock.o \
 	$(x86/OBJ)
 
+LIB/OBJ = \
+	lib/memcmp.o \
+	lib/memcpy.o \
+	lib/memset.o
+
 OBJ = \
 	$($(ARCH)/OBJ) \
+	$(LIB/OBJ) \
 	align.o \
-	memcmp.o \
-	memcpy.o \
-	memset.o \
 	panic.o
 
 WARNINGS = \
@@ -48,7 +51,7 @@ WARNINGS = \
 
 x86/64/CFLAGS = -Ix86/64 -Ix86
 
-CFLAGS = $(WARNINGS) $($(ARCH)/CFLAGS) -I. -std=c99 -fno-pic -O3 \
+CFLAGS = $(WARNINGS) $($(ARCH)/CFLAGS) -I. -Ilib -std=c99 -fno-pic -O3 \
 	-ffreestanding -mcmodel=kernel -mno-red-zone -mno-sse -mno-sse2
 
 all: $(ARCH)/disk
@@ -82,4 +85,4 @@ x86/64/clean:
 	rm -f x86/64/loader x86/64/kernel x86/64/disk x86/64/*.o x86/*.o
 
 clean: $(ARCH)/clean
-	rm -f *.o
+	rm -f lib/*.o *.o
