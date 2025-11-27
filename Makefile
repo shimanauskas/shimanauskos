@@ -82,7 +82,7 @@ usb: $(ARCH)/disk
 	dd if=$(ARCH)/disk of=/dev/disk2
 
 x86/64/clean:
-	rm -f x86/64/loader x86/64/kernel x86/64/disk x86/64/*.o x86/*.o
+	rm -f x86/64/loader x86/64/loader.o x86/64/kernel x86/64/disk
 
 clean: $(ARCH)/clean
-	rm -f lib/*.o *.o
+	rm -f $(OBJ)
