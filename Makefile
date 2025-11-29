@@ -58,7 +58,7 @@ CFLAGS = $(WARNINGS) $(KERNEL/$(ARCH)/CFLAGS) -Ikernel -Ilib -std=c99 \
 	-fno-pic -O3 -ffreestanding -mcmodel=kernel -mno-red-zone \
 	-mno-sse -mno-sse2
 
-all: kernel/$(ARCH)/disk
+all: target target/$(ARCH)/disk
 
 %.o: %.c
 	$(CC) -c -o $*.o $(CFLAGS) $*.c
@@ -66,31 +66,30 @@ all: kernel/$(ARCH)/disk
 %.o: %.S
 	$(CC) -c -o $*.o $(CFLAGS) $*.S
 
-kernel/x86/64/loader: kernel/x86/64/loader.o
-	$(LD) -o kernel/x86/64/loader --oformat binary -Ttext 0x7C00 \
+target:
+	mkdir -p target/$(ARCH)
+
+target/x86/64/loader: kernel/x86/64/loader.o
+	$(LD) -o target/x86/64/loader --oformat binary -Ttext 0x7C00 \
 	kernel/x86/64/loader.o
 
-kernel/x86/64/kernel: $(OBJ) kernel/x86/64/kernel.ld
-	$(LD) -o kernel/x86/64/kernel --oformat binary \
+target/x86/64/kernel: $(OBJ) kernel/x86/64/kernel.ld
+	$(LD) -o target/x86/64/kernel --oformat binary \
 	-T kernel/x86/64/kernel.ld $(OBJ)
 
-kernel/x86/64/disk: kernel/x86/64/loader kernel/x86/64/kernel
-	dd if=/dev/zero of=kernel/x86/64/disk count=68
-	dd if=kernel/x86/64/loader of=kernel/x86/64/disk conv=notrunc
-	dd if=kernel/x86/64/kernel of=kernel/x86/64/disk conv=notrunc seek=4
+target/x86/64/disk: target/x86/64/loader target/x86/64/kernel
+	dd if=/dev/zero of=target/x86/64/disk count=68
+	dd if=target/x86/64/loader of=target/x86/64/disk conv=notrunc
+	dd if=target/x86/64/kernel of=target/x86/64/disk conv=notrunc seek=4
 
-kernel/x86/64/run:
-	qemu-system-x86_64 -drive format=raw,file=kernel/x86/64/disk \
+target/x86/64/run:
+	qemu-system-x86_64 -drive format=raw,file=target/x86/64/disk \
 	-smp cores=2
 
-run: all kernel/$(ARCH)/run
-
-usb: kernel/$(ARCH)/disk
-	dd if=kernel/$(ARCH)/disk of=/dev/disk2
+run: all target/$(ARCH)/run
 
 kernel/x86/64/clean:
-	rm -f kernel/x86/64/loader kernel/x86/64/loader.o \
-	kernel/x86/64/kernel kernel/x86/64/disk
+	rm -f kernel/x86/64/loader.o
 
 clean: kernel/$(ARCH)/clean
-	rm -f $(OBJ)
+	rm -rf target $(OBJ)
