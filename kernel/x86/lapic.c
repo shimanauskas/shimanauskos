@@ -18,7 +18,6 @@
 #define CURRCOUNT (0x390 / 4)
 #define DIVCONF (0x3E0 / 4)
 
-extern size_t kbreak;
 static uint8_t tick[256];
 static uint64_t freq;
 uint8_t lapicids[256];
@@ -31,10 +30,10 @@ void setlapicaddr(uint64_t addr){
 
 void maplapic(void){
 	interruptsoff();
-	kprintf("Mapping local APIC: %X -> %X\n", lapic, kbreak);
+	kprintf("Mapping local APIC: %X -> ", lapic);
+	lapic = mapkbreak((uint64_t)lapic, PCD | PWT | RW | PRESENT);
+	kprintf("%X\n", lapic);
 	interruptson();
-	lapic = mappage(kbreak, (uint64_t)lapic, PCD | PWT | RW | PRESENT);
-	kbreak += PAGE;
 }
 
 void initlapic(void){
