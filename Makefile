@@ -69,17 +69,22 @@ all: target target/$(ARCH)/disk
 target:
 	mkdir -p target/$(ARCH)
 
+target/x86/mbr: kernel/x86/mbr.o
+	$(LD) -o target/x86/mbr --oformat binary -Ttext 0x7C00 \
+	kernel/x86/mbr.o
+
 target/x86/64/loader: kernel/x86/64/loader.o
-	$(LD) -o target/x86/64/loader --oformat binary -Ttext 0x7C00 \
+	$(LD) -o target/x86/64/loader --oformat binary -Ttext 0x7E00 \
 	kernel/x86/64/loader.o
 
 target/x86/64/kernel: $(OBJ) kernel/x86/64/kernel.ld
 	$(LD) -o target/x86/64/kernel --oformat binary \
 	-T kernel/x86/64/kernel.ld $(OBJ)
 
-target/x86/64/disk: target/x86/64/loader target/x86/64/kernel
+target/x86/64/disk: target/x86/mbr target/x86/64/loader target/x86/64/kernel
 	dd if=/dev/zero of=target/x86/64/disk count=68
-	dd if=target/x86/64/loader of=target/x86/64/disk conv=notrunc
+	dd if=target/x86/mbr of=target/x86/64/disk conv=notrunc
+	dd if=target/x86/64/loader of=target/x86/64/disk conv=notrunc seek=1
 	dd if=target/x86/64/kernel of=target/x86/64/disk conv=notrunc seek=4
 
 target/x86/64/run:
@@ -89,7 +94,7 @@ target/x86/64/run:
 run: all target/$(ARCH)/run
 
 kernel/x86/64/clean:
-	rm -f kernel/x86/64/loader.o
+	rm -f kernel/x86/mbr.o kernel/x86/64/loader.o
 
 clean: kernel/$(ARCH)/clean
 	rm -rf target $(OBJ)
