@@ -73,13 +73,13 @@ lib/lib.a: $(LIB/OBJ)
 target:
 	mkdir -p target/$(ARCH)
 
-target/x86/mbr: kernel/x86/mbr.o
+target/x86/mbr: loader/x86/mbr.o
 	$(LD) -o target/x86/mbr --oformat binary -Ttext 0x7C00 \
-	kernel/x86/mbr.o
+	loader/x86/mbr.o
 
-target/x86/64/loader: kernel/x86/64/loader.o
+target/x86/64/loader: loader/x86/64/loader.o
 	$(LD) -o target/x86/64/loader --oformat binary -Ttext 0x7E00 \
-	kernel/x86/64/loader.o
+	loader/x86/64/loader.o
 
 target/x86/64/kernel: $(KERNEL/OBJ) kernel/x86/64/kernel.ld lib/lib.a
 	$(LD) -o target/x86/64/kernel --oformat binary \
@@ -97,8 +97,8 @@ target/x86/64/run:
 
 run: all target/$(ARCH)/run
 
-kernel/x86/64/clean:
-	rm -f kernel/x86/mbr.o kernel/x86/64/loader.o
+loader/x86/64/clean:
+	rm -f loader/x86/mbr.o loader/x86/64/loader.o
 
-clean: kernel/$(ARCH)/clean
+clean: loader/$(ARCH)/clean
 	rm -rf target lib/lib.a $(OBJ)
