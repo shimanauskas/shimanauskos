@@ -32,9 +32,14 @@ LIB/OBJ = \
 	lib/memcpy.o \
 	lib/memset.o
 
+LOADER/x86/64/OBJ = \
+	loader/x86/mbr.o \
+	loader/x86/64/loader.o
+
 OBJ = \
 	$(KERNEL/OBJ) \
-	$(LIB/OBJ)
+	$(LIB/OBJ) \
+	$(LOADER/$(ARCH)/OBJ)
 
 WARNINGS = \
 	-Wall \
@@ -53,11 +58,10 @@ WARNINGS = \
 	-Wstrict-prototypes \
 	-Wwrite-strings
 
-KERNEL/x86/64/CFLAGS = -Ikernel/x86/64 -Ikernel/x86
+CFLAGS/x86/64 = -Ikernel/x86/64 -Ikernel/x86
 
-CFLAGS = $(WARNINGS) $(KERNEL/$(ARCH)/CFLAGS) -Ikernel -Ilib -std=c99 \
-	-fno-pic -O3 -ffreestanding -mcmodel=kernel -mno-red-zone \
-	-mno-sse -mno-sse2
+CFLAGS = $(WARNINGS) $(CFLAGS/$(ARCH)) -Ikernel -Ilib -std=c99 -fno-pic -O3 \
+	-ffreestanding -mcmodel=kernel -mno-red-zone -mno-sse -mno-sse2
 
 all: target target/$(ARCH)/disk
 
@@ -91,14 +95,11 @@ target/x86/64/disk: target/x86/mbr target/x86/64/loader target/x86/64/kernel
 	dd if=target/x86/64/loader of=target/x86/64/disk conv=notrunc seek=1
 	dd if=target/x86/64/kernel of=target/x86/64/disk conv=notrunc seek=4
 
-target/x86/64/run:
+run/x86/64:
 	qemu-system-x86_64 -drive format=raw,file=target/x86/64/disk \
 	-smp cores=2
 
-run: all target/$(ARCH)/run
+run: all run/$(ARCH)
 
-loader/x86/64/clean:
-	rm -f loader/x86/mbr.o loader/x86/64/loader.o
-
-clean: loader/$(ARCH)/clean
+clean:
 	rm -rf target lib/lib.a $(OBJ)
