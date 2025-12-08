@@ -18,7 +18,7 @@
 #define CURRCOUNT (0x390 / 4)
 #define DIVCONF (0x3E0 / 4)
 
-static uint8_t tick[256];
+static uint8_t tick[256], wait = 1;
 static uint64_t freq;
 uint8_t lapicids[256];
 static volatile uint32_t *lapic;
@@ -57,6 +57,12 @@ void registerlapicid(uint8_t lapicid){
 	lapics++;
 }
 
+void waitforbsp(void){
+	while(wait){
+		pause();
+	}
+}
+
 void initcores(void){
 	size_t i, j;
 
@@ -82,6 +88,8 @@ void initcores(void){
 
 		i++;
 	}
+
+	wait = 0;
 }
 
 void isrlapictimer(void){

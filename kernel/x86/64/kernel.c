@@ -29,6 +29,7 @@ void core(void){
 	initlapic();
 
 	while(1){
+		waitforbsp();
 		lapicsleep(1000000);
 		interruptsoff();
 		kprintf("%u\n", currlapicid());
