@@ -2,6 +2,7 @@ ARCH = x86/64
 
 CC = x86_64-elf-gcc
 LD = x86_64-elf-ld
+AR = x86_64-elf-ar
 
 KERNEL/x86/OBJ = \
 	kernel/x86/acpi.o \
@@ -66,6 +67,9 @@ all: target target/$(ARCH)/disk
 %.o: %.S
 	$(CC) -c -o $*.o $(CFLAGS) $*.S
 
+lib/lib.a: $(LIB/OBJ)
+	$(AR) -rs lib/lib.a $(LIB/OBJ)
+
 target:
 	mkdir -p target/$(ARCH)
 
@@ -77,9 +81,9 @@ target/x86/64/loader: kernel/x86/64/loader.o
 	$(LD) -o target/x86/64/loader --oformat binary -Ttext 0x7E00 \
 	kernel/x86/64/loader.o
 
-target/x86/64/kernel: $(OBJ) kernel/x86/64/kernel.ld
+target/x86/64/kernel: $(KERNEL/OBJ) kernel/x86/64/kernel.ld lib/lib.a
 	$(LD) -o target/x86/64/kernel --oformat binary \
-	-T kernel/x86/64/kernel.ld $(OBJ)
+	-T kernel/x86/64/kernel.ld $(KERNEL/OBJ) lib/lib.a
 
 target/x86/64/disk: target/x86/mbr target/x86/64/loader target/x86/64/kernel
 	dd if=/dev/zero of=target/x86/64/disk count=68
@@ -97,4 +101,4 @@ kernel/x86/64/clean:
 	rm -f kernel/x86/mbr.o kernel/x86/64/loader.o
 
 clean: kernel/$(ARCH)/clean
-	rm -rf target $(OBJ)
+	rm -rf target lib/lib.a $(OBJ)
