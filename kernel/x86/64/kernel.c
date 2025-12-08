@@ -30,9 +30,9 @@ void core(void){
 
 	while(1){
 		waitforbsp();
-		lapicsleep(1000000);
 		interruptsoff();
 		kprintf("%u\n", currlapicid());
 		interruptson();
+		lapicsleep(1000000);
 	}
 }
