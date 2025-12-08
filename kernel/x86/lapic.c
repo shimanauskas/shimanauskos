@@ -64,10 +64,9 @@ void waitforbsp(void){
 }
 
 void initcores(void){
-	size_t i, j;
+	size_t i = 0, j;
 
 	bumpkbreak(PAGE * (lapics + 1));
-	i = 0;
 
 	while(i < lapics){
 		if(lapicids[i] != currlapicid()){
