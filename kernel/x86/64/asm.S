@@ -132,16 +132,18 @@ allcores:
 
 0:
 	movb (%rsi), %al
-	incq %rsi
 	cmpb %al, %bl
 
-	jne 0b
+	je 0f
 
-	movq $lapicids + 1, %rbx
-	subq %rbx, %rsi
+	incq %rsi
+
+	jmp 0b
+
+0:
+	subq $lapicids, %rsi
 	shlq $12, %rsi
-	movq $kbreak, %rsp
-	movq (%rsp), %rsp
+	movq kbreak, %rsp
 	subq %rsi, %rsp
 
 	lidt idtr
