@@ -26,10 +26,10 @@ void kernel(void){
 }
 
 void core(void){
+	waitforbsp();
 	initlapic();
 
 	while(1){
-		waitforbsp();
 		interruptsoff();
 		kprintf("%u\n", currlapicid());
 		interruptson();
