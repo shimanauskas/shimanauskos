@@ -10,6 +10,8 @@
 #define CMD 0x43
 #define DATA 0x40
 
+#define MODE 0x30
+
 static size_t tick;
 
 void isrpit(void){
@@ -20,7 +22,7 @@ void pitsleep(const size_t ms){
 	uint64_t count = FREQ * (uint64_t)ms / 1000;
 
 	tick = 1;
-	outb(CMD, 0x30);
+	outb(CMD, MODE);
 	outb(DATA, (uint8_t)count);
 	outb(DATA, (uint8_t)(count >> 8));
 
