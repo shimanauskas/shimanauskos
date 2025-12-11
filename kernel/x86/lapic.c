@@ -18,10 +18,10 @@
 #define CURRCOUNT (0x390 / 4)
 #define DIVCONF (0x3E0 / 4)
 
-static uint8_t tick[256], wait = 1;
-static uint64_t freq;
 static volatile uint32_t *lapic;
-static size_t lapics;
+static uint64_t freq;
+static int lapics;
+static char wait = 1, tick[256];
 
 uint8_t lapicids[256];
 
@@ -65,9 +65,9 @@ void waitforbsp(void){
 }
 
 void initcores(void){
-	size_t i = 0, j;
+	int i = 0, j;
 
-	bumpkbreak(PAGE * lapics);
+	bumpkbreak(PAGE * (size_t)lapics);
 
 	while(i < lapics){
 		if(lapicids[i] != currlapicid()){
@@ -117,7 +117,7 @@ void isrlapicspurious(size_t n){
 }
 
 void listlapics(void){
-	size_t i = 0;
+	int i = 0;
 
 	interruptsoff();
 	kprintf("Local APIC IDs:");

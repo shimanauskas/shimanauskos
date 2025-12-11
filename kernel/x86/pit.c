@@ -14,7 +14,7 @@
 #define ACCESS (3 << 4) // Low-byte, high-byte.
 #define CHANNEL (0 << 6)
 
-static size_t tick;
+static char tick;
 
 void isrpit(void){
 	tick = 0;
