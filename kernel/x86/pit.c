@@ -10,7 +10,9 @@
 #define CMD 0x43
 #define DATA 0x40
 
-#define MODE 0x30
+#define MODE 0 // 16-bit binary, interrupt on terminal count.
+#define ACCESS (3 << 4) // Low-byte, high-byte.
+#define CHANNEL (0 << 6)
 
 static size_t tick;
 
@@ -22,7 +24,7 @@ void pitsleep(const size_t ms){
 	uint64_t count = FREQ * (uint64_t)ms / 1000;
 
 	tick = 1;
-	outb(CMD, MODE);
+	outb(CMD, MODE | ACCESS | CHANNEL);
 	outb(DATA, (uint8_t)count);
 	outb(DATA, (uint8_t)(count >> 8));
 
