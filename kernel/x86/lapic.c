@@ -32,7 +32,7 @@ void setlapicaddr(uint64_t addr){
 void maplapic(void){
 	interruptsoff();
 	kprintf("Mapping local APIC: %X -> ", lapic);
-	lapic = mapkbreak((uint64_t)lapic, PCD | PWT | RW | PRESENT);
+	lapic = mapkbreak((uint64_t)lapic, PRESENT | RW | PWT | PCD);
 	kprintf("%X\n", lapic);
 	interruptson();
 }

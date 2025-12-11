@@ -29,15 +29,15 @@ _start:
 # Map the first 1MiB.
 
 	movw $0xF000, %di
-	movl $0x7E000 | RW | PRESENT, (%di)
+	movl $0x7E000 | PRESENT | RW, (%di)
 
 	movw $0xE000, %di
-	movl $0x7D000 | RW | PRESENT, (%di)
+	movl $0x7D000 | PRESENT | RW, (%di)
 
 	movw $0xD000, %di
-	movl $0x7C000 | RW | PRESENT, (%di)
+	movl $0x7C000 | PRESENT | RW, (%di)
 
-	movl $0 | PCD | PWT | RW | PRESENT, %eax
+	movl $0 | PRESENT | RW | PWT | PCD, %eax
 	movw $0x100, %cx
 	movw $0xC000, %di
 	call map
@@ -45,31 +45,31 @@ _start:
 # Set up recursive paging.
 
 	movw $0xF800, %di
-	movl $0x7F000 | RW | PRESENT, (%di)
+	movl $0x7F000 | PRESENT | RW, (%di)
 
 # Map the first page for page frame stack.
 
 	movw $0xFFF8, %di
-	movl $0x7B000 | RW | PRESENT, (%di)
+	movl $0x7B000 | PRESENT | RW, (%di)
 
 	movw $0xBFE8, %di
-	movl $0x7A000 | RW | PRESENT, (%di)
+	movl $0x7A000 | PRESENT | RW, (%di)
 
 	movw $0xAFF8, %di
-	movl $0x79000 | RW | PRESENT, (%di)
+	movl $0x79000 | PRESENT | RW, (%di)
 
 	movw $0x9FF8, %di
-	movl $0x78000 | RW | PRESENT, (%di)
+	movl $0x78000 | PRESENT | RW, (%di)
 
 # Map higher half kernel.
 
 	movw $0xBFF0, %di
-	movl $0x77000 | RW | PRESENT, (%di)
+	movl $0x77000 | PRESENT | RW, (%di)
 
 	movw $0x7000, %di
-	movl $0x76000 | RW | PRESENT, (%di)
+	movl $0x76000 | PRESENT | RW, (%di)
 
-	movl $0x10000 | RW | PRESENT, %eax
+	movl $0x10000 | PRESENT | RW, %eax
 	movw $8, %cx
 	movw $0x6000, %di
 	call map

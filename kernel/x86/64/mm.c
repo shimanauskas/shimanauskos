@@ -62,7 +62,7 @@ uint64_t allocframe(void){
 		stack++;
 	}
 
-	pml1[pml1index] = frame | RW | PRESENT;
+	pml1[pml1index] = frame | PRESENT | RW;
 	invlpg((void *)ZEROPAGE);
 	memset((void *)ZEROPAGE, 0, PAGE);
 
@@ -74,7 +74,7 @@ void freeframe(uint64_t frame){
 
 	if((char *)stack <= stackbottom){
 		stackbottom -= PAGE;
-		mappage((uint64_t)stackbottom, frame, RW | PRESENT);
+		mappage((uint64_t)stackbottom, frame, PRESENT | RW);
 	}else{
 		stack--;
 		*stack = frame;
@@ -88,15 +88,15 @@ void *mappage(uint64_t vaddr, uint64_t paddr, uint64_t flags){
 	uint64_t pml4index = (vaddr & 0xFFFFFFFFFFFF) >> 39;
 
 	if(!(pml4[pml4index] & PRESENT)){
-		pml4[pml4index] = allocframe() | RW | PRESENT;
+		pml4[pml4index] = allocframe() | PRESENT | RW;
 	}
 
 	if(!(pml3[pml3index] & PRESENT)){
-		pml3[pml3index] = allocframe() | RW | PRESENT;
+		pml3[pml3index] = allocframe() | PRESENT | RW;
 	}
 
 	if(!(pml2[pml2index] & PRESENT)){
-		pml2[pml2index] = allocframe() | RW | PRESENT;
+		pml2[pml2index] = allocframe() | PRESENT | RW;
 	}
 
 	pml1[pml1index] = paddr | flags;
@@ -166,7 +166,7 @@ void *bumpkbreak(uint64_t size){
 	uint64_t n = align(size, PAGE) / PAGE, ret = kbreak;
 
 	while(n){
-		mapkbreak(allocframe(), RW | PRESENT);
+		mapkbreak(allocframe(), PRESENT | RW);
 		n--;
 	}
 
