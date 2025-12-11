@@ -18,7 +18,6 @@ struct E820entry{
 	uint32_t type, acpi;
 };
 
-uint64_t kbreak = (uint64_t)0xFFFFFFFF80009000;
 static uint64_t *stack = (uint64_t *)0xFFFFFFFF80000000;
 static char *stackbottom = (char *)0xFFFFFFFF7FFFF000;
 
@@ -26,6 +25,8 @@ static uint64_t *pml1 = (uint64_t *)0xFFFF800000000000;
 static uint64_t *pml2 = (uint64_t *)0xFFFF804000000000;
 static uint64_t *pml3 = (uint64_t *)0xFFFF804020000000;
 static uint64_t *pml4 = (uint64_t *)0xFFFF804020100000;
+
+uint64_t kbreak = (uint64_t)0xFFFFFFFF80009000;
 
 void initmm(void){
 	struct E820entry *e = (struct E820entry *)E820START;

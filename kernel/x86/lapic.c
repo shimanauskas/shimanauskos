@@ -20,9 +20,10 @@
 
 static uint8_t tick[256], wait = 1;
 static uint64_t freq;
-uint8_t lapicids[256];
 static volatile uint32_t *lapic;
 static size_t lapics;
+
+uint8_t lapicids[256];
 
 void setlapicaddr(uint64_t addr){
 	lapic = (uint32_t *)addr;
