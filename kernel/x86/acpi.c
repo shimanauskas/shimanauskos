@@ -204,7 +204,7 @@ void parseacpi(void){
 	size_t oldkbreak = kbreak;
 
 	if(!(rsdp = findrsdp(start, end))){
-		rsdp = findrsdp((char *)0xE0000, (char *)0x100000);
+		rsdp = findrsdp((void *)0xE0000, (void *)0x100000);
 	}
 
 	if(!rsdp){
