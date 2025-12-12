@@ -7,20 +7,20 @@
 #define WIDTH 80
 #define HEIGHT 25
 #define POSITION (WIDTH * y + x)
-#define COLOR 0x700
+#define COLOR (7 << 8)
 
 static unsigned int x, y;
 static uint16_t *vga = (uint16_t *)0xB8000;
 
 static void cursor(void){
-	unsigned int pos = POSITION;
+	unsigned int position = POSITION;
  
 	outb(0x3D4, 0xF);
-	outb(0x3D5, (uint8_t)pos);
+	outb(0x3D5, (uint8_t)position);
 	outb(0x3D4, 0xE);
-	outb(0x3D5, (uint8_t)(pos >> 8));
+	outb(0x3D5, (uint8_t)(position >> 8));
 
-	vga[pos] = COLOR;
+	vga[position] = COLOR;
 }
 
 static void newline(void){
