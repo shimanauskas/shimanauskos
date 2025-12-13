@@ -21,7 +21,7 @@
 static volatile uint32_t *lapic;
 static uint64_t freq;
 static int lapics;
-static char wait = 1, tick[256];
+static char wait = 1, ticks[256];
 
 uint8_t lapicids[256];
 
@@ -93,15 +93,15 @@ void initcores(void){
 }
 
 void isrlapictimer(void){
-	tick[coreid()] = 0;
+	ticks[coreid()] = 0;
 	lapic[EOI] = 0;
 }
 
 void lapicsleep(size_t us){
-	tick[coreid()] = 1;
+	ticks[coreid()] = 1;
 	lapic[INITCOUNT] = (uint32_t)(freq * (uint64_t)us / 1000000);
 
-	while(tick[coreid()]){
+	while(ticks[coreid()]){
 		pause();
 	}
 }
