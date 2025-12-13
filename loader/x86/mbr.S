@@ -1,6 +1,6 @@
 #include <E820.h>
 
-.set BOOT, 0x80
+.set BOOTABLE, 0x80
 
 .macro PARTITION flag, type, start, len
 	.byte \flag
@@ -153,7 +153,7 @@ msg:
 .skip 4 # Unique disk ID.
 .skip 2 # Reserved.
 
-PARTITION BOOT, 0x7F, 4, 64
+PARTITION BOOTABLE, 0x7F, 4, 64
 PARTITION 0, 0, 0, 0
 PARTITION 0, 0, 0, 0
 PARTITION 0, 0, 0, 0
