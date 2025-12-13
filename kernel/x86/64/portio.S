@@ -5,8 +5,8 @@
 .code64
 
 outb:
-	movw %di, %dx
 	movb %sil, %al
+	movw %di, %dx
 	outb %al, %dx
 
 	ret
