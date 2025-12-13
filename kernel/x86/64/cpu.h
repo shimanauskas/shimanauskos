@@ -1,2 +1,2 @@
-uint8_t currlapicid(void);
+uint8_t coreid(void);
 void invlpg(void *vaddr);

@@ -70,7 +70,7 @@ void initcores(void){
 	bumpkbreak(PAGE * (size_t)lapics);
 
 	while(i < lapics){
-		if(lapicids[i] != currlapicid()){
+		if(lapicids[i] != coreid()){
 			lapic[CMDHI] = (uint32_t)lapicids[i] << 24;
 			lapic[CMDLO] = 0xC500;
 			lapic[CMDHI] = (uint32_t)lapicids[i] << 24;
@@ -93,15 +93,15 @@ void initcores(void){
 }
 
 void isrlapictimer(void){
-	tick[currlapicid()] = 0;
+	tick[coreid()] = 0;
 	lapic[EOI] = 0;
 }
 
 void lapicsleep(size_t us){
-	tick[currlapicid()] = 1;
+	tick[coreid()] = 1;
 	lapic[INITCOUNT] = (uint32_t)(freq * (uint64_t)us / 1000000);
 
-	while(tick[currlapicid()]){
+	while(tick[coreid()]){
 		pause();
 	}
 }
