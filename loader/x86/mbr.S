@@ -83,7 +83,7 @@ a20waitin:
 0:
 	cmpw $E820LIMIT, %di
 
-	jge 0f
+	jg 0f
 
 	movl $0xE820, %eax
 	movl $24, %ecx
