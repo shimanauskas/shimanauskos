@@ -83,7 +83,7 @@ a20waitin:
 0:
 	cmpw $E820LIMIT, %di
 
-	jg 0f
+	jge 0f
 
 	movl $0xE820, %eax
 	movl $24, %ecx
@@ -93,7 +93,7 @@ a20waitin:
 
 	jc 0f
 
-	addw $24, %di
+	addw $32, %di
 	testl %ebx, %ebx
 
 	jnz 0b
@@ -102,7 +102,7 @@ a20waitin:
 	cld
 
 	xorl %eax, %eax
-	movw $6, %cx
+	movw $8, %cx
 	rep stosl
 
 	pop %dx # Restore boot drive number.

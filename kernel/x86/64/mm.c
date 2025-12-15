@@ -16,6 +16,7 @@
 struct E820entry{
 	uint64_t start, size;
 	uint32_t type, acpi;
+	uint64_t reserved;
 };
 
 static uint64_t *stack = (uint64_t *)0xFFFFFFFF80000000;

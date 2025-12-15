@@ -1,2 +1,2 @@
 #define E820START 0x500
-#define E820LIMIT 0x1000 - 24 * 2
+#define E820LIMIT 0x1000 - 32
