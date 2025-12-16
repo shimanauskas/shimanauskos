@@ -65,7 +65,7 @@ void waitforbsp(void){
 }
 
 void initcores(void){
-	int i = 0, j;
+	int i = 0, n;
 
 	bumpkbreak(PAGE * (size_t)lapics);
 
@@ -76,13 +76,13 @@ void initcores(void){
 			lapic[CMDHI] = (uint32_t)lapicids[i] << 24;
 			lapic[CMDLO] = 0x8500;
 			lapicsleep(10000);
-			j = 0;
+			n = 2;
 
-			while(j < 2) {
+			while(n) {
 				lapic[CMDHI] = (uint32_t)lapicids[i] << 24;
 				lapic[CMDLO] = 0x608;
 				lapicsleep(200);
-				j++;
+				n--;
 			}
 		}
 
