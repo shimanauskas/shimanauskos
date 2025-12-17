@@ -1,9 +1,7 @@
-void setlapicaddr(uint64_t addr);
 void maplapic(void);
 void initlapic(void);
 void setlapictimerfreq(void);
 void registerlapicid(uint8_t lapicid);
-void waitforbsp(void);
 void initcores(void);
 void isrlapictimer(void);
 void lapicsleep(size_t us);

@@ -59,6 +59,7 @@ struct madtentry5{
 };
 
 extern size_t kbreak;
+extern uint32_t *lapic;
 
 static uint8_t checksum(const void *src, size_t n){
 	uint8_t sum = 0, *s = (uint8_t *)src;
@@ -129,7 +130,7 @@ static void handlemadt(const struct sdth *sdt){
 		return;
 	}
 
-	setlapicaddr((uint64_t)madth->addr);
+	lapic = (uint32_t *)(size_t)madth->addr;
 	ptr = (char *)madth + sizeof(struct madth);
 
 	while(ptr < (char *)sdt + sdt->size){
@@ -151,7 +152,7 @@ static void handlemadt(const struct sdth *sdt){
 			break;
 		case 5:
 			madtentry5 = (struct madtentry5 *)madtentry;
-			setlapicaddr(madtentry5->addroverride);
+			lapic = (uint32_t *)(size_t)madtentry5->addroverride;
 		}
 
 		ptr += madtentry->size;

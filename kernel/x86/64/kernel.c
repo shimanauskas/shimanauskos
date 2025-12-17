@@ -10,7 +10,7 @@
 #include <string.h>
 #include <vga.h>
 
-extern char bss[], end[];
+extern char bss[], end[], waitforbsp;
 
 void kernel(void){
 	memset(bss, 0, (size_t)(end - bss));
@@ -26,7 +26,10 @@ void kernel(void){
 }
 
 void core(void){
-	waitforbsp();
+	while(waitforbsp){
+		pause();
+	}
+
 	initlapic();
 
 	while(1){
