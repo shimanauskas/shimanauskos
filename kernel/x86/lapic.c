@@ -18,6 +18,9 @@
 #define CURRCOUNT (0x390 / 4)
 #define DIVCONF (0x3E0 / 4)
 
+#define APICSWENABLE (1 << 8)
+#define DIVBY16 3
+
 static uint64_t freq;
 static int lapics;
 static char ticks[256];
@@ -39,9 +42,9 @@ void initlapic(void){
 		panic("No local APICs present");
 	}
 
-	lapic[SPURIOUS] = 0x13F;
-	lapic[DIVCONF] = 3;
-	lapic[TIMER] = 0x30;
+	lapic[SPURIOUS] = 0x3F | APICSWENABLE;
+	lapic[DIVCONF] = DIVBY16;
+	lapic[TIMER] = 0x30; // Set interrupt vector, one-shot mode.
 }
 
 void setlapictimerfreq(void){
