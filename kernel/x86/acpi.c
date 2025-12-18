@@ -102,21 +102,21 @@ static void *findrsdp(const char *ptr, const char *end){
 
 static void *mapsdt(const uint64_t paddr){
 	uint64_t frame = paddr & (uint64_t)-PAGE;
-	struct sdth *sdt;
+	struct sdth *vsdt;
 
-	sdt = (struct sdth *)(kbreak + (size_t)(paddr & (PAGE - 1)));
+	vsdt = (struct sdth *)(kbreak + (size_t)(paddr & (PAGE - 1)));
 
-	while((size_t)sdt + sizeof(struct sdth) > kbreak){
+	while((size_t)vsdt + sizeof(struct sdth) > kbreak){
 		mapkbreak(frame, PRESENT);
 		frame += PAGE;
 	}
 
-	while((size_t)sdt + sdt->size > kbreak){
+	while((size_t)vsdt + vsdt->size > kbreak){
 		mapkbreak(frame, PRESENT);
 		frame += PAGE;
 	}
 
-	return (void *)sdt;
+	return (void *)vsdt;
 }
 
 static void handlemadt(const struct sdth *sdt){
