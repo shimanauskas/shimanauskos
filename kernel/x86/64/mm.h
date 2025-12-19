@@ -1,5 +1,3 @@
-#include <paging.h>
-
 void initmm(void);
 uint64_t allocframe(void);
 void freeframe(uint64_t frame);

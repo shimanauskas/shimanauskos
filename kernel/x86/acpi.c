@@ -3,6 +3,7 @@
 #include <acpi.h>
 #include <lapic.h>
 #include <mm.h>
+#include <paging.h>
 #include <panic.h>
 #include <string.h>
 

@@ -6,6 +6,7 @@
 #include <cpu.h>
 #include <kprintf.h>
 #include <mm.h>
+#include <paging.h>
 #include <panic.h>
 #include <string.h>
 

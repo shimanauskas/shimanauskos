@@ -6,6 +6,7 @@
 #include <kprintf.h>
 #include <lapic.h>
 #include <mm.h>
+#include <paging.h>
 #include <panic.h>
 #include <pit.h>
 
