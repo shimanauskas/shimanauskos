@@ -131,8 +131,8 @@ static void handlemadt(const struct sdth *sdt){
 		return;
 	}
 
-	lapic = (uint32_t *)(size_t)madth->addr;
 	ptr = (char *)madth + sizeof(struct madth);
+	lapic = (uint32_t *)(size_t)madth->addr;
 
 	while(ptr < (char *)sdt + sdt->size){
 		madtentry = (struct madtentry *)ptr;
