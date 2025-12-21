@@ -7,23 +7,23 @@
 #include <panic.h>
 #include <string.h>
 
-struct rsdp{
+typedef struct {
 	char sig[8];
 	uint8_t sum;
 	char oemid[6];
 	uint8_t revision;
 	uint32_t rsdt;
-};
+} RSDP;
 
-struct xsdp{
-	struct rsdp rsdp;
+typedef struct {
+	RSDP rsdp;
 	uint32_t size;
 	uint64_t xsdt;
 	uint8_t sum;
 	uint8_t reserved[3];
-};
+} XSDP;
 
-struct sdth{
+typedef struct {
 	char sig[4];
 	uint32_t size;
 	uint8_t revision;
@@ -33,31 +33,31 @@ struct sdth{
 	uint32_t oemrevision;
 	uint32_t creatorid;
 	uint32_t creatorrevision;
-};
+} SDTHeader;
 
-struct madth{
-	struct sdth h;
+typedef struct {
+	SDTHeader header;
 	uint32_t addr;
 	uint32_t flags;
-};
+} MADTHeader;
 
-struct madtentry{
+typedef struct {
 	uint8_t type;
 	uint8_t size;
-};
+} MADTEntry;
 
-struct madtentry0{
-	struct madtentry h;
+typedef struct {
+	MADTEntry header;
 	uint8_t processorid;
 	uint8_t lapicid;
 	uint32_t flags;
-};
+} MADTEntry0;
 
-struct madtentry5{
-	struct madtentry h;
+typedef struct {
+	MADTEntry header;
 	uint16_t reserved;
 	uint64_t addroverride;
-};
+} MADTEntry5;
 
 extern size_t kbreak;
 extern uint32_t *lapic;
@@ -75,19 +75,19 @@ static uint8_t checksum(const void *src, size_t n){
 }
 
 static void *findrsdp(const char *ptr, const char *end){
-	struct rsdp *rsdp;
-	struct xsdp *xsdp;
+	RSDP *rsdp;
+	XSDP *xsdp;
 	uint8_t sum;
 
 	while(ptr < end){
-		rsdp = (struct rsdp *)ptr;
+		rsdp = (RSDP *)ptr;
 
 		if(memcmp(rsdp->sig, "RSD PTR ", 8) == 0){
-			sum = checksum(rsdp, sizeof(struct rsdp));
+			sum = checksum(rsdp, sizeof(RSDP));
 
 			if(rsdp->revision >= 2){
-				xsdp = (struct xsdp *)rsdp;
-				sum = checksum(xsdp, sizeof(struct xsdp));
+				xsdp = (XSDP *)rsdp;
+				sum = checksum(xsdp, sizeof(XSDP));
 			}
 
 			if(sum == 0){
@@ -103,11 +103,9 @@ static void *findrsdp(const char *ptr, const char *end){
 
 static void *mapsdt(const uint64_t paddr){
 	uint64_t frame = paddr & (uint64_t)-PAGE;
-	struct sdth *vsdt;
+	SDTHeader *vsdt = (SDTHeader *)(kbreak + (size_t)(paddr & (PAGE - 1)));
 
-	vsdt = (struct sdth *)(kbreak + (size_t)(paddr & (PAGE - 1)));
-
-	while((size_t)vsdt + sizeof(struct sdth) > kbreak){
+	while((size_t)vsdt + sizeof(SDTHeader) > kbreak){
 		mapkbreak(frame, PRESENT);
 		frame += PAGE;
 	}
@@ -120,26 +118,26 @@ static void *mapsdt(const uint64_t paddr){
 	return (void *)vsdt;
 }
 
-static void handlemadt(const struct sdth *sdt){
+static void handlemadt(const SDTHeader *sdt){
 	char *ptr;
-	struct madth *madth = (struct madth *)sdt;
-	struct madtentry *madtentry;
-	struct madtentry0 *madtentry0;
-	struct madtentry5 *madtentry5;
+	MADTHeader *madtheader = (MADTHeader *)sdt;
+	MADTEntry *madtentry;
+	MADTEntry0 *madtentry0;
+	MADTEntry5 *madtentry5;
 
 	if((memcmp(sdt->sig, "APIC", 4) | checksum(sdt, sdt->size)) != 0){
 		return;
 	}
 
-	ptr = (char *)madth + sizeof(struct madth);
-	lapic = (uint32_t *)(size_t)madth->addr;
+	ptr = (char *)madtheader + sizeof(MADTHeader);
+	lapic = (uint32_t *)(size_t)madtheader->addr;
 
 	while(ptr < (char *)sdt + sdt->size){
-		madtentry = (struct madtentry *)ptr;
+		madtentry = (MADTEntry *)ptr;
 
 		switch(madtentry->type){
 		case 0:
-			madtentry0 = (struct madtentry0 *)madtentry;
+			madtentry0 = (MADTEntry0 *)madtentry;
 
 			if(madtentry0->flags & 1){
 				registerlapicid(madtentry0->lapicid);
@@ -152,7 +150,7 @@ static void handlemadt(const struct sdth *sdt){
 
 			break;
 		case 5:
-			madtentry5 = (struct madtentry5 *)madtentry;
+			madtentry5 = (MADTEntry5 *)madtentry;
 			lapic = (uint32_t *)(size_t)madtentry5->addroverride;
 		}
 
@@ -167,24 +165,24 @@ static void handlesdts(uint64_t sdt){
 	// Here we could handle other SDTs as well.
 }
 
-static void handlersdt(const struct sdth *sdt){
-	size_t n = (sdt->size - sizeof(struct sdth)) / 4;
-	uint32_t *sdts = (uint32_t *)((size_t)sdt + sizeof(struct sdth));
+static void handlersdt(const SDTHeader *sdt){
+	size_t n = (sdt->size - sizeof(SDTHeader)) / 4;
+	uint32_t *sdts = (uint32_t *)((size_t)sdt + sizeof(SDTHeader));
 
 	if((memcmp(sdt->sig, "RSDT", 4) | checksum(sdt, sdt->size)) != 0){
 		panic("RSDT not valid");
 	}
 
 	while(n){
-		handlesdts((uint64_t)*sdts);
+		handlesdts(*sdts);
 		sdts++;
 		n--;
 	}
 }
 
-static void handlexsdt(const struct sdth *sdt){
-	size_t n = (sdt->size - sizeof(struct sdth)) / 8;
-	uint64_t *sdts = (uint64_t *)((size_t)sdt + sizeof(struct sdth));
+static void handlexsdt(const SDTHeader *sdt){
+	size_t n = (sdt->size - sizeof(SDTHeader)) / 8;
+	uint64_t *sdts = (uint64_t *)((size_t)sdt + sizeof(SDTHeader));
 
 	if((memcmp(sdt->sig, "XSDT", 4) | checksum(sdt, sdt->size)) != 0){
 		panic("XSDT not valid");
@@ -198,9 +196,8 @@ static void handlexsdt(const struct sdth *sdt){
 }
 
 void parseacpi(void){
-	struct rsdp *rsdp;
-	struct xsdp *xsdp;
-
+	RSDP *rsdp;
+	XSDP *xsdp;
 	char *start = (char *)((size_t) *(uint16_t *)0x40E << 4);
 	char *end = start + 0x400;
 	size_t oldkbreak = kbreak;
@@ -216,7 +213,7 @@ void parseacpi(void){
 	if(rsdp->revision < 2){
 		handlersdt(mapsdt((uint64_t)rsdp->rsdt));
 	}else{
-		xsdp = (struct xsdp *)rsdp;
+		xsdp = (XSDP *)rsdp;
 		handlexsdt(mapsdt(xsdp->xsdt));
 	}
 
