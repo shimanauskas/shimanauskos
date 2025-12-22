@@ -19,13 +19,10 @@ static void cursor(void){
 	outb(0x3D5, (uint8_t)position);
 	outb(0x3D4, 0xE);
 	outb(0x3D5, (uint8_t)(position >> 8));
-
 	vga[position] = COLOR;
 }
 
 static void newline(void){
-	unsigned int n = WIDTH;
-
 	x = 0;
 	y++;
 
@@ -34,18 +31,13 @@ static void newline(void){
 		y = HEIGHT - 1;
 	}
 
-	while(n){
-		vga[WIDTH * y + n] = COLOR;
-		n--;
-	}
+	memset(&vga[WIDTH * y], 0, WIDTH * 2);
 }
 
 void vgaclear(void){
 	memset(vga, 0, WIDTH * HEIGHT * 2);
-
 	x = 0;
 	y = 0;
-
 	cursor();
 }
 
@@ -53,7 +45,7 @@ void vgaputchar(char c){
 	if(c == '\n'){
 		newline();
 	}else{
-		vga[POSITION] = (uint16_t)(c | COLOR);
+		vga[POSITION] = (uint16_t)c | COLOR;
 		x++;
 
 		if(x >= WIDTH){
@@ -71,13 +63,13 @@ void vgaprints(const char *str){
 	}
 }
 
-void vgaprintu(size_t val, size_t base){
+void vgaprintu(size_t val, size_t radix){
 	char digits[] = "0123456789ABCDEF";
-	size_t quotient = val / base;
+	size_t quotient = val / radix;
 
 	if(quotient){
-		vgaprintu(quotient, base);
+		vgaprintu(quotient, radix);
 	}
 
-	vgaputchar(digits[val % base]);
+	vgaputchar(digits[val % radix]);
 }
