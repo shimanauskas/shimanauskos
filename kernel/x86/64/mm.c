@@ -164,8 +164,8 @@ void *mapkbreak(uint64_t frame, uint64_t flags){
 	return (void *)ret;
 }
 
-void *bumpkbreak(uint64_t size){
-	uint64_t n = align(size, PAGE) / PAGE, ret = kbreak;
+void *bumpkbreak(size_t size){
+	size_t n = align(size, PAGE) / PAGE, ret = kbreak;
 
 	while(n){
 		mapkbreak(allocframe(), PRESENT | RW);
