@@ -16,7 +16,7 @@
 .code16
 
 _start:
-	jmp boot
+	ljmp $0, $boot
 
 . = 11
 
