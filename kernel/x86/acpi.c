@@ -125,7 +125,11 @@ static void handlemadt(const SDTHeader *sdt){
 	MADTEntry0 *madtentry0;
 	MADTEntry5 *madtentry5;
 
-	if((memcmp(sdt->sig, "APIC", 4) | checksum(sdt, sdt->size)) != 0){
+	if(memcmp(sdt->sig, "APIC", 4) != 0){
+		return;
+	}
+
+	if(checksum(sdt, sdt->size) != 0){
 		return;
 	}
 
@@ -169,8 +173,12 @@ static void handlersdt(const SDTHeader *sdt){
 	size_t n = (sdt->size - sizeof(SDTHeader)) / 4;
 	uint32_t *sdts = (uint32_t *)((size_t)sdt + sizeof(SDTHeader));
 
-	if((memcmp(sdt->sig, "RSDT", 4) | checksum(sdt, sdt->size)) != 0){
-		panic("RSDT not valid");
+	if(memcmp(sdt->sig, "RSDT", 4) != 0){
+		panic("RSDT signature not valid");
+	}
+
+	if(checksum(sdt, sdt->size) != 0){
+		panic("RSDT checksum not valid");
 	}
 
 	while(n){
@@ -184,8 +192,12 @@ static void handlexsdt(const SDTHeader *sdt){
 	size_t n = (sdt->size - sizeof(SDTHeader)) / 8;
 	uint64_t *sdts = (uint64_t *)((size_t)sdt + sizeof(SDTHeader));
 
-	if((memcmp(sdt->sig, "XSDT", 4) | checksum(sdt, sdt->size)) != 0){
-		panic("XSDT not valid");
+	if(memcmp(sdt->sig, "XSDT", 4) != 0){
+		panic("XSDT signature not valid");
+	}
+
+	if(checksum(sdt, sdt->size) != 0){
+		panic("XSDT checksum not valid");
 	}
 
 	while(n){
