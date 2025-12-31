@@ -14,7 +14,7 @@
 
 #define ZEROPAGE 0xFFFFFFFF80008000
 
-struct E820entry{
+struct E820Entry{
 	uint64_t start, size;
 	uint32_t type, acpi;
 	uint64_t reserved;
@@ -31,13 +31,13 @@ static uint64_t *pml4 = (uint64_t *)0xFFFF804020100000;
 uint64_t kbreak = (uint64_t)0xFFFFFFFF80009000;
 
 void initmm(void){
-	struct E820entry *e = (struct E820entry *)E820START;
+	struct E820Entry *entry = (struct E820Entry *)E820START;
 	uint64_t frame, end;
 
-	while(e->type){
-		if(e->type == USABLE && e->start >= 0x100000){
-			frame = align(e->start, PAGE);
-			end = (e->start + e->size) & (uint64_t)-PAGE;
+	while(entry->type){
+		if(entry->type == USABLE && entry->start >= 0x100000){
+			frame = align(entry->start, PAGE);
+			end = (entry->start + entry->size) & (uint64_t)-PAGE;
 
 			while(frame < end){
 				freeframe(frame);
@@ -45,7 +45,7 @@ void initmm(void){
 			}
 		}
 
-		e++;
+		entry++;
 	}
 }
 
@@ -176,14 +176,15 @@ void *bumpkbreak(size_t size){
 }
 
 void printE820(void){
-	struct E820entry *e = (struct E820entry *)E820START;
+	struct E820Entry *entry = (struct E820Entry *)E820START;
 
 	interruptsoff();
 	kprintf("E820 memory map:\n");
 
-	while(e->type){
-		kprintf("%X %X %u %u\n", e->start, e->size, e->type, e->acpi);
-		e++;
+	while(entry->type){
+		kprintf("%X %X %u %u\n",
+		entry->start, entry->size, entry->type, entry->acpi);
+		entry++;
 	}
 
 	interruptson();
