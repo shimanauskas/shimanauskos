@@ -128,7 +128,7 @@ map:
 .code64
 
 trampoline:
-	movw $0x10, %ax
+	movw $16, %ax
 	movw %ax, %ds
 	movw %ax, %es
 	movw %ax, %fs
@@ -189,7 +189,7 @@ msg:
 .code64
 
 aptrampoline:
-	movw $0x10, %ax
+	movw $16, %ax
 	movw %ax, %ds
 	movw %ax, %es
 	movw %ax, %fs
