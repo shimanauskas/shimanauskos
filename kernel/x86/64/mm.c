@@ -14,11 +14,11 @@
 
 #define ZEROPAGE 0xFFFFFFFF80008000
 
-struct E820Entry{
+typedef struct {
 	uint64_t start, size;
 	uint32_t type, acpi;
 	uint64_t reserved;
-};
+} E820Entry;
 
 static uint64_t *stack = (uint64_t *)0xFFFFFFFF80000000;
 static char *stackbottom = (char *)0xFFFFFFFF7FFFF000;
@@ -31,7 +31,7 @@ static uint64_t *pml4 = (uint64_t *)0xFFFF804020100000;
 uint64_t kbreak = (uint64_t)0xFFFFFFFF80009000;
 
 void initmm(void){
-	struct E820Entry *entry = (struct E820Entry *)E820START;
+	E820Entry *entry = (E820Entry *)E820START;
 	uint64_t frame, end;
 
 	while(entry->type){
@@ -176,7 +176,7 @@ void *bumpkbreak(size_t size){
 }
 
 void printE820(void){
-	struct E820Entry *entry = (struct E820Entry *)E820START;
+	E820Entry *entry = (E820Entry *)E820START;
 
 	interruptsoff();
 	kprintf("E820 memory map:\n");
