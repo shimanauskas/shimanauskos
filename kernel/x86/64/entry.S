@@ -366,13 +366,13 @@ isr0x1F:
 	jmp hang
 
 isr0x20:
-	PUSHALL
+	pushq %rax
 
-	call isrpit
+	movb $0, tick
 	movb $0x20, %al
 	outb %al, $0x20
 
-	POPALL
+	popq %rax
 
 	iretq
 
