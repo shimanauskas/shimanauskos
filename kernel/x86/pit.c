@@ -8,8 +8,8 @@
 
 #define FREQ 1193182
 
-#define CMD 0x43
-#define DATA 0x40
+#define CMDPORT 0x43
+#define DATAPORT 0x40
 
 #define MODE 0 // 16-bit binary, interrupt on terminal count.
 #define ACCESS (3 << 4) // Low-byte, high-byte.
@@ -25,9 +25,9 @@ void pitsleep(const size_t ms){
 	uint64_t count = (uint64_t)FREQ * ms / 1000;
 
 	tick = 1;
-	outb(CMD, MODE | ACCESS | CHANNEL);
-	outb(DATA, (uint8_t)count);
-	outb(DATA, (uint8_t)(count >> 8));
+	outb(CMDPORT, MODE | ACCESS | CHANNEL);
+	outb(DATAPORT, (uint8_t)count);
+	outb(DATAPORT, (uint8_t)(count >> 8));
 
 	while(tick){
 		spinhint();
