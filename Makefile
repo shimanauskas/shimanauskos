@@ -24,10 +24,10 @@ KERNEL/x86/64/OBJ = \
 
 KERNEL/OBJ = \
 	$(KERNEL/$(ARCH)/OBJ) \
-	kernel/align.o \
 	kernel/panic.o
 
 LIB/OBJ = \
+	lib/align.o \
 	lib/memcmp.o \
 	lib/memcpy.o \
 	lib/memset.o
