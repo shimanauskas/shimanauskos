@@ -14,7 +14,7 @@ KERNEL/x86/OBJ = \
 	kernel/x86/vga.o
 
 KERNEL/x86/64/OBJ = \
-	kernel/x86/64/asm.o \
+	kernel/x86/64/entry.o \
 	kernel/x86/64/cpu.o \
 	kernel/x86/64/kernel.o \
 	kernel/x86/64/mm.o \
