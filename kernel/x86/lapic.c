@@ -96,7 +96,7 @@ void isrlapictimer(void){
 
 void lapicsleep(size_t us){
 	ticks[coreid()] = 1;
-	lapic[INITCOUNT] = (uint32_t)(freq * (uint64_t)us / 1000000);
+	lapic[INITCOUNT] = (uint32_t)(freq * us / 1000000);
 
 	while(ticks[coreid()]){
 		spinhint();

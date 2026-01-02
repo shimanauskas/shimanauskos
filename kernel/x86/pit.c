@@ -22,7 +22,7 @@ void isrpit(void){
 }
 
 void pitsleep(const size_t ms){
-	uint64_t count = FREQ * (uint64_t)ms / 1000;
+	uint64_t count = (uint64_t)FREQ * ms / 1000;
 
 	tick = 1;
 	outb(CMD, MODE | ACCESS | CHANNEL);
