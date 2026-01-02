@@ -1,5 +1,5 @@
 .global hang
-.global pause
+.global spinhint
 .global interruptson
 .global interruptsoff
 
@@ -12,7 +12,7 @@ hang:
 
 	jmp hang
 
-pause:
+spinhint:
 	pause
 
 	ret

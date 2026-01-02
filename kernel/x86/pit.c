@@ -29,6 +29,6 @@ void pitsleep(const size_t ms){
 	outb(DATA, (uint8_t)(count >> 8));
 
 	while(tick){
-		pause();
+		spinhint();
 	}
 }

@@ -97,7 +97,7 @@ void lapicsleep(size_t us){
 	lapic[INITCOUNT] = (uint32_t)(freq * (uint64_t)us / 1000000);
 
 	while(ticks[coreid()]){
-		pause();
+		spinhint();
 	}
 }
 

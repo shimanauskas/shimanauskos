@@ -27,7 +27,7 @@ void kernel(void){
 
 void core(void){
 	while(waitforbsp){
-		pause();
+		spinhint();
 	}
 
 	initlapic();
