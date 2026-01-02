@@ -11,10 +11,10 @@
 #include <string.h>
 #include <vga.h>
 
-extern char bss[], end[], waitforbsp;
+extern char bss[], kernelend[], waitforbsp;
 
 void kernel(void){
-	memset(bss, 0, (size_t)(end - bss));
+	memset(bss, 0, (size_t)(kernelend - bss));
 	vgaclear();
 	printE820();
 	initmm();
