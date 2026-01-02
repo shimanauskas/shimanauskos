@@ -22,18 +22,19 @@
 #define APICSWENABLE (1 << 8)
 #define DIVBY16 3
 
+static volatile uint32_t *lapic;
 static uint64_t freq;
 static int lapics;
 static char ticks[256];
 
-volatile uint32_t *lapic;
+uint64_t plapic;
 uint8_t lapicids[256];
 char waitforbsp = 1;
 
 void maplapic(void){
 	interruptsoff();
-	kprintf("Mapping local APIC: %X -> ", lapic);
-	lapic = mapkbreak((uint64_t)lapic, PRESENT | RW | PWT | PCD);
+	kprintf("Mapping local APIC: %X -> ", plapic);
+	lapic = mapkbreak(plapic, PRESENT | RW | PWT | PCD);
 	kprintf("%X\n", lapic);
 	interruptson();
 }

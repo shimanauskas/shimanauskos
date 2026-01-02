@@ -60,7 +60,7 @@ typedef struct {
 } MADTEntry5;
 
 extern size_t kbreak;
-extern uint32_t *lapic;
+extern uint64_t plapic;
 
 static uint8_t checksum(const void *src, size_t n){
 	uint8_t sum = 0, *s = (uint8_t *)src;
@@ -134,7 +134,7 @@ static void handlemadt(const SDTHeader *sdt){
 	}
 
 	ptr = (char *)madtheader + sizeof(MADTHeader);
-	lapic = (uint32_t *)(size_t)madtheader->addr;
+	plapic = madtheader->addr;
 
 	while(ptr < (char *)sdt + sdt->size){
 		madtentry = (MADTEntry *)ptr;
@@ -155,7 +155,7 @@ static void handlemadt(const SDTHeader *sdt){
 			break;
 		case 5:
 			madtentry5 = (MADTEntry5 *)madtentry;
-			lapic = (uint32_t *)(size_t)madtentry5->addroverride;
+			plapic = madtentry5->addroverride;
 		}
 
 		ptr += madtentry->size;
