@@ -29,7 +29,7 @@ boot:
 	movw %ax, %ss
 	movw $0x7C00, %sp
 
-	push %dx # Save boot drive number.
+	pushw %dx # Save boot drive number.
 
 # Enable A20.
 
@@ -105,7 +105,7 @@ a20waitin:
 	movw $8, %cx
 	rep stosl
 
-	pop %dx # Restore boot drive number.
+	popw %dx # Restore boot drive number.
 
 	jmp 0x7E00
 
