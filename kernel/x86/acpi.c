@@ -103,8 +103,8 @@ static void *findrsdp(const char *ptr, const char *end){
 }
 
 static void *mapsdt(const uint64_t paddr){
-	uint64_t frame = paddr & (uint64_t)-PAGE;
 	SDTHeader *vsdt = (SDTHeader *)(kbreak + (size_t)(paddr & (PAGE - 1)));
+	uint64_t frame = paddr & (uint64_t)-PAGE;
 
 	while((size_t)vsdt + sizeof(SDTHeader) > kbreak){
 		mapkbreak(frame, PRESENT);
