@@ -52,7 +52,7 @@ void initlapic(void){
 
 void setlapictimerfreq(void){
 	lapic[INITCOUNT] = 0xFFFFFFFF;
-	pitsleep(50);
+	pitsleep(50000);
 	freq = (lapic[INITCOUNT] - lapic[CURRCOUNT]) * 20;
 }
 

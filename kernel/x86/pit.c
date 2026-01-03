@@ -16,8 +16,8 @@
 
 char tick;
 
-void pitsleep(const size_t ms){
-	uint64_t count = (uint64_t)FREQ * ms / 1000;
+void pitsleep(const size_t us){
+	uint64_t count = (uint64_t)FREQ * us / 1000000;
 
 	tick = 1;
 	outb(CMDPORT, MODE | ACCESS | CHANNEL);
