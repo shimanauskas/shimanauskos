@@ -1,4 +1,4 @@
-#define PRESENT (1 << 0)
+#define PRESENT 1
 #define RW (1 << 1)
 #define PWT (1 << 3)
 #define PCD (1 << 4)
