@@ -23,6 +23,9 @@
 #define APICSWENABLE (1 << 8)
 #define DIVBY16 3
 
+#define INITIPI (5 << 8)
+#define STARTUPIPI (6 << 8)
+
 static volatile uint32_t *lapic;
 static uint64_t freq;
 static int lapics;
@@ -70,13 +73,13 @@ void initcores(void){
 	while(i < lapics){
 		if(lapicids[i] != coreid()){
 			lapic[CMDHI] = (uint32_t)lapicids[i] << 24;
-			lapic[CMDLO] = 0x500;
+			lapic[CMDLO] = INITIPI;
 			lapicsleep(10000);
 			n = 2;
 
 			while(n){
 				lapic[CMDHI] = (uint32_t)lapicids[i] << 24;
-				lapic[CMDLO] = 0x608;
+				lapic[CMDLO] = STARTUPIPI | 8;
 				lapicsleep(200);
 				n--;
 			}
