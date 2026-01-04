@@ -70,7 +70,7 @@ void initcores(void){
 	while(i < lapics){
 		if(lapicids[i] != coreid()){
 			lapic[CMDHI] = (uint32_t)lapicids[i] << 24;
-			lapic[CMDLO] = 0xC500;
+			lapic[CMDLO] = 0x500;
 			lapicsleep(10000);
 			n = 2;
 
