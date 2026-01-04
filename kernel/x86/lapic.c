@@ -71,8 +71,6 @@ void initcores(void){
 		if(lapicids[i] != coreid()){
 			lapic[CMDHI] = (uint32_t)lapicids[i] << 24;
 			lapic[CMDLO] = 0xC500;
-			lapic[CMDHI] = (uint32_t)lapicids[i] << 24;
-			lapic[CMDLO] = 0x8500;
 			lapicsleep(10000);
 			n = 2;
 
