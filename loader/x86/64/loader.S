@@ -21,10 +21,10 @@ _start:
 	movw %ax, %ds
 	movw %ax, %es
 
-	xorl %eax, %eax
-	movw $0x2800, %cx
+	xorb %al, %al
+	movw $PAGE * 10, %cx
 	movw $0x6000, %di
-	rep stosl
+	rep stosb
 
 # Map the first 1MiB.
 

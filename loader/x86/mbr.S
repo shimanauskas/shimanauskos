@@ -93,7 +93,7 @@ a20waitin:
 
 	jc 0f
 
-	addw $32, %di
+	addw $E820ENTRYSIZE, %di
 	testl %ebx, %ebx
 
 	jnz 0b
@@ -101,9 +101,9 @@ a20waitin:
 0:
 	cld
 
-	xorl %eax, %eax
-	movw $8, %cx
-	rep stosl
+	xorb %al, %al
+	movw $E820ENTRYSIZE, %cx
+	rep stosb
 
 	popw %dx # Restore boot drive number.
 
