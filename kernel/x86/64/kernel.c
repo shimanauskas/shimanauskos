@@ -8,6 +8,7 @@
 #include <kprintf.h>
 #include <lapic.h>
 #include <mm.h>
+#include <pit.h>
 #include <string.h>
 #include <vga.h>
 
@@ -16,6 +17,7 @@ extern char bss[], kernelend[], waitforbsp;
 void kernel(void){
 	memset(bss, 0, (size_t)(kernelend - bss));
 	vgaclear();
+	pitsleep(1); // Reset PIT.
 	printE820();
 	initmm();
 	parseacpi();
