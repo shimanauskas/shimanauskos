@@ -67,18 +67,20 @@ void registerlapicid(uint8_t lapicid){
 
 void initcores(void){
 	int i = 0, n;
+	uint32_t selectap;
 
 	bumpkbreak(PAGE * (size_t)lapics);
 
 	while(i < lapics){
 		if(lapicids[i] != coreid()){
-			lapic[CMDHI] = (uint32_t)lapicids[i] << 24;
+			selectap = lapicids[i] << 24;
+			lapic[CMDHI] = selectap;
 			lapic[CMDLO] = INITIPI;
 			lapicsleep(10000);
 			n = 2;
 
 			while(n){
-				lapic[CMDHI] = (uint32_t)lapicids[i] << 24;
+				lapic[CMDHI] = selectap;
 				lapic[CMDLO] = STARTUPIPI | 8;
 				lapicsleep(200);
 				n--;
