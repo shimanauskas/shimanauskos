@@ -89,7 +89,7 @@ void initcores(void){
 
 			while(n){
 				lapic[CMDHI] = selectap;
-				lapic[CMDLO] = STARTUPIPI | 8;
+				lapic[CMDLO] = 8 | STARTUPIPI;
 				waitfordelivery();
 				lapicsleep(200);
 				n--;
