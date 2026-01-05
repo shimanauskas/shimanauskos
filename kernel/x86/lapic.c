@@ -25,6 +25,7 @@
 
 #define INITIPI (5 << 8)
 #define STARTUPIPI (6 << 8)
+#define DELIVERYPENDING (1 << 12)
 
 static volatile uint32_t *lapic;
 static uint64_t freq;
@@ -65,6 +66,12 @@ void registerlapicid(uint8_t lapicid){
 	lapics++;
 }
 
+static void waitfordelivery(void){
+	while(lapic[CMDLO] & DELIVERYPENDING){
+		spinhint();
+	}
+}
+
 void initcores(void){
 	int i = 0, n;
 	uint32_t selectap;
@@ -76,12 +83,14 @@ void initcores(void){
 			selectap = lapicids[i] << 24;
 			lapic[CMDHI] = selectap;
 			lapic[CMDLO] = INITIPI;
+			waitfordelivery();
 			lapicsleep(10000);
 			n = 2;
 
 			while(n){
 				lapic[CMDHI] = selectap;
 				lapic[CMDLO] = STARTUPIPI | 8;
+				waitfordelivery();
 				lapicsleep(200);
 				n--;
 			}
