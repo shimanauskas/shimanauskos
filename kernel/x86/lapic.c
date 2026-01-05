@@ -80,7 +80,7 @@ void initcores(void){
 
 	while(i < lapics){
 		if(lapicids[i] != coreid()){
-			selectap = lapicids[i] << 24;
+			selectap = (uint32_t)lapicids[i] << 24;
 			lapic[CMDHI] = selectap;
 			lapic[CMDLO] = INITIPI;
 			waitfordelivery();
