@@ -1,9 +1,5 @@
 ARCH = x86/64
 
-CC = x86_64-elf-gcc
-LD = x86_64-elf-ld
-AR = x86_64-elf-ar
-
 KERNEL/x86/OBJ = \
 	kernel/x86/acpi.o \
 	kernel/x86/asm.o \
