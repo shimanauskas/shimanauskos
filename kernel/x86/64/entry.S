@@ -119,6 +119,8 @@ _start:
 
 	call kernel
 
+	cli
+
 	jmp allcores
 
 . = 0x80
