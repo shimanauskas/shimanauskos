@@ -15,18 +15,20 @@ _start:
 
 	jc error
 
-# Clear page tables.
+# Set segments for working with paging.
 
 	movw $0x7000, %ax
 	movw %ax, %ds
 	movw %ax, %es
+
+# Clear page tables.
 
 	xorb %al, %al
 	movw $PAGE * 10, %cx
 	movw $0x6000, %di
 	rep stosb
 
-# Map the first 1MiB.
+# Identity map the first 1MiB.
 
 	movw $0xF000, %di
 	movl $0x7E000 | PRESENT | RW, (%di)
