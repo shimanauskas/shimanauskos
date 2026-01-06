@@ -24,6 +24,7 @@ KERNEL/OBJ = \
 
 LIB/OBJ = \
 	lib/align.o \
+	lib/checksum.o \
 	lib/memcmp.o \
 	lib/memcpy.o \
 	lib/memset.o

@@ -2,6 +2,7 @@
 #include <stdint.h>
 
 #include <acpi.h>
+#include <checksum.h>
 #include <lapic.h>
 #include <mm.h>
 #include <paging.h>
@@ -62,18 +63,6 @@ typedef struct {
 
 extern size_t kbreak;
 extern uint64_t plapic;
-
-static uint8_t checksum(const void *src, size_t n){
-	uint8_t sum = 0, *s = (uint8_t *)src;
-
-	while(n){
-		sum = (uint8_t)(sum + *s);
-		s++;
-		n--;
-	}
-
-	return sum;
-}
 
 static void *findrsdp(const char *ptr, const char *end){
 	RSDP *rsdp;
