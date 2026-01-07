@@ -36,21 +36,19 @@ uint64_t plapic;
 uint8_t lapicids[256];
 char waitforbsp = 1;
 
-void maplapic(void){
-	lapic = mapkbreak(plapic, PRESENT | RW | PWT | PCD);
-}
-
 void initlapic(void){
-	if(!lapics){
-		panic("No local APICs present");
-	}
-
 	lapic[SPURIOUS] = 0x3F | APICSWENABLE;
 	lapic[DIVCONF] = DIVBY16;
 	lapic[TIMER] = 0x30; // Set interrupt vector, one-shot mode.
 }
 
-void setlapictimerfreq(void){
+void initbsplapic(void){
+	if(!lapics){
+		panic("No local APICs present");
+	}
+
+	lapic = mapkbreak(plapic, PRESENT | RW | PWT | PCD);
+	initlapic();
 	lapic[INITCOUNT] = 0xFFFFFFFF;
 	pitsleep(50000);
 	freq = (lapic[INITCOUNT] - lapic[CURRCOUNT]) * 20;

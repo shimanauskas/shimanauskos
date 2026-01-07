@@ -21,10 +21,8 @@ void kernel(void){
 	printE820();
 	initmm();
 	parseacpi();
-	maplapic();
-	initlapic();
+	initbsplapic();
 	listlapics();
-	setlapictimerfreq();
 	initcores();
 }
 
