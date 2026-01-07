@@ -116,15 +116,15 @@ void *mappage(uint64_t vaddr, uint64_t paddr, uint64_t flags){
 	return (void *)vaddr;
 }
 
-static uint8_t pageempty(uint64_t *e){
+static uint8_t pageempty(uint64_t *entry){
 	int n = PAGE / 8;
 	uint8_t present = 0;
 
-	e = (uint64_t *)((int64_t)e & -PAGE);
+	entry = (uint64_t *)((int64_t)entry & -PAGE);
 
 	while(n){
-		present = (uint8_t)(present | (*e & PRESENT));
-		e++;
+		present = (uint8_t)(present | (*entry & PRESENT));
+		entry++;
 		n--;
 	}
 
