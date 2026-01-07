@@ -47,6 +47,21 @@ static void handleentry(E820Entry *entry){
 	}
 }
 
+static uint8_t pageempty(uint64_t *entry){
+	int n = PAGE / 8;
+	uint8_t present = 0;
+
+	entry = (uint64_t *)((int64_t)entry & -PAGE);
+
+	while(n){
+		present = (uint8_t)(present | (*entry & PRESENT));
+		entry++;
+		n--;
+	}
+
+	return !present;
+}
+
 void initmm(void){
 	E820Entry *entry = (E820Entry *)E820START;
 
@@ -114,21 +129,6 @@ void *mappage(uint64_t vaddr, uint64_t paddr, uint64_t flags){
 	pml1[pml1index] = paddr | flags;
 
 	return (void *)vaddr;
-}
-
-static uint8_t pageempty(uint64_t *entry){
-	int n = PAGE / 8;
-	uint8_t present = 0;
-
-	entry = (uint64_t *)((int64_t)entry & -PAGE);
-
-	while(n){
-		present = (uint8_t)(present | (*entry & PRESENT));
-		entry++;
-		n--;
-	}
-
-	return !present;
 }
 
 uint64_t unmappage(uint64_t vaddr){
