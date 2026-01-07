@@ -4,6 +4,7 @@ KERNEL/x86/OBJ = \
 	kernel/x86/acpi.o \
 	kernel/x86/asm.o \
 	kernel/x86/isr.o \
+	kernel/x86/kernel.o \
 	kernel/x86/kprintf.o \
 	kernel/x86/lapic.o \
 	kernel/x86/pit.o \
@@ -12,7 +13,6 @@ KERNEL/x86/OBJ = \
 KERNEL/x86/64/OBJ = \
 	kernel/x86/64/entry.o \
 	kernel/x86/64/cpu.o \
-	kernel/x86/64/kernel.o \
 	kernel/x86/64/mm.o \
 	kernel/x86/64/portio.o \
 	kernel/x86/64/spinlock.o \
