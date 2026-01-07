@@ -36,6 +36,17 @@ uint64_t plapic;
 uint8_t lapicids[256];
 char waitforbsp = 1;
 
+static void waitfordelivery(void){
+	while(lapic[CMDLO] & DELIVERYPENDING){
+		spinhint();
+	}
+}
+
+void registerlapicid(uint8_t lapicid){
+	lapicids[lapics] = lapicid;
+	lapics++;
+}
+
 void initlapic(void){
 	lapic[SPURIOUS] = 0x3F | APICSWENABLE;
 	lapic[DIVCONF] = DIVBY16;
@@ -53,17 +64,6 @@ void initbsplapic(void){
 	pitsleep(50000);
 	freq = (lapic[INITCOUNT] - lapic[CURRCOUNT]) * 20;
 	lapic[INITCOUNT] = 0;
-}
-
-void registerlapicid(uint8_t lapicid){
-	lapicids[lapics] = lapicid;
-	lapics++;
-}
-
-static void waitfordelivery(void){
-	while(lapic[CMDLO] & DELIVERYPENDING){
-		spinhint();
-	}
 }
 
 void initcores(void){
@@ -101,15 +101,6 @@ void isrlapictimer(void){
 	lapic[EOI] = 0;
 }
 
-void lapicsleep(size_t us){
-	ticks[coreid()] = 1;
-	lapic[INITCOUNT] = (uint32_t)(freq * us / 1000000);
-
-	while(ticks[coreid()]){
-		spinhint();
-	}
-}
-
 void isrlapicdefault(size_t n){
 	isrcommon(n);
 	lapic[EOI] = 0;
@@ -118,6 +109,15 @@ void isrlapicdefault(size_t n){
 void isrlapicspurious(size_t n){
 	isrspurious(n);
 	lapic[EOI] = 0;
+}
+
+void lapicsleep(size_t us){
+	ticks[coreid()] = 1;
+	lapic[INITCOUNT] = (uint32_t)(freq * us / 1000000);
+
+	while(ticks[coreid()]){
+		spinhint();
+	}
 }
 
 void listlapics(void){
