@@ -16,8 +16,10 @@
 #define ZEROPAGE 0xFFFFFFFF80008000
 
 typedef struct {
-	uint64_t start, size;
-	uint32_t type, acpi;
+	uint64_t start;
+	uint64_t size;
+	uint32_t type;
+	uint32_t acpi;
 	uint64_t reserved;
 } E820Entry;
 
