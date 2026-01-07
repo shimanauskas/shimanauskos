@@ -86,9 +86,9 @@ a20waitin:
 	jge 0f
 
 	movl $0xE820, %eax
-	movl $24, %ecx
 	movl $0x534D4150, %edx # Big-endian "SMAP".
-	movl $1, 20(%di)
+	movl $24, %ecx # Ask for 24 bytes.
+	movl $1, 20(%di) # Ensure valid ACPI field in case we get 20 bytes.
 	int $0x15
 
 	jc 0f
