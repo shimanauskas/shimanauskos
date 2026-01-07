@@ -22,7 +22,7 @@ typedef struct {
 } E820Entry;
 
 static uint64_t *stack = (uint64_t *)0xFFFFFFFF80000000;
-static char *stackbottom = (char *)0xFFFFFFFF7FFFF000;
+static uint64_t stackbottom = (uint64_t)0xFFFFFFFF7FFFF000;
 
 static uint64_t *pml1 = (uint64_t *)0xFFFF800000000000;
 static uint64_t *pml2 = (uint64_t *)0xFFFF804000000000;
@@ -64,8 +64,8 @@ uint64_t allocframe(void){
 		panic("Out of memory");
 	}
 
-	if((char *)stack > stackbottom + PAGE){
-		frame = unmappage((uint64_t)stackbottom);
+	if((uint64_t)stack > stackbottom + PAGE){
+		frame = unmappage(stackbottom);
 		stackbottom += PAGE;
 	}else{
 		frame = *stack;
@@ -82,9 +82,9 @@ uint64_t allocframe(void){
 void freeframe(uint64_t frame){
 	frame &= 0xFFFFFFFFFF000;
 
-	if((char *)stack <= stackbottom){
+	if((uint64_t)stack <= stackbottom){
 		stackbottom -= PAGE;
-		mappage((uint64_t)stackbottom, frame, PRESENT | RW);
+		mappage(stackbottom, frame, PRESENT | RW);
 	}else{
 		stack--;
 		*stack = frame;
