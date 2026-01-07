@@ -31,19 +31,26 @@ static uint64_t *pml4 = (uint64_t *)0xFFFF804020100000;
 
 uint64_t kbreak = (uint64_t)0xFFFFFFFF80009000;
 
-void initmm(void){
-	E820Entry *entry = (E820Entry *)E820START;
+static void handleentry(E820Entry *entry){
 	uint64_t frame, end;
 
-	while(entry->type){
-		if(entry->type == USABLE && entry->start >= 0x100000){
-			frame = align(entry->start, PAGE);
-			end = (entry->start + entry->size) & (uint64_t)-PAGE;
+	if(entry->type == USABLE && (entry->acpi & 3) == 1){
+		frame = align(entry->start, PAGE);
+		end = (entry->start + entry->size) & (uint64_t)-PAGE;
 
-			while(frame < end){
-				freeframe(frame);
-				frame += PAGE;
-			}
+		while(frame < end){
+			freeframe(frame);
+			frame += PAGE;
+		}
+	}
+}
+
+void initmm(void){
+	E820Entry *entry = (E820Entry *)E820START;
+
+	while(entry->type){
+		if(entry->start >= 0x100000){
+			handleentry(entry);
 		}
 
 		entry++;
