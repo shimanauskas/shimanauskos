@@ -37,11 +37,7 @@ uint8_t lapicids[256];
 char waitforbsp = 1;
 
 void maplapic(void){
-	interruptsoff();
-	kprintf("Mapping local APIC: %X -> ", plapic);
 	lapic = mapkbreak(plapic, PRESENT | RW | PWT | PCD);
-	kprintf("%X\n", lapic);
-	interruptson();
 }
 
 void initlapic(void){
