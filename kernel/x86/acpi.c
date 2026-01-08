@@ -213,7 +213,7 @@ void parseacpi(void){
 	}
 
 	if(rsdp->revision < 2){
-		handlersdt(mapsdt((uint64_t)rsdp->rsdt));
+		handlersdt(mapsdt(rsdp->rsdt));
 	}else{
 		xsdp = (XSDP *)rsdp;
 		handlexsdt(mapsdt(xsdp->xsdt));
