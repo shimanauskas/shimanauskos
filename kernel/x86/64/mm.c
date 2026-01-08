@@ -47,6 +47,22 @@ static void handleentry(E820Entry *entry){
 	}
 }
 
+static uint64_t pml1index(uint64_t vaddr){
+	return (vaddr & 0xFFFFFFFFFFFF) >> 12;
+}
+
+static uint64_t pml2index(uint64_t vaddr){
+	return (vaddr & 0xFFFFFFFFFFFF) >> 21;
+}
+
+static uint64_t pml3index(uint64_t vaddr){
+	return (vaddr & 0xFFFFFFFFFFFF) >> 30;
+}
+
+static uint64_t pml4index(uint64_t vaddr){
+	return (vaddr & 0xFFFFFFFFFFFF) >> 39;
+}
+
 static uint8_t pageempty(uint64_t *entry){
 	int n = PAGE / 8;
 	uint8_t present = 0;
@@ -75,7 +91,7 @@ void initmm(void){
 }
 
 uint64_t allocframe(void){
-	uint64_t frame, pml1index = (ZEROPAGE & 0xFFFFFFFFFFFF) >> 12;
+	uint64_t frame;
 
 	if(stack >= (uint64_t *)0xFFFFFFFF80000000){
 		panic("Out of memory");
@@ -89,7 +105,7 @@ uint64_t allocframe(void){
 		stack++;
 	}
 
-	pml1[pml1index] = frame | PRESENT | RW;
+	pml1[pml1index(ZEROPAGE)] = frame | PRESENT | RW;
 	invlpg((void *)ZEROPAGE);
 	memset((void *)ZEROPAGE, 0, PAGE);
 
@@ -109,49 +125,39 @@ void freeframe(uint64_t frame){
 }
 
 void *mappage(uint64_t vaddr, uint64_t paddr, uint64_t flags){
-	uint64_t pml1index = (vaddr & 0xFFFFFFFFFFFF) >> 12;
-	uint64_t pml2index = (vaddr & 0xFFFFFFFFFFFF) >> 21;
-	uint64_t pml3index = (vaddr & 0xFFFFFFFFFFFF) >> 30;
-	uint64_t pml4index = (vaddr & 0xFFFFFFFFFFFF) >> 39;
-
-	if(!(pml4[pml4index] & PRESENT)){
-		pml4[pml4index] = allocframe() | PRESENT | RW;
+	if(!(pml4[pml4index(vaddr)] & PRESENT)){
+		pml4[pml4index(vaddr)] = allocframe() | PRESENT | RW;
 	}
 
-	if(!(pml3[pml3index] & PRESENT)){
-		pml3[pml3index] = allocframe() | PRESENT | RW;
+	if(!(pml3[pml3index(vaddr)] & PRESENT)){
+		pml3[pml3index(vaddr)] = allocframe() | PRESENT | RW;
 	}
 
-	if(!(pml2[pml2index] & PRESENT)){
-		pml2[pml2index] = allocframe() | PRESENT | RW;
+	if(!(pml2[pml2index(vaddr)] & PRESENT)){
+		pml2[pml2index(vaddr)] = allocframe() | PRESENT | RW;
 	}
 
-	pml1[pml1index] = paddr | flags;
+	pml1[pml1index(vaddr)] = paddr | flags;
 
 	return (void *)vaddr;
 }
 
 uint64_t unmappage(uint64_t vaddr){
-	uint64_t pml1index = (vaddr & 0xFFFFFFFFFFFF) >> 12;
-	uint64_t pml2index = (vaddr & 0xFFFFFFFFFFFF) >> 21;
-	uint64_t pml3index = (vaddr & 0xFFFFFFFFFFFF) >> 30;
-	uint64_t pml4index = (vaddr & 0xFFFFFFFFFFFF) >> 39;
+	uint64_t frame = pml1[pml1index(vaddr)];
 
-	uint64_t frame = pml1[pml1index];
+	pml1[pml1index(vaddr)] = 0;
 
-	pml1[pml1index] = 0;
+	if(pageempty(&pml1[pml1index(vaddr)])){
+		freeframe(pml2[pml2index(vaddr)]);
+		pml2[pml2index(vaddr)] = 0;
 
-	if(pageempty(&pml1[pml1index])){
-		freeframe(pml2[pml2index]);
-		pml2[pml2index] = 0;
+		if(pageempty(&pml2[pml2index(vaddr)])){
+			freeframe(pml3[pml3index(vaddr)]);
+			pml3[pml3index(vaddr)] = 0;
 
-		if(pageempty(&pml2[pml2index])){
-			freeframe(pml3[pml3index]);
-			pml3[pml3index] = 0;
-
-			if(pageempty(&pml3[pml3index])){
-				freeframe(pml4[pml4index]);
-				pml4[pml4index] = 0;
+			if(pageempty(&pml3[pml3index(vaddr)])){
+				freeframe(pml4[pml4index(vaddr)]);
+				pml4[pml4index(vaddr)] = 0;
 			}
 		}
 	}
