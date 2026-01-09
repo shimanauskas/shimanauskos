@@ -64,13 +64,13 @@ typedef struct {
 extern size_t kbreak;
 extern uint64_t plapic;
 
-static void *findrsdp(const char *ptr, const char *end){
+static void *findrsdp(size_t addr, const size_t end){
 	RSDP *rsdp;
 	XSDP *xsdp;
 	uint8_t sum;
 
-	while(ptr < end){
-		rsdp = (RSDP *)ptr;
+	while(addr < end){
+		rsdp = (RSDP *)addr;
 
 		if(memcmp(rsdp->sig, "RSD PTR ", 8) == 0){
 			sum = checksum(rsdp, sizeof(RSDP));
@@ -85,7 +85,7 @@ static void *findrsdp(const char *ptr, const char *end){
 			}
 		}
 
-		ptr += 16;
+		addr += 16;
 	}
 
 	return 0;
@@ -200,12 +200,12 @@ static void handlexsdt(const SDTHeader *sdt){
 void parseacpi(void){
 	RSDP *rsdp;
 	XSDP *xsdp;
-	char *start = (char *)((size_t) *(uint16_t *)0x40E << 4);
-	char *end = start + 0x400;
+	size_t start = (size_t) *(uint16_t *)0x40E << 4;
+	size_t end = start + 0x400;
 	size_t oldkbreak = kbreak;
 
 	if(!(rsdp = findrsdp(start, end))){
-		rsdp = findrsdp((void *)0xE0000, (void *)0x100000);
+		rsdp = findrsdp(0xE0000, 0x100000);
 	}
 
 	if(!rsdp){
