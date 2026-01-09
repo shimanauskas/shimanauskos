@@ -200,11 +200,10 @@ static void handlexsdt(const SDTHeader *sdt){
 void parseacpi(void){
 	RSDP *rsdp;
 	XSDP *xsdp;
-	size_t start = (size_t) *(uint16_t *)0x40E << 4;
-	size_t end = start + 0x400;
+	size_t ebda = (size_t) *(uint16_t *)0x40E << 4;
 	size_t oldkbreak = kbreak;
 
-	if(!(rsdp = findrsdp(start, end))){
+	if(!(rsdp = findrsdp(ebda, ebda + 1024))){
 		rsdp = findrsdp(0xE0000, 0x100000);
 	}
 
