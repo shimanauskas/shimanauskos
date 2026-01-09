@@ -33,20 +33,6 @@ static uint64_t *pml4 = (uint64_t *)0xFFFF804020100000;
 
 uint64_t kbreak = (uint64_t)0xFFFFFFFF80009000;
 
-static void handleentry(E820Entry *entry){
-	uint64_t frame, end;
-
-	if(entry->type == USABLE && (entry->acpi & 3) == 1){
-		frame = align(entry->start, PAGE);
-		end = (entry->start + entry->size) & (uint64_t)-PAGE;
-
-		while(frame < end){
-			freeframe(frame);
-			frame += PAGE;
-		}
-	}
-}
-
 static uint64_t pml1index(uint64_t vaddr){
 	return (vaddr & 0xFFFFFFFFFFFF) >> 12;
 }
@@ -80,10 +66,17 @@ static uint8_t pageempty(uint64_t *entry){
 
 void initmm(void){
 	E820Entry *entry = (E820Entry *)E820START;
+	uint64_t frame, end;
 
 	while(entry->type){
-		if(entry->start >= 0x100000){
-			handleentry(entry);
+		if(entry->type == USABLE && (entry->acpi & 3) == 1){
+			frame = align(entry->start, PAGE);
+			end = (entry->start + entry->size) & (uint64_t)-PAGE;
+
+			while(entry->start >= 0x100000 && frame < end){
+				freeframe(frame);
+				frame += PAGE;
+			}
 		}
 
 		entry++;
