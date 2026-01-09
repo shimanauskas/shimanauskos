@@ -64,25 +64,6 @@ static uint8_t pageempty(uint64_t *entry){
 	return !present;
 }
 
-void initmm(void){
-	E820Entry *entry = (E820Entry *)E820START;
-	uint64_t frame, end;
-
-	while(entry->type){
-		if(entry->type == USABLE && (entry->acpi & 3) == 1){
-			frame = align(entry->start, PAGE);
-			end = (entry->start + entry->size) & (uint64_t)-PAGE;
-
-			while(entry->start >= 0x100000 && frame < end){
-				freeframe(frame);
-				frame += PAGE;
-			}
-		}
-
-		entry++;
-	}
-}
-
 uint64_t allocframe(void){
 	uint64_t frame;
 
@@ -114,6 +95,25 @@ void freeframe(uint64_t frame){
 	}else{
 		stack--;
 		*stack = frame;
+	}
+}
+
+void initmm(void){
+	E820Entry *entry = (E820Entry *)E820START;
+	uint64_t frame, end;
+
+	while(entry->type){
+		if(entry->type == USABLE && (entry->acpi & 3) == 1){
+			frame = align(entry->start, PAGE);
+			end = (entry->start + entry->size) & (uint64_t)-PAGE;
+
+			while(entry->start >= 0x100000 && frame < end){
+				freeframe(frame);
+				frame += PAGE;
+			}
+		}
+
+		entry++;
 	}
 }
 
