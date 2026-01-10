@@ -29,7 +29,7 @@
 
 static volatile uint32_t *lapic;
 static uint64_t freq;
-static int lapics;
+static unsigned int lapics;
 static char ticks[256];
 
 uint64_t plapic;
@@ -67,7 +67,7 @@ void initbsplapic(void){
 }
 
 void initcores(void){
-	int i = 0, n;
+	unsigned int i = 0, n;
 	uint32_t selectap;
 
 	bumpkbreak(PAGE * (size_t)lapics);
@@ -121,7 +121,7 @@ void lapicsleep(size_t us){
 }
 
 void listlapics(void){
-	int i = 0;
+	unsigned int i = 0;
 
 	interruptsoff();
 	kprintf("Local APIC IDs:");

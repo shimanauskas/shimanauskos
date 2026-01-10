@@ -50,7 +50,7 @@ static uint64_t pml4index(uint64_t vaddr){
 }
 
 static uint8_t pageempty(uint64_t *entry){
-	int n = PAGE / sizeof(*entry);
+	unsigned int n = PAGE / sizeof(*entry);
 	uint8_t present = 0;
 
 	entry = (uint64_t *)((int64_t)entry & -PAGE);
