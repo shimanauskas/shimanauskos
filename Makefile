@@ -42,6 +42,7 @@ WARNINGS = \
 	-Wall \
 	-Wcast-align \
 	-Wconversion \
+	-Werror \
 	-Wextra \
 	-Winline \
 	-Wmissing-declarations \
