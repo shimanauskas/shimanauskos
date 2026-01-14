@@ -5,13 +5,10 @@
 int memcmp(const void *str1, const void *str2, size_t n){
 	const unsigned char *s1 = (unsigned char *)str1;
 	const unsigned char *s2 = (unsigned char *)str2;
-	int diff;
 
 	while(n){
-		diff = *s1 - *s2;
-
-		if(diff){
-			return diff;
+		if(*s1 != *s2){
+			return *s1 - *s2;
 		}
 
 		s1++;
