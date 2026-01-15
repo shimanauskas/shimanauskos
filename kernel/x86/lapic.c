@@ -101,13 +101,7 @@ void isrlapictimer(void){
 	lapic[EOI] = 0;
 }
 
-void isrlapicdefault(size_t n){
-	isrcommon(n);
-	lapic[EOI] = 0;
-}
-
-void isrlapicspurious(size_t n){
-	isrspurious(n);
+void isrlapicdefault(void){
 	lapic[EOI] = 0;
 }
 

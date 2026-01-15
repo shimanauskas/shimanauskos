@@ -467,151 +467,10 @@ isr0x30:
 
 	iretq
 
-isr0x31:
-	PUSHALL
-
-	movq $0x31, %rdi
-	call isrlapicdefault
-
-	POPALL
-
-	iretq
-
-isr0x32:
-	PUSHALL
-
-	movq $0x32, %rdi
-	call isrlapicdefault
-
-	POPALL
-
-	iretq
-
-isr0x33:
-	PUSHALL
-
-	movq $0x33, %rdi
-	call isrlapicdefault
-
-	POPALL
-
-	iretq
-
-isr0x34:
-	PUSHALL
-
-	movq $0x34, %rdi
-	call isrlapicdefault
-
-	POPALL
-
-	iretq
-
-isr0x35:
-	PUSHALL
-
-	movq $0x35, %rdi
-	call isrlapicdefault
-
-	POPALL
-
-	iretq
-
-isr0x36:
-	PUSHALL
-
-	movq $0x36, %rdi
-	call isrlapicdefault
-
-	POPALL
-
-	iretq
-
-isr0x37:
-	PUSHALL
-
-	movq $0x37, %rdi
-	call isrlapicdefault
-
-	POPALL
-
-	iretq
-
-isr0x38:
-	PUSHALL
-
-	movq $0x38, %rdi
-	call isrlapicdefault
-
-	POPALL
-
-	iretq
-
-isr0x39:
-	PUSHALL
-
-	movq $0x39, %rdi
-	call isrlapicdefault
-
-	POPALL
-
-	iretq
-
-isr0x3A:
-	PUSHALL
-
-	movq $0x3A, %rdi
-	call isrlapicdefault
-
-	POPALL
-
-	iretq
-
-isr0x3B:
-	PUSHALL
-
-	movq $0x3B, %rdi
-	call isrlapicdefault
-
-	POPALL
-
-	iretq
-
-isr0x3C:
-	PUSHALL
-
-	movq $0x3C, %rdi
-	call isrlapicdefault
-
-	POPALL
-
-	iretq
-
-isr0x3D:
-	PUSHALL
-
-	movq $0x3D, %rdi
-	call isrlapicdefault
-
-	POPALL
-
-	iretq
-
-isr0x3E:
-	PUSHALL
-
-	movq $0x3E, %rdi
-	call isrlapicdefault
-
-	POPALL
-
-	iretq
-
 isr0x3F:
 	PUSHALL
 
-	movq $0x3F, %rdi
-	call isrlapicspurious
+	call isrlapicdefault
 
 	POPALL
 
@@ -671,20 +530,20 @@ idt:
 	IDTENTRY 0x2E, INTERRUPT
 	IDTENTRY 0x2F, INTERRUPT
 	IDTENTRY 0x30, INTERRUPT
-	IDTENTRY 0x31, INTERRUPT
-	IDTENTRY 0x32, INTERRUPT
-	IDTENTRY 0x33, INTERRUPT
-	IDTENTRY 0x34, INTERRUPT
-	IDTENTRY 0x35, INTERRUPT
-	IDTENTRY 0x36, INTERRUPT
-	IDTENTRY 0x37, INTERRUPT
-	IDTENTRY 0x38, INTERRUPT
-	IDTENTRY 0x39, INTERRUPT
-	IDTENTRY 0x3A, INTERRUPT
-	IDTENTRY 0x3B, INTERRUPT
-	IDTENTRY 0x3C, INTERRUPT
-	IDTENTRY 0x3D, INTERRUPT
-	IDTENTRY 0x3E, INTERRUPT
+	IDTENTRY 0x3F, INTERRUPT
+	IDTENTRY 0x3F, INTERRUPT
+	IDTENTRY 0x3F, INTERRUPT
+	IDTENTRY 0x3F, INTERRUPT
+	IDTENTRY 0x3F, INTERRUPT
+	IDTENTRY 0x3F, INTERRUPT
+	IDTENTRY 0x3F, INTERRUPT
+	IDTENTRY 0x3F, INTERRUPT
+	IDTENTRY 0x3F, INTERRUPT
+	IDTENTRY 0x3F, INTERRUPT
+	IDTENTRY 0x3F, INTERRUPT
+	IDTENTRY 0x3F, INTERRUPT
+	IDTENTRY 0x3F, INTERRUPT
+	IDTENTRY 0x3F, INTERRUPT
 	IDTENTRY 0x3F, INTERRUPT
 
 idtr:
