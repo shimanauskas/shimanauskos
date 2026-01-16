@@ -109,7 +109,7 @@ static void *mapsdt(const uint64_t paddr){
 }
 
 static void handlemadt(const SDTHeader *sdt){
-	char *ptr;
+	size_t addr;
 	MADTHeader *madtheader = (MADTHeader *)sdt;
 	MADTEntry *madtentry;
 	MADTEntry0 *madtentry0;
@@ -123,11 +123,11 @@ static void handlemadt(const SDTHeader *sdt){
 		return;
 	}
 
-	ptr = (char *)madtheader + sizeof(MADTHeader);
+	addr = (size_t)madtheader + sizeof(MADTHeader);
 	plapic = madtheader->addr;
 
-	while(ptr < (char *)sdt + sdt->size){
-		madtentry = (MADTEntry *)ptr;
+	while(addr < (size_t)sdt + sdt->size){
+		madtentry = (MADTEntry *)addr;
 
 		switch(madtentry->type){
 		case 0:
@@ -148,7 +148,7 @@ static void handlemadt(const SDTHeader *sdt){
 			plapic = madtentry5->addroverride;
 		}
 
-		ptr += madtentry->size;
+		addr += madtentry->size;
 	}
 }
 
