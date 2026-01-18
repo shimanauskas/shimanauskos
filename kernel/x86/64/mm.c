@@ -31,7 +31,7 @@ static uint64_t *pml2 = (uint64_t *)0xFFFF804000000000;
 static uint64_t *pml3 = (uint64_t *)0xFFFF804020000000;
 static uint64_t *pml4 = (uint64_t *)0xFFFF804020100000;
 
-uint64_t kbreak = (uint64_t)0xFFFFFFFF80009000;
+uint64_t kbreak = (uint64_t)ZEROPAGE + PAGE;
 
 static uint64_t pml1index(uint64_t vaddr){
 	return (vaddr & 0xFFFFFFFFFFFF) >> 12;
