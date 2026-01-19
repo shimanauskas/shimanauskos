@@ -11,9 +11,9 @@
 #include <panic.h>
 #include <string.h>
 
-#define USABLE 1
-
 #define ZEROPAGE 0xFFFFFFFF80008000
+
+#define USABLE 1
 
 typedef struct {
 	uint64_t start;
