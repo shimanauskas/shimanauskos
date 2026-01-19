@@ -83,11 +83,11 @@ a20waitin:
 0:
 	cmpw $E820LIMIT, %di
 
-	jge 0f
+	jg 0f
 
 	movl $0xE820, %eax
+	movl $E820ENTRYSIZE, %ecx # Requested entry size.
 	movl $0x534D4150, %edx # Big-endian "SMAP".
-	movl $24, %ecx # Ask for 24 bytes.
 	movl $1, 20(%di) # Ensure valid ACPI field in case we get 20 bytes.
 	int $0x15
 

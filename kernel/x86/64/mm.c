@@ -20,7 +20,6 @@ typedef struct {
 	uint64_t size;
 	uint32_t type;
 	uint32_t acpi;
-	uint64_t reserved;
 } E820Entry;
 
 static uint64_t *stack = (uint64_t *)0xFFFFFFFF80000000;
