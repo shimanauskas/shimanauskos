@@ -22,8 +22,8 @@ typedef struct {
 	uint32_t acpi;
 } E820Entry;
 
-static uint64_t *stack = (uint64_t *)0xFFFFFFFF80000000;
-static uint64_t stackbottom = (uint64_t)0xFFFFFFFF7FFFF000;
+static uint64_t *framestack = (uint64_t *)0xFFFFFFFF80000000;
+static uint64_t framestackpage = (uint64_t)0xFFFFFFFF7FFFF000;
 
 static uint64_t *pml1 = (uint64_t *)0xFFFF800000000000;
 static uint64_t *pml2 = (uint64_t *)0xFFFF804000000000;
@@ -66,16 +66,16 @@ static uint64_t pageempty(uint64_t *entry){
 uint64_t allocframe(void){
 	uint64_t frame;
 
-	if(stack >= (uint64_t *)0xFFFFFFFF80000000){
+	if(framestack >= (uint64_t *)0xFFFFFFFF80000000){
 		panic("Out of memory");
 	}
 
-	if((uint64_t)stack > stackbottom + PAGE){
-		frame = unmappage(stackbottom);
-		stackbottom += PAGE;
+	if((uint64_t)framestack > framestackpage + PAGE){
+		frame = unmappage(framestackpage);
+		framestackpage += PAGE;
 	}else{
-		frame = *stack;
-		stack++;
+		frame = *framestack;
+		framestack++;
 	}
 
 	pml1[pml1index(ZEROPAGE)] = frame | PRESENT | RW;
@@ -88,12 +88,12 @@ uint64_t allocframe(void){
 void freeframe(uint64_t frame){
 	frame &= 0xFFFFFFFFFF000;
 
-	if((uint64_t)stack <= stackbottom){
-		stackbottom -= PAGE;
-		mappage(stackbottom, frame, PRESENT | RW);
+	if((uint64_t)framestack <= framestackpage){
+		framestackpage -= PAGE;
+		mappage(framestackpage, frame, PRESENT | RW);
 	}else{
-		stack--;
-		*stack = frame;
+		framestack--;
+		*framestack = frame;
 	}
 }
 
