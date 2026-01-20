@@ -6,3 +6,4 @@ uint64_t unmappage(size_t vaddr);
 void *mapkbreak(uint64_t frame, uint64_t flags);
 void *bumpkbreak(size_t size);
 void printE820(void);
+void stresstestmm(void);
