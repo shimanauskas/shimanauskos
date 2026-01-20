@@ -12,6 +12,7 @@
 #include <string.h>
 
 #define ZEROPAGE 0xFFFFFFFF80008000
+#define PADDRMASK 0xFFFFFFFFFFFFF
 
 #define USABLE 1
 
@@ -86,7 +87,7 @@ uint64_t allocframe(void){
 }
 
 void freeframe(uint64_t frame){
-	frame &= 0xFFFFFFFFFF000;
+	frame &= PADDRMASK & -PAGE;
 
 	if((uint64_t)framestack <= framestackpage){
 		framestackpage -= PAGE;
