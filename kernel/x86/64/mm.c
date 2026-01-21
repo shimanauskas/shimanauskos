@@ -12,6 +12,8 @@
 #include <string.h>
 
 #define ZEROPAGE 0xFFFFFFFF80008000
+
+#define VADDRMASK 0xFFFFFFFFFFFF
 #define PADDRMASK 0xFFFFFFFFFFFFF
 
 #define USABLE 1
@@ -34,19 +36,19 @@ static uint64_t *pml4 = (uint64_t *)0xFFFF804020100000;
 uint64_t kbreak = (uint64_t)ZEROPAGE + PAGE;
 
 static uint64_t pml1index(uint64_t vaddr){
-	return (vaddr & 0xFFFFFFFFFFFF) >> 12;
+	return (vaddr & VADDRMASK) >> 12;
 }
 
 static uint64_t pml2index(uint64_t vaddr){
-	return (vaddr & 0xFFFFFFFFFFFF) >> 21;
+	return (vaddr & VADDRMASK) >> 21;
 }
 
 static uint64_t pml3index(uint64_t vaddr){
-	return (vaddr & 0xFFFFFFFFFFFF) >> 30;
+	return (vaddr & VADDRMASK) >> 30;
 }
 
 static uint64_t pml4index(uint64_t vaddr){
-	return (vaddr & 0xFFFFFFFFFFFF) >> 39;
+	return (vaddr & VADDRMASK) >> 39;
 }
 
 static uint64_t pageempty(uint64_t *entry){
