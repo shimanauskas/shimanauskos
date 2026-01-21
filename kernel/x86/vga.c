@@ -15,7 +15,7 @@ static uint16_t *vga = (uint16_t *)0xB8000;
 
 static void cursor(void){
 	unsigned int position = POSITION;
- 
+
 	outb(0x3D4, 0xF);
 	outb(0x3D5, (uint8_t)position);
 	outb(0x3D4, 0xE);
