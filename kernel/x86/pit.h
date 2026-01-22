@@ -1,1 +1,1 @@
-void pitsleep(const size_t ms);
+void pitsleep(const size_t us);
