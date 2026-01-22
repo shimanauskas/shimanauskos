@@ -10,7 +10,7 @@
 #define CMDPORT 0x43
 #define DATAPORT 0x40
 
-#define MODE 0 // 16-bit binary, interrupt on terminal count.
+#define MODE 0 // 16-bit binary mode, interrupt on terminal count.
 #define ACCESS (3 << 4) // Low-byte, high-byte.
 #define CHANNEL (0 << 6)
 
