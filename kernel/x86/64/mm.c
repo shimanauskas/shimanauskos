@@ -51,19 +51,21 @@ static uint64_t pml4index(uint64_t vaddr){
 	return (vaddr & VADDRMASK) >> 39;
 }
 
-static uint64_t pageempty(uint64_t *entry){
+static int pageempty(uint64_t *entry){
 	unsigned int n = PAGE / sizeof(*entry);
-	uint64_t present = 0;
 
 	entry = (uint64_t *)((int64_t)entry & -PAGE);
 
 	while(n){
-		present = present | (*entry & PRESENT);
+		if(*entry & PRESENT){
+			return 0;
+		}
+
 		entry++;
 		n--;
 	}
 
-	return !present;
+	return 1;
 }
 
 uint64_t allocframe(void){
