@@ -104,15 +104,15 @@ void freeframe(uint64_t frame){
 
 void initmm(void){
 	E820Entry *entry = (E820Entry *)E820START;
-	uint64_t frame, end;
+	uint64_t frame, limit;
 
 	while(entry->type){
 		if(entry->type == USABLE &&
 		(entry->acpi & E820ACPIMASK) == E820ACPIUSABLE){
 			frame = align(entry->start, PAGE);
-			end = (entry->start + entry->size) & (uint64_t)-PAGE;
+			limit = (entry->start + entry->size) & (uint64_t)-PAGE;
 
-			while(entry->start >= 0x100000 && frame < end){
+			while(entry->start >= 0x100000 && frame < limit){
 				freeframe(frame);
 				frame += PAGE;
 			}
