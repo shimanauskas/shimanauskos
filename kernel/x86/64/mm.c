@@ -107,7 +107,8 @@ void initmm(void){
 	uint64_t frame, end;
 
 	while(entry->type){
-		if(entry->type == USABLE && (entry->acpi & 3) == 1){
+		if(entry->type == USABLE &&
+		(entry->acpi & E820ACPIMASK) == E820ACPIUSABLE){
 			frame = align(entry->start, PAGE);
 			end = (entry->start + entry->size) & (uint64_t)-PAGE;
 

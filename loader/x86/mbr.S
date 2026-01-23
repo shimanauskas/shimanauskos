@@ -88,7 +88,7 @@ a20waitin:
 	movl $0xE820, %eax
 	movl $E820ENTRYSIZE, %ecx # Requested entry size.
 	movl $0x534D4150, %edx # Big-endian "SMAP".
-	movl $1, 20(%di) # Ensure valid ACPI field in case we get 20 bytes.
+	movl $E820ACPIUSABLE, 20(%di) # In case we get a 20 byte entry.
 	int $0x15
 
 	jc 0f
