@@ -20,7 +20,7 @@ _start:
 
 . = 11
 
-.skip 79 # Space for full DOS 7.1 Extended BIOS Parameter Block for FAT32.
+.skip 79 # Space for a full DOS 7.1 Extended BIOS Parameter Block for FAT32.
 
 boot:
 	xorw %ax, %ax
