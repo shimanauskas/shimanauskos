@@ -112,8 +112,11 @@ void initmm(void){
 			frame = align(entry->start, PAGE);
 			limit = (entry->start + entry->size) & (uint64_t)-PAGE;
 
-			while(entry->start >= 0x100000 && frame < limit){
-				freeframe(frame);
+			while(frame < limit){
+				if(frame >= 0x100000){
+					freeframe(frame);
+				}
+
 				frame += PAGE;
 			}
 		}
