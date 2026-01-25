@@ -1,5 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
+#include <unistd.h>
 
 #include <E820.h>
 #include <align.h>
@@ -175,19 +176,32 @@ void *mapkbreak(uint64_t frame, uint64_t flags){
 		panic("Out of kernel address space");
 	}
 
-	mappage(kbreak, frame, flags);
+	mappage(align(kbreak, PAGE), frame, flags);
 	kbreak += PAGE;
 
 	return (void *)ret;
 }
 
-void *bumpkbreak(size_t size){
-	size_t n = align(size, PAGE) / PAGE, ret = kbreak;
+uint64_t unmapkbreak(void){
+	uint64_t frame = unmappage(align(kbreak, PAGE) - PAGE);
 
-	while(n){
+	kbreak -= PAGE;
+
+	return frame;
+}
+
+void *bumpkbreak(ssize_t size){
+	uint64_t newkbreak = kbreak + (uint64_t)size, ret = kbreak;
+
+	while(newkbreak > align(kbreak, PAGE)){
 		mapkbreak(allocframe(), PRESENT | RW);
-		n--;
 	}
+
+	while(align(newkbreak, PAGE) < kbreak){
+		freeframe(unmapkbreak());
+	}
+
+	kbreak = newkbreak;
 
 	return (void *)ret;
 }

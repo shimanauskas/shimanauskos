@@ -1,5 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
+#include <unistd.h>
 
 #include <asm.h>
 #include <cpu.h>
