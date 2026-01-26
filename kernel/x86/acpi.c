@@ -97,12 +97,12 @@ static void *mapsdt(const uint64_t paddr){
 	SDTHeader *vsdt = (SDTHeader *)(vaddr + (size_t)(paddr & (PAGE - 1)));
 	uint64_t frame = paddr & (uint64_t)-PAGE;
 
-	while((size_t)vsdt + sizeof(SDTHeader) > (size_t)bumpkbreak(0)){
+	while((size_t)bumpkbreak(0) < (size_t)vsdt + sizeof(SDTHeader)){
 		mapkbreak(frame, PRESENT);
 		frame += PAGE;
 	}
 
-	while((size_t)vsdt + vsdt->size > (size_t)bumpkbreak(0)){
+	while((size_t)bumpkbreak(0) < (size_t)vsdt + vsdt->size){
 		mapkbreak(frame, PRESENT);
 		frame += PAGE;
 	}
