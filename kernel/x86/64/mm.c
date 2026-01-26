@@ -223,7 +223,7 @@ void stresstestmm(void){
 	uint64_t addr = 0x200000;
 
 	while((uint64_t)framestack < 0xFFFFFFFF80000000){
-		memset(mappage(addr, allocframe(), PRESENT | RW), 0, PAGE);
+		mappage(addr, allocframe(), PRESENT);
 		addr += PAGE;
 	}
 
