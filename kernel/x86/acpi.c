@@ -3,6 +3,7 @@
 #include <unistd.h>
 
 #include <acpi.h>
+#include <align.h>
 #include <checksum.h>
 #include <lapic.h>
 #include <mm.h>
@@ -62,7 +63,6 @@ typedef struct {
 	uint64_t addroverride;
 } MADTEntry5;
 
-extern size_t kbreak;
 extern uint64_t plapic;
 
 static void *findrsdp(size_t addr, const size_t end){
@@ -93,15 +93,16 @@ static void *findrsdp(size_t addr, const size_t end){
 }
 
 static void *mapsdt(const uint64_t paddr){
-	SDTHeader *vsdt = (SDTHeader *)(kbreak + (size_t)(paddr & (PAGE - 1)));
+	size_t vaddr = align((size_t)bumpkbreak(0), PAGE);
+	SDTHeader *vsdt = (SDTHeader *)(vaddr + (size_t)(paddr & (PAGE - 1)));
 	uint64_t frame = paddr & (uint64_t)-PAGE;
 
-	while((size_t)vsdt + sizeof(SDTHeader) > kbreak){
+	while((size_t)vsdt + sizeof(SDTHeader) > (size_t)bumpkbreak(0)){
 		mapkbreak(frame, PRESENT);
 		frame += PAGE;
 	}
 
-	while((size_t)vsdt + vsdt->size > kbreak){
+	while((size_t)vsdt + vsdt->size > (size_t)bumpkbreak(0)){
 		mapkbreak(frame, PRESENT);
 		frame += PAGE;
 	}
@@ -202,7 +203,7 @@ void parseacpi(void){
 	RSDP *rsdp;
 	XSDP *xsdp;
 	size_t ebda = (size_t) *(uint16_t *)0x40E << 4;
-	size_t oldkbreak = kbreak;
+	size_t oldkbreak = align((size_t)bumpkbreak(0), PAGE);
 
 	if(!(rsdp = findrsdp(ebda, ebda + 1024))){
 		rsdp = findrsdp(0xE0000, 0x100000);
@@ -219,8 +220,7 @@ void parseacpi(void){
 		handlexsdt(mapsdt(xsdp->xsdt));
 	}
 
-	while(oldkbreak < kbreak){
-		kbreak -= PAGE;
-		unmappage(kbreak);
+	while(oldkbreak < (size_t)bumpkbreak(0)){
+		unmapkbreak();
 	}
 }
