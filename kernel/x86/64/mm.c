@@ -183,11 +183,7 @@ void *mapkbreak(uint64_t frame, uint64_t flags){
 }
 
 uint64_t unmapkbreak(void){
-	uint64_t frame = unmappage(kbreak - PAGE);
-
-	kbreak -= PAGE;
-
-	return frame;
+	return unmappage(kbreak -= PAGE);
 }
 
 void *bumpkbreak(ssize_t size){
