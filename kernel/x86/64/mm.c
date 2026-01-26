@@ -108,17 +108,19 @@ void initmm(void){
 	uint64_t frame, limit;
 
 	while(entry->type){
-		if(entry->type == USABLE &&
-		(entry->acpi & E820ACPIMASK) == E820ACPIUSABLE){
-			frame = align(entry->start, PAGE);
-			limit = (entry->start + entry->size) & (uint64_t)-PAGE;
+		if(entry->type == USABLE){
+			if((entry->acpi & E820ACPIMASK) == E820ACPIUSABLE){
+				frame = align(entry->start, PAGE);
+				limit = entry->start + entry->size;
+				limit &= (uint64_t)-PAGE;
 
-			while(frame < limit){
-				if(frame >= 0x100000){
-					freeframe(frame);
+				while(frame < limit){
+					if(frame >= 0x100000){
+						freeframe(frame);
+					}
+
+					frame += PAGE;
 				}
-
-				frame += PAGE;
 			}
 		}
 
