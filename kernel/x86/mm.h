@@ -7,4 +7,4 @@ void *mapkbreak(uint64_t frame, uint64_t flags);
 uint64_t unmapkbreak(void);
 void *bumpkbreak(ssize_t size);
 void printE820(void);
-void stresstestmm(void);
+void testmm(void);

@@ -52,7 +52,7 @@ static uint64_t pml4index(uint64_t vaddr){
 	return (vaddr & VADDRMASK) >> 39;
 }
 
-static int pageempty(uint64_t *entry){
+static int tableempty(uint64_t *entry){
 	unsigned int n = PAGE / sizeof(*entry);
 
 	entry = (uint64_t *)((int64_t)entry & -PAGE);
@@ -105,16 +105,16 @@ void freeframe(uint64_t frame){
 
 void initmm(void){
 	E820Entry *entry = (E820Entry *)E820START;
-	uint64_t frame, limit;
+	uint64_t frame, entryend;
 
 	while(entry->type){
 		if(entry->type == USABLE){
 			if((entry->acpi & E820ACPIMASK) == E820ACPIUSABLE){
 				frame = align(entry->start, PAGE);
-				limit = entry->start + entry->size;
-				limit &= (uint64_t)-PAGE;
+				entryend = entry->start + entry->size;
+				entryend &= (uint64_t)-PAGE;
 
-				while(frame < limit){
+				while(frame < entryend){
 					if(frame >= 0x100000){
 						freeframe(frame);
 					}
@@ -151,15 +151,15 @@ uint64_t unmappage(uint64_t vaddr){
 
 	pml1[pml1index(vaddr)] = 0;
 
-	if(pageempty(&pml1[pml1index(vaddr)])){
+	if(tableempty(&pml1[pml1index(vaddr)])){
 		freeframe(pml2[pml2index(vaddr)]);
 		pml2[pml2index(vaddr)] = 0;
 
-		if(pageempty(&pml2[pml2index(vaddr)])){
+		if(tableempty(&pml2[pml2index(vaddr)])){
 			freeframe(pml3[pml3index(vaddr)]);
 			pml3[pml3index(vaddr)] = 0;
 
-			if(pageempty(&pml3[pml3index(vaddr)])){
+			if(tableempty(&pml3[pml3index(vaddr)])){
 				freeframe(pml4[pml4index(vaddr)]);
 				pml4[pml4index(vaddr)] = 0;
 			}
@@ -219,7 +219,7 @@ void printE820(void){
 	interruptson();
 }
 
-void stresstestmm(void){
+void testmm(void){
 	uint64_t addr = 0x200000;
 
 	while((uint64_t)framestack < 0xFFFFFFFF80000000){
