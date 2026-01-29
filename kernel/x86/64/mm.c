@@ -174,7 +174,7 @@ uint64_t unmappage(uint64_t vaddr){
 void *mapkbreak(uint64_t frame, uint64_t flags){
 	uint64_t ret = kbreak;
 
-	if((int64_t)kbreak >= 0){
+	if(align(kbreak, PAGE) == 0){
 		panic("Out of kernel address space");
 	}
 
@@ -191,11 +191,11 @@ uint64_t unmapkbreak(void){
 void *bumpkbreak(ssize_t size){
 	uint64_t newkbreak = kbreak + (uint64_t)size, ret = kbreak;
 
-	while(newkbreak > align(kbreak, PAGE)){
+	while((ssize_t)newkbreak > (ssize_t)align(kbreak, PAGE)){
 		mapkbreak(allocframe(), PRESENT | RW);
 	}
 
-	while(align(newkbreak, PAGE) < kbreak){
+	while(align(newkbreak, PAGE) < kbreak - PAGE){
 		freeframe(unmapkbreak());
 	}
 
