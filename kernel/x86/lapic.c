@@ -71,7 +71,7 @@ void initcores(void){
 	unsigned int i = 0, n;
 	uint32_t selectap;
 
-	bumpkbreak(PAGE * (size_t)lapics);
+	bumpkbreak(PAGE * (ssize_t)lapics);
 
 	while(i < lapics){
 		if(lapicids[i] != coreid()){
