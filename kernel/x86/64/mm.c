@@ -185,18 +185,31 @@ void *mapkbreak(uint64_t frame, uint64_t flags){
 }
 
 uint64_t unmapkbreak(void){
-	return unmappage(kbreak -= PAGE);
+	kbreak -= PAGE;
+
+	return unmappage(align(kbreak, PAGE));
 }
 
 void *bumpkbreak(ssize_t size){
+	size_t n;
 	uint64_t newkbreak = kbreak + (uint64_t)size, ret = kbreak;
 
-	while((ssize_t)newkbreak > (ssize_t)align(kbreak, PAGE)){
-		mapkbreak(allocframe(), PRESENT | RW);
+	if(size > 0){
+		n = (align(newkbreak, PAGE) - align(kbreak, PAGE)) / PAGE;
+
+		while(n){
+			mapkbreak(allocframe(), PRESENT | RW);
+			n--;
+		}
 	}
 
-	while(align(newkbreak, PAGE) < kbreak - PAGE){
-		freeframe(unmapkbreak());
+	if(size < 0){
+		n = (align(kbreak, PAGE) - align(newkbreak, PAGE)) / PAGE;
+
+		while(n){
+			freeframe(unmapkbreak());
+			n--;
+		}
 	}
 
 	kbreak = newkbreak;
