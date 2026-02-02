@@ -55,7 +55,7 @@ static uint64_t pml4index(uint64_t vaddr){
 static int tableempty(uint64_t *entry){
 	unsigned int n = PAGE / sizeof(*entry);
 
-	entry = (uint64_t *)((int64_t)entry & -PAGE);
+	entry = (uint64_t *)((uint64_t)entry & (uint64_t)~PAGEMASK);
 
 	while(n){
 		if(*entry & PRESENT){
@@ -92,7 +92,7 @@ uint64_t allocframe(void){
 }
 
 void freeframe(uint64_t frame){
-	frame &= PADDRMASK & -PAGE;
+	frame &= PADDRMASK & ~PAGEMASK;
 
 	if((uint64_t)framestack <= framestackpage){
 		framestackpage -= PAGE;
@@ -112,7 +112,7 @@ void initmm(void){
 			if((entry->acpi & E820ACPIMASK) == E820ACPIUSABLE){
 				frame = align(entry->start, PAGE);
 				entryend = entry->start + entry->size;
-				entryend &= (uint64_t)-PAGE;
+				entryend &= (uint64_t)~PAGEMASK;
 
 				while(frame < entryend){
 					if(frame >= 0x100000){
