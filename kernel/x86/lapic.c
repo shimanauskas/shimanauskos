@@ -16,13 +16,13 @@
 #define SPURIOUS (0xF0 / 4)
 #define CMDLO (0x300 / 4)
 #define CMDHI (0x310 / 4)
-#define TIMER (0x320 / 4)
-#define INITCOUNT (0x380 / 4)
-#define CURRCOUNT (0x390 / 4)
-#define DIVCONF (0x3E0 / 4)
+#define LVTTIMER (0x320 / 4)
+#define TIMERINITCOUNT (0x380 / 4)
+#define TIMERCURRCOUNT (0x390 / 4)
+#define TIMERDIVCONF (0x3E0 / 4)
 
 #define APICSWENABLE (1 << 8)
-#define DIVBY16 3
+#define TIMERDIVBY16 3
 
 #define INITIPI (5 << 8)
 #define STARTUPIPI (6 << 8)
@@ -50,8 +50,8 @@ void registerlapicid(uint8_t lapicid){
 
 void initlapic(void){
 	lapic[SPURIOUS] = 0x3F | APICSWENABLE;
-	lapic[DIVCONF] = DIVBY16;
-	lapic[TIMER] = 0x30; // Set interrupt vector, one-shot mode.
+	lapic[TIMERDIVCONF] = TIMERDIVBY16;
+	lapic[LVTTIMER] = 0x30; // One-shot mode.
 }
 
 void initbsplapic(void){
@@ -61,10 +61,10 @@ void initbsplapic(void){
 
 	lapic = mapkbreak(plapic, PRESENT | RW | PWT | PCD);
 	initlapic();
-	lapic[INITCOUNT] = 0xFFFFFFFF;
+	lapic[TIMERINITCOUNT] = 0xFFFFFFFF;
 	pitsleep(50000);
-	freq = (lapic[INITCOUNT] - lapic[CURRCOUNT]) * 20;
-	lapic[INITCOUNT] = 0;
+	freq = (lapic[TIMERINITCOUNT] - lapic[TIMERCURRCOUNT]) * 20;
+	lapic[TIMERINITCOUNT] = 0;
 }
 
 void initcores(void){
@@ -108,7 +108,7 @@ void isrlapicdefault(void){
 
 void lapicsleep(size_t us){
 	ticks[coreid()] = 1;
-	lapic[INITCOUNT] = (uint32_t)(freq * us / 1000000);
+	lapic[TIMERINITCOUNT] = (uint32_t)(freq * us / 1000000);
 
 	while(ticks[coreid()]){
 		spinhint();
