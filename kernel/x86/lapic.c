@@ -29,11 +29,10 @@
 #define DELIVERYPENDING (1 << 12)
 
 static volatile uint32_t *lapic;
-static uint64_t freq;
+static uint64_t plapic, freq;
 static unsigned int lapics;
 static char ticks[256];
 
-uint64_t plapic;
 uint8_t lapicids[256];
 char waitforbsp = 1;
 
@@ -41,6 +40,10 @@ static void waitfordelivery(void){
 	while(lapic[CMDLO] & DELIVERYPENDING){
 		spinhint();
 	}
+}
+
+void setplapic(uint64_t frame){
+	plapic = frame;
 }
 
 void registerlapicid(uint8_t lapicid){

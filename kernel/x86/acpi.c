@@ -63,8 +63,6 @@ typedef struct {
 	uint64_t addroverride;
 } MADTEntry5;
 
-extern uint64_t plapic;
-
 static void *findrsdp(size_t addr, const size_t end){
 	RSDP *rsdp;
 	XSDP *xsdp;
@@ -126,7 +124,7 @@ static void handlemadt(const SDTHeader *sdt){
 	}
 
 	addr = (size_t)madtheader + sizeof(MADTHeader);
-	plapic = madtheader->addr;
+	setplapic(madtheader->addr);
 
 	while(addr < (size_t)sdt + sdt->size){
 		madtentry = (MADTEntry *)addr;
@@ -147,7 +145,7 @@ static void handlemadt(const SDTHeader *sdt){
 			break;
 		case 5:
 			madtentry5 = (MADTEntry5 *)madtentry;
-			plapic = madtentry5->addroverride;
+			setplapic(madtentry5->addroverride);
 		}
 
 		addr += madtentry->size;

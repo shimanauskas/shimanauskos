@@ -1,3 +1,4 @@
+void setplapic(uint64_t frame);
 void registerlapicid(uint8_t lapicid);
 void initlapic(void);
 void initbsplapic(void);
