@@ -23,6 +23,7 @@
 
 #define APICSWENABLE (1 << 8)
 #define TIMERDIVBY16 3
+#define TIMERMODEONESHOT (0 << 17)
 
 #define INITIPI (5 << 8)
 #define STARTUPIPI (6 << 8)
@@ -54,7 +55,7 @@ void registerlapicid(uint8_t lapicid){
 void initlapic(void){
 	lapic[SPURIOUS] = 0x3F | APICSWENABLE;
 	lapic[TIMERDIVCONF] = TIMERDIVBY16;
-	lapic[LVTTIMER] = 0x30; // One-shot mode.
+	lapic[LVTTIMER] = 0x30 | TIMERMODEONESHOT;
 }
 
 void initbsplapic(void){
