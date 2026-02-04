@@ -4,7 +4,6 @@
 
 #include <acpi.h>
 #include <asm.h>
-#include <cpu.h>
 #include <kernel.h>
 #include <kprintf.h>
 #include <lapic.h>

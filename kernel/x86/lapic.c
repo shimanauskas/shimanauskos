@@ -3,7 +3,6 @@
 #include <unistd.h>
 
 #include <asm.h>
-#include <cpu.h>
 #include <isr.h>
 #include <kprintf.h>
 #include <lapic.h>
@@ -12,6 +11,7 @@
 #include <panic.h>
 #include <pit.h>
 
+#define ID (0x20 / 4)
 #define EOI (0xB0 / 4)
 #define SPURIOUS (0xF0 / 4)
 #define CMDLO (0x300 / 4)
@@ -68,6 +68,10 @@ void initbsplapic(void){
 	pitsleep(50000);
 	freq = (lapic[TIMERINITCOUNT] - lapic[TIMERCURRCOUNT]) * 20;
 	lapic[TIMERINITCOUNT] = 0;
+}
+
+uint8_t coreid(void){
+	return (uint8_t)(lapic[ID] >> 24);
 }
 
 void initcores(void){
