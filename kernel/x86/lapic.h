@@ -8,3 +8,4 @@ void isrlapictimer(void);
 void isrlapicdefault(void);
 void lapicsleep(size_t us);
 void listlapics(void);
+void waitforbsp(void);

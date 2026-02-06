@@ -33,10 +33,9 @@
 static volatile uint32_t *lapic;
 static uint64_t plapic, freq;
 static unsigned int lapics;
-static char ticks[256];
+static char ticks[256], bspdone;
 
 uint8_t lapicids[256];
-char waitforbsp = 1;
 
 static void waitfordelivery(void){
 	while(lapic[CMDLO] & DELIVERYPENDING){
@@ -103,7 +102,7 @@ void initcores(void){
 		i++;
 	}
 
-	waitforbsp = 0;
+	bspdone = 1;
 }
 
 void isrlapictimer(void){
@@ -137,4 +136,10 @@ void listlapics(void){
 
 	kprintf("\n");
 	interruptson();
+}
+
+void waitforbsp(void){
+	while(!bspdone){
+		spinhint();
+	}
 }
