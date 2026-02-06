@@ -21,13 +21,14 @@
 #define TIMERCURRCOUNT (0x390 / 4)
 #define TIMERDIVCONF (0x3E0 / 4)
 
+#define DELIVERYPENDING (1 << 12)
+
 #define APICSWENABLE (1 << 8)
 #define TIMERDIVBY16 3
 #define TIMERMODEONESHOT (0 << 17)
 
 #define INITIPI (5 << 8)
 #define STARTUPIPI (6 << 8)
-#define DELIVERYPENDING (1 << 12)
 
 static volatile uint32_t *lapic;
 static uint64_t plapic, freq;
