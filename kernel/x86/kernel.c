@@ -35,7 +35,7 @@ void core(void){
 
 	while(1){
 		interruptsoff();
-		kprintf("%u\n", coreid());
+		kprintf("%u\n", lapicid());
 		interruptson();
 		lapicsleep(1000000);
 	}

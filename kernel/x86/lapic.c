@@ -71,7 +71,7 @@ void initbsplapic(void){
 	lapic[TIMERINITCOUNT] = 0;
 }
 
-uint8_t coreid(void){
+uint8_t lapicid(void){
 	return (uint8_t)(lapic[ID] >> 24);
 }
 
@@ -82,7 +82,7 @@ void initcores(void){
 	bumpkbreak(PAGE * (ssize_t)lapics);
 
 	while(i < lapics){
-		if(lapicids[i] != coreid()){
+		if(lapicids[i] != lapicid()){
 			selectap = (uint32_t)lapicids[i] << 24;
 			lapic[CMDHI] = selectap;
 			lapic[CMDLO] = INITIPI;
@@ -106,7 +106,7 @@ void initcores(void){
 }
 
 void isrlapictimer(void){
-	ticks[coreid()] = 0;
+	ticks[lapicid()] = 0;
 	lapic[EOI] = 0;
 }
 
@@ -115,10 +115,10 @@ void isrlapicdefault(void){
 }
 
 void lapicsleep(size_t us){
-	ticks[coreid()] = 1;
+	ticks[lapicid()] = 1;
 	lapic[TIMERINITCOUNT] = (uint32_t)(freq * us / 1000000);
 
-	while(ticks[coreid()]){
+	while(ticks[lapicid()]){
 		spinhint();
 	}
 }
