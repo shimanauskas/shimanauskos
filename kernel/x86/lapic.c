@@ -33,7 +33,7 @@
 static volatile uint32_t *lapic;
 static uint64_t plapic, freq;
 static unsigned int lapics;
-static char ticks[256], bspdone;
+static char ticks[256], apgoahead[256], apready, bspdone;
 
 uint8_t lapicids[256];
 
@@ -41,6 +41,11 @@ static void waitfordelivery(void){
 	while(lapic[CMDLO] & DELIVERYPENDING){
 		spinhint();
 	}
+}
+
+static void settimer(size_t us){
+	ticks[lapicid()] = 1;
+	lapic[TIMERINITCOUNT] = (uint32_t)(freq * us / 1000000);
 }
 
 void setplapic(uint64_t frame){
@@ -76,33 +81,60 @@ uint8_t lapicid(void){
 }
 
 void initcores(void){
-	unsigned int i = 0, n;
+	unsigned int i = 0;
 	uint32_t selectap;
 
 	bumpkbreak(PAGE * (ssize_t)lapics);
 
 	while(i < lapics){
 		if(lapicids[i] != lapicid()){
+			apready = 0;
 			selectap = (uint32_t)lapicids[i] << 24;
 			lapic[CMDHI] = selectap;
 			lapic[CMDLO] = INITIPI;
 			waitfordelivery();
 			lapicsleep(10000);
-			n = 2;
 
-			while(n){
+			lapic[CMDHI] = selectap;
+			lapic[CMDLO] = 8 | STARTUPIPI;
+			waitfordelivery();
+			settimer(1000);
+
+			while(ticks[lapicid()] && !apready){
+				spinhint();
+			}
+
+			lapic[TIMERINITCOUNT] = 0;
+
+			if(apready){
+				apgoahead[lapicids[i]] = 1;
+			}else{
 				lapic[CMDHI] = selectap;
 				lapic[CMDLO] = 8 | STARTUPIPI;
 				waitfordelivery();
-				lapicsleep(200);
-				n--;
+				settimer(200000);
+
+				while(ticks[lapicid()] && !apready){
+					spinhint();
+				}
+
+				lapic[TIMERINITCOUNT] = 0;
+
+				if(apready){
+					apgoahead[lapicids[i]] = 1;
+				}
 			}
 		}
 
 		i++;
 	}
 
+	apgoahead[lapicid()] = 1;
 	bspdone = 1;
+}
+
+void setapready(void){
+	apready = 1;
 }
 
 void isrlapictimer(void){
@@ -115,8 +147,7 @@ void isrlapicdefault(void){
 }
 
 void lapicsleep(size_t us){
-	ticks[lapicid()] = 1;
-	lapic[TIMERINITCOUNT] = (uint32_t)(freq * us / 1000000);
+	settimer(us);
 
 	while(ticks[lapicid()]){
 		spinhint();
@@ -136,6 +167,12 @@ void listlapics(void){
 
 	kprintf("\n");
 	interruptson();
+}
+
+void waitforapgoahead(void){
+	while(!apgoahead[lapicid()]){
+		spinhint();
+	}
 }
 
 void waitforbsp(void){

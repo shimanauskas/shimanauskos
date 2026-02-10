@@ -27,6 +27,8 @@ void kernel(void){
 }
 
 void core(void){
+	setapready();
+	waitforapgoahead();
 	waitforbsp();
 	initlapic();
 
