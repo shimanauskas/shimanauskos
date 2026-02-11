@@ -33,7 +33,7 @@
 static volatile uint32_t *lapic;
 static uint64_t plapic, freq;
 static unsigned int lapics;
-static char ticks[256], apgoahead[256], apready, bspdone;
+static char ticks[256], apready, bspdone;
 
 uint8_t lapicids[256];
 
@@ -107,7 +107,7 @@ void initcores(void){
 			lapic[TIMERINITCOUNT] = 0;
 
 			if(apready){
-				apgoahead[lapicids[i]] = 1;
+				ticks[lapicids[i]] = 1;
 			}else{
 				lapic[CMDHI] = selectap;
 				lapic[CMDLO] = 8 | STARTUPIPI;
@@ -121,7 +121,7 @@ void initcores(void){
 				lapic[TIMERINITCOUNT] = 0;
 
 				if(apready){
-					apgoahead[lapicids[i]] = 1;
+					ticks[lapicids[i]] = 1;
 				}
 			}
 		}
@@ -129,7 +129,7 @@ void initcores(void){
 		i++;
 	}
 
-	apgoahead[lapicid()] = 1;
+	ticks[lapicid()] = 1;
 	bspdone = 1;
 }
 
@@ -170,7 +170,7 @@ void listlapics(void){
 }
 
 void waitforapgoahead(void){
-	while(!apgoahead[lapicid()]){
+	while(!ticks[lapicid()]){
 		spinhint();
 	}
 }
