@@ -33,7 +33,7 @@
 static volatile uint32_t *lapic;
 static uint64_t plapic, freq;
 static unsigned int lapics;
-static char ticks[256], apready, bspdone;
+static char ticks[256], apready;
 
 uint8_t lapicids[256];
 
@@ -130,7 +130,6 @@ void initcores(void){
 	}
 
 	ticks[lapicid()] = 1;
-	bspdone = 1;
 }
 
 void setapready(void){
@@ -171,12 +170,6 @@ void listlapics(void){
 
 void waitforapgoahead(void){
 	while(!ticks[lapicid()]){
-		spinhint();
-	}
-}
-
-void waitforbsp(void){
-	while(!bspdone){
 		spinhint();
 	}
 }

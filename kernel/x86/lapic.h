@@ -10,4 +10,3 @@ void isrlapicdefault(void);
 void lapicsleep(size_t us);
 void listlapics(void);
 void waitforapgoahead(void);
-void waitforbsp(void);
