@@ -370,7 +370,7 @@ isr0x1F:
 isr0x20:
 	pushq %rax
 
-	movb $0, tick
+	movb $1, tick
 	movb $0x20, %al
 	outb %al, $0x20
 

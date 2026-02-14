@@ -44,7 +44,7 @@ static void waitfordelivery(void){
 }
 
 static void settimer(size_t us){
-	ticks[lapicid()] = 1;
+	ticks[lapicid()] = 0;
 	lapic[TIMERINITCOUNT] = (uint32_t)(freq * us / 1000000);
 }
 
@@ -100,7 +100,7 @@ void initcores(void){
 			waitfordelivery();
 			settimer(1000);
 
-			while(ticks[lapicid()] && !apready){
+			while(!ticks[lapicid()] && !apready){
 				spinhint();
 			}
 
@@ -114,7 +114,7 @@ void initcores(void){
 				waitfordelivery();
 				settimer(200000);
 
-				while(ticks[lapicid()] && !apready){
+				while(!ticks[lapicid()] && !apready){
 					spinhint();
 				}
 
@@ -137,7 +137,7 @@ void setapready(void){
 }
 
 void isrlapictimer(void){
-	ticks[lapicid()] = 0;
+	ticks[lapicid()] = 1;
 	lapic[EOI] = 0;
 }
 
@@ -148,7 +148,7 @@ void isrlapicdefault(void){
 void lapicsleep(size_t us){
 	settimer(us);
 
-	while(ticks[lapicid()]){
+	while(!ticks[lapicid()]){
 		spinhint();
 	}
 }
