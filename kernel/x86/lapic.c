@@ -33,9 +33,12 @@
 static volatile uint32_t *lapic;
 static uint64_t plapic, freq;
 static unsigned int lapics;
-static char ticks[256], apready;
+static uint8_t ticks[256], lapicids[256], apready, bspdone;
 
-uint8_t lapicids[256];
+static void allocstack(void){
+	bumpkbreak(PAGE);
+	*(size_t *)0x1000 = (size_t)bumpkbreak(0);
+}
 
 static void waitfordelivery(void){
 	while(lapic[CMDLO] & DELIVERYPENDING){
@@ -84,11 +87,10 @@ void initcores(void){
 	unsigned int i = 0;
 	uint32_t selectap;
 
-	bumpkbreak(PAGE * (ssize_t)lapics);
-
 	while(i < lapics){
 		if(lapicids[i] != lapicid()){
 			apready = 0;
+			allocstack();
 			selectap = (uint32_t)lapicids[i] << 24;
 			lapic[CMDHI] = selectap;
 			lapic[CMDLO] = INITIPI;
@@ -129,7 +131,9 @@ void initcores(void){
 		i++;
 	}
 
+	allocstack();
 	ticks[lapicid()] = 1;
+	bspdone = 1;
 }
 
 void setapready(void){
@@ -169,7 +173,7 @@ void listlapics(void){
 }
 
 void waitforapgoahead(void){
-	while(!ticks[lapicid()]){
+	while(!ticks[lapicid()] || !bspdone){
 		spinhint();
 	}
 }

@@ -126,30 +126,9 @@ _start:
 . = 0x80
 
 allcores:
-	movl $1, %eax
-	xorq %rbx, %rbx
-	cpuid
-	shrl $24, %ebx
-	movq $lapicids, %rsi
-
-0:
-	movb (%rsi), %al
-	cmpb %al, %bl
-
-	je 0f
-
-	incq %rsi
-
-	jmp 0b
-
-0:
-	subq $lapicids, %rsi
-	shlq $12, %rsi
-	movq kbreak, %rsp
-	subq %rsi, %rsp
+	movq 0x1000, %rsp
 
 	lidt idtr
-	sti
 
 	call core
 
