@@ -46,6 +46,12 @@ static void waitfordelivery(void){
 	}
 }
 
+static void sendstartupipi(uint32_t selectap){
+	lapic[CMDHI] = selectap;
+	lapic[CMDLO] = 8 | STARTUPIPI;
+	waitfordelivery();
+}
+
 static void settimer(size_t us){
 	ticks[lapicid()] = 0;
 	lapic[TIMERINITCOUNT] = (uint32_t)(freq * us / 1000000);
@@ -96,10 +102,7 @@ void initcores(void){
 			lapic[CMDLO] = INITIPI;
 			waitfordelivery();
 			lapicsleep(10000);
-
-			lapic[CMDHI] = selectap;
-			lapic[CMDLO] = 8 | STARTUPIPI;
-			waitfordelivery();
+			sendstartupipi(selectap);
 			settimer(1000);
 
 			while(!ticks[lapicid()] && !apready){
@@ -111,9 +114,7 @@ void initcores(void){
 			if(apready){
 				ticks[lapicids[i]] = 1;
 			}else{
-				lapic[CMDHI] = selectap;
-				lapic[CMDLO] = 8 | STARTUPIPI;
-				waitfordelivery();
+				sendstartupipi(selectap);
 				settimer(200000);
 
 				while(!ticks[lapicid()] && !apready){
