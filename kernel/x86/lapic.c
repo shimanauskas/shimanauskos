@@ -137,10 +137,6 @@ void initcores(void){
 	bspdone = 1;
 }
 
-void setapready(void){
-	apready = 1;
-}
-
 void isrlapictimer(void){
 	ticks[lapicid()] = 1;
 	lapic[EOI] = 0;
@@ -171,6 +167,10 @@ void listlapics(void){
 
 	kprintf("\n");
 	interruptson();
+}
+
+void setapready(void){
+	apready = 1;
 }
 
 void waitforapgoahead(void){
