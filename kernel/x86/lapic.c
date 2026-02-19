@@ -137,13 +137,13 @@ void initcores(void){
 	bspdone = 1;
 }
 
-void isrlapictimer(void){
-	ticks[lapicid()] = 1;
+void lapicack(void){
 	lapic[EOI] = 0;
 }
 
-void isrlapicdefault(void){
-	lapic[EOI] = 0;
+void isrlapictimer(void){
+	ticks[lapicid()] = 1;
+	lapicack();
 }
 
 void lapicsleep(size_t us){

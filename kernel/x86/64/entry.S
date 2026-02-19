@@ -449,7 +449,7 @@ isr0x30:
 isr0x3F:
 	PUSHALL
 
-	call isrlapicdefault
+	call lapicack
 
 	POPALL
 
