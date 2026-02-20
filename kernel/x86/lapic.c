@@ -31,7 +31,7 @@
 #define STARTUPIPI (6 << 8)
 
 static volatile uint32_t *lapic;
-static uint64_t plapic, freq;
+static uint64_t lapicframe, freq;
 static unsigned int lapics;
 static uint8_t ticks[256], lapicids[256], apready, bspdone;
 
@@ -57,8 +57,8 @@ static void settimer(size_t us){
 	lapic[TIMERINITCOUNT] = (uint32_t)(freq * us / 1000000);
 }
 
-void setplapic(uint64_t frame){
-	plapic = frame;
+void setlapicframe(uint64_t frame){
+	lapicframe = frame;
 }
 
 void registerlapicid(uint8_t lapicid){
@@ -77,7 +77,7 @@ void initbsplapic(void){
 		panic("No local APICs present");
 	}
 
-	lapic = mapkbreak(plapic, PRESENT | RW | PWT | PCD);
+	lapic = mapkbreak(lapicframe, PRESENT | RW | PWT | PCD);
 	initlapic();
 	lapic[TIMERINITCOUNT] = 0xFFFFFFFF;
 	pitsleep(50000);

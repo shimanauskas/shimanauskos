@@ -124,7 +124,7 @@ static void handlemadt(const SDTHeader *sdt){
 	}
 
 	addr = (size_t)madtheader + sizeof(MADTHeader);
-	setplapic(madtheader->addr);
+	setlapicframe(madtheader->addr);
 
 	while(addr < (size_t)sdt + sdt->size){
 		madtentry = (MADTEntry *)addr;
@@ -145,7 +145,7 @@ static void handlemadt(const SDTHeader *sdt){
 			break;
 		case 5:
 			madtentry5 = (MADTEntry5 *)madtentry;
-			setplapic(madtentry5->addroverride);
+			setlapicframe(madtentry5->addroverride);
 		}
 
 		addr += madtentry->size;
