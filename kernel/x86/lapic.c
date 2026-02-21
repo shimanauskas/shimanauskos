@@ -3,7 +3,6 @@
 #include <unistd.h>
 
 #include <asm.h>
-#include <isr.h>
 #include <kprintf.h>
 #include <lapic.h>
 #include <mm.h>
