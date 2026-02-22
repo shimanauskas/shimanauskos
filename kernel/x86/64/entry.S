@@ -126,7 +126,7 @@ _start:
 . = 0x80
 
 allcores:
-	movq 0x1000, %rsp
+	movq apstack, %rsp
 
 	lidt idtr
 

@@ -34,9 +34,11 @@ static uint64_t lapicframe, freq;
 static unsigned int lapics;
 static uint8_t ticks[256], lapicids[256], apready, bspdone;
 
+size_t *apstack;
+
 static void allocstack(void){
 	bumpkbreak(PAGE);
-	*(size_t *)0x1000 = (size_t)bumpkbreak(0);
+	apstack = bumpkbreak(0);
 }
 
 static void waitfordelivery(void){
