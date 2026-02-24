@@ -98,6 +98,23 @@ uint8_t lapicid(void){
 	return (uint8_t)(lapic[ID] >> 24);
 }
 
+void lapicack(void){
+	lapic[EOI] = 0;
+}
+
+void isrlapictimer(void){
+	ticks[lapicid()] = 1;
+	lapicack();
+}
+
+void lapicsleep(size_t us){
+	settimer(us);
+
+	while(!ticks[lapicid()]){
+		spinhint();
+	}
+}
+
 void initcores(void){
 	unsigned int i = 0;
 	uint32_t selectap;
@@ -134,23 +151,6 @@ void initcores(void){
 	allocstack();
 	ticks[lapicid()] = 1;
 	bspdone = 1;
-}
-
-void lapicack(void){
-	lapic[EOI] = 0;
-}
-
-void isrlapictimer(void){
-	ticks[lapicid()] = 1;
-	lapicack();
-}
-
-void lapicsleep(size_t us){
-	settimer(us);
-
-	while(!ticks[lapicid()]){
-		spinhint();
-	}
 }
 
 void listlapics(void){
