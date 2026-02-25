@@ -124,10 +124,12 @@ void initcores(void){
 			apready = 0;
 			allocstack();
 			selectap = (uint32_t)lapicids[i] << 24;
+
 			lapic[CMDHI] = selectap;
 			lapic[CMDLO] = INITIPI;
 			waitfordelivery();
 			lapicsleep(10000);
+
 			sendstartupipi(selectap);
 			settimer(1000);
 			waitforap();
