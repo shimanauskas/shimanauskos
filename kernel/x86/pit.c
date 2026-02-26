@@ -14,7 +14,11 @@
 #define ACCESS (3 << 4) // Low-byte, high-byte.
 #define CHANNEL (0 << 6)
 
-char tick;
+static char tick;
+
+void isrpit(void){
+	tick = 1;
+}
 
 void pitsleep(const size_t us){
 	uint64_t count = (uint64_t)FREQ * us / 1000000;
