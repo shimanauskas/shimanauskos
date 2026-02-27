@@ -56,21 +56,3 @@ void vgaputchar(char c){
 
 	cursor();
 }
-
-void vgaprints(const char *str){
-	while(*str){
-		vgaputchar(*str);
-		str++;
-	}
-}
-
-void vgaprintu(size_t val, size_t radix){
-	char digits[] = "0123456789ABCDEF";
-	size_t quotient = val / radix;
-
-	if(quotient){
-		vgaprintu(quotient, radix);
-	}
-
-	vgaputchar(digits[val % radix]);
-}

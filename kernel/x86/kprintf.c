@@ -8,6 +8,24 @@
 
 static size_t lock;
 
+static void kprints(const char *str){
+	while(*str){
+		vgaputchar(*str);
+		str++;
+	}
+}
+
+static void kprintu(size_t val, size_t radix){
+	char digits[] = "0123456789ABCDEF";
+	size_t quotient = val / radix;
+
+	if(quotient){
+		kprintu(quotient, radix);
+	}
+
+	vgaputchar(digits[val % radix]);
+}
+
 void kprintf(const char *fmt, ...){
 	va_list args;
 
@@ -20,14 +38,14 @@ void kprintf(const char *fmt, ...){
 
 			switch(*fmt){
 			case 's':
-				vgaprints(va_arg(args, char *));
+				kprints(va_arg(args, char *));
 				break;
 			case 'u':
-				vgaprintu(va_arg(args, size_t), 10);
+				kprintu(va_arg(args, size_t), 10);
 				break;
 			case 'X':
-				vgaprints("0x");
-				vgaprintu(va_arg(args, size_t), 16);
+				kprints("0x");
+				kprintu(va_arg(args, size_t), 16);
 			}
 		}else{
 			vgaputchar(*fmt);
