@@ -2,6 +2,7 @@
 #include <stdint.h>
 
 #include <asm.h>
+#include <panic.h>
 #include <pit.h>
 #include <portio.h>
 
@@ -22,6 +23,10 @@ void isrpit(void){
 
 void pitsleep(const size_t us){
 	uint64_t count = (uint64_t)FREQ * us / 1000000;
+
+	if(count & 0xFFFFFFFFFFFF0000){
+		panic("PIT sleep duration too long");
+	}
 
 	tick = 0;
 	outb(CMDPORT, MODE | ACCESS | CHANNEL);
