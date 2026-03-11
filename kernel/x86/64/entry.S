@@ -82,6 +82,13 @@ isr\n:
 .code64
 
 _start:
+	jmp start
+
+. = 8
+
+	jmp allcores
+
+start:
 	movb $0x11, %al
 	outb %al, $0x20
 	outb %al, $0x80
@@ -120,10 +127,6 @@ _start:
 	call kernel
 
 	cli
-
-	jmp allcores
-
-. = 0x80
 
 allcores:
 	movq apstack, %rsp
