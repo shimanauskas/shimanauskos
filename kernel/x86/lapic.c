@@ -47,6 +47,12 @@ static void waitfordelivery(void){
 	}
 }
 
+static void sendinitipi(uint8_t lapicid){
+	lapic[CMDHI] = (uint32_t)lapicid << 24;
+	lapic[CMDLO] = INITIPI;
+	waitfordelivery();
+}
+
 static void sendstartupipi(uint8_t lapicid){
 	lapic[CMDHI] = (uint32_t)lapicid << 24;
 	lapic[CMDLO] = 8 | STARTUPIPI;
@@ -123,9 +129,7 @@ void initcores(void){
 			apready = 0;
 			allocstack();
 
-			lapic[CMDHI] = lapicids[i] << 24;
-			lapic[CMDLO] = INITIPI;
-			waitfordelivery();
+			sendinitipi(lapicids[i]);
 			lapicsleep(10000);
 
 			sendstartupipi(lapicids[i]);
