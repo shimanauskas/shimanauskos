@@ -64,7 +64,9 @@ static void settimer(size_t us){
 	lapic[TIMERINITCOUNT] = (uint32_t)(freq * us / 1000000);
 }
 
-static void waitforap(void){
+static void waitforap(size_t us){
+	settimer(us);
+
 	while(!ticks[lapicid()] && !apready){
 		spinhint();
 	}
@@ -133,15 +135,13 @@ void initcores(void){
 			lapicsleep(10000);
 
 			sendstartupipi(lapicids[i]);
-			settimer(1000);
-			waitforap();
+			waitforap(1000);
 
 			if(apready){
 				ticks[lapicids[i]] = 1;
 			}else{
 				sendstartupipi(lapicids[i]);
-				settimer(200000);
-				waitforap();
+				waitforap(200000);
 
 				if(apready){
 					ticks[lapicids[i]] = 1;
