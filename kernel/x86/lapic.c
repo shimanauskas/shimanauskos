@@ -102,6 +102,21 @@ void initbsplapic(void){
 	lapic[TIMERINITCOUNT] = 0;
 }
 
+void listlapics(void){
+	unsigned int i = 0;
+
+	interruptsoff();
+	kprintf("Local APIC IDs:");
+
+	while(i < lapics){
+		kprintf(" %u", lapicids[i]);
+		i++;
+	}
+
+	kprintf("\n");
+	interruptson();
+}
+
 uint8_t lapicid(void){
 	return (uint8_t)(lapic[ID] >> 24);
 }
@@ -155,21 +170,6 @@ void initcores(void){
 	allocstack();
 	ticks[lapicid()] = 1;
 	bspdone = 1;
-}
-
-void listlapics(void){
-	unsigned int i = 0;
-
-	interruptsoff();
-	kprintf("Local APIC IDs:");
-
-	while(i < lapics){
-		kprintf(" %u", lapicids[i]);
-		i++;
-	}
-
-	kprintf("\n");
-	interruptson();
 }
 
 void setapready(void){
