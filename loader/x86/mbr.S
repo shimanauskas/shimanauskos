@@ -34,10 +34,12 @@ boot:
 # Enable A20.
 
 	call a20waitout
+
 	movb $0xAD, %al
 	outb %al, $0x64
 
 	call a20waitout
+
 	movb $0xD0, %al
 	outb %al, $0x64
 
@@ -52,6 +54,7 @@ a20waitin:
 	pushw %ax
 
 	call a20waitout
+
 	movb $0xD1, %al
 	outb %al, $0x64
 
@@ -63,8 +66,11 @@ a20waitin:
 	outb %al, $0x60
 
 	call a20waitout
+
 	movb $0xAE, %al
 	outb %al, $0x64
+
+	call a20waitout
 
 # Load loader.
 
