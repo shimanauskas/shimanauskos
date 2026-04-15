@@ -2,7 +2,6 @@ void setlapicframe(uint64_t frame);
 void registerlapicid(uint8_t lapicid);
 void initlapic(void);
 void initbsplapic(void);
-void listlapics(void);
 uint8_t lapicid(void);
 void lapicack(void);
 void isrlapictimer(void);

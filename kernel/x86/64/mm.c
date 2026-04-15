@@ -216,32 +216,3 @@ void *bumpkbreak(ssize_t size){
 
 	return (void *)ret;
 }
-
-void printE820(void){
-	E820Entry *entry = (E820Entry *)E820START;
-
-	interruptsoff();
-	kprintf("E820 memory map:\n");
-
-	while(entry->type){
-		kprintf("%X %X %u %u\n",
-		entry->start, entry->size, entry->type, entry->acpi);
-		entry++;
-	}
-
-	interruptson();
-}
-
-void testmm(void){
-	uint64_t addr = 0x200000;
-
-	while((uint64_t)framestack < 0xFFFFFFFF80000000){
-		mappage(addr, allocframe(), PRESENT);
-		addr += PAGE;
-	}
-
-	while(addr > 0x200000){
-		addr -= PAGE;
-		freeframe(unmappage(addr));
-	}
-}

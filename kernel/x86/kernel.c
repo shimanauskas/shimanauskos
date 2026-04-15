@@ -18,11 +18,9 @@ void kernel(void){
 	memset(bss, 0, (size_t)(kernelend - bss));
 	vgaclear();
 	pitsleep(1); // Reset PIT.
-	printE820();
 	initmm();
 	parseacpi();
 	initbsplapic();
-	listlapics();
 	initcores();
 }
 
