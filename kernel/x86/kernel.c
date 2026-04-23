@@ -18,7 +18,7 @@ void kernel(void){
 	memset(bss, 0, (size_t)(kernelend - bss));
 	vgaclear();
 	kprintf("shimanauskOS\n");
-	pitsleep(1); // Reset PIT.
+	pitsleep(1); // Reset the PIT.
 	initmm();
 	parseacpi();
 	initbsplapic();
