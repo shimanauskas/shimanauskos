@@ -1,5 +1,13 @@
 #include <paging.h>
 
+.set PAE, (1 << 5) # Physical Address Extension.
+
+.set EFER, 0xC0000080
+.set LME, (1 << 8) # Long Mode Enable.
+
+.set PE, 1 # Protected Mode Enable.
+.set PG, (1 << 31) # Paging.
+
 .global _start
 
 .code16
@@ -81,18 +89,18 @@ _start:
 	xorw %ax, %ax
 	movw %ax, %ds
 
-	movl $0x20, %eax
+	movl $PAE, %eax
 	movl %eax, %cr4
 
 	movl $0x7F000, %eax
 	movl %eax, %cr3
 
-	movl $0xC0000080, %ecx
+	movl $EFER, %ecx
 	rdmsr
-	orl $0x100, %eax
+	orl $LME, %eax
 	wrmsr
 
-	movl $0x80000001, %eax
+	movl $PE | PG, %eax
 	movl %eax, %cr0
 
 	cli
@@ -170,18 +178,18 @@ msg:
 	cli
 	cld
 
-	movl $0x20, %eax
+	movl $PAE, %eax
 	movl %eax, %cr4
 
 	movl $0x7F000, %eax
 	movl %eax, %cr3
 
-	movl $0xC0000080, %ecx
+	movl $EFER, %ecx
 	rdmsr
-	orl $0x100, %eax
+	orl $LME, %eax
 	wrmsr
 
-	movl $0x80000001, %eax
+	movl $PE | PG, %eax
 	movl %eax, %cr0
 
 	lgdt gdtr
