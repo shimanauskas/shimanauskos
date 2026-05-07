@@ -7,6 +7,6 @@
 
 void panic(const char *str){
 	interruptsoff();
-	kprintf("Panic: %s\n", str);
+	kprintf("Panic: %s", str);
 	hang();
 }
