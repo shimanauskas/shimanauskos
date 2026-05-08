@@ -1,4 +1,5 @@
 #include <E820.h>
+#include <ps2.h>
 
 .set BOOTABLE, 0x80
 
@@ -35,40 +36,40 @@ boot:
 
 	call a20waitout
 
-	movb $0xAD, %al
-	outb %al, $0x64
+	movb $PS2KEYBOARDDISABLE, %al
+	outb %al, $PS2CMDPORT
 
 	call a20waitout
 
-	movb $0xD0, %al
-	outb %al, $0x64
+	movb $READPS2OUTPUTPORT, %al
+	outb %al, $PS2CMDPORT
 
 a20waitin:
-	inb $0x64, %al
-	testb $1, %al
+	inb $PS2STATUSPORT, %al
+	testb $PS2OUTPUTFULL, %al
 
 	jz a20waitin
 
-	inb $0x60, %al
+	inb $PS2DATAPORT, %al
 
 	pushw %ax
 
 	call a20waitout
 
-	movb $0xD1, %al
-	outb %al, $0x64
+	movb $WRITEPS2OUTPUTPORT, %al
+	outb %al, $PS2CMDPORT
 
 	call a20waitout
 
 	popw %ax
 
-	orb $2, %al
-	outb %al, $0x60
+	orb $A20ENABLE, %al
+	outb %al, $PS2DATAPORT
 
 	call a20waitout
 
-	movb $0xAE, %al
-	outb %al, $0x64
+	movb $PS2KEYBOARDENABLE, %al
+	outb %al, $PS2CMDPORT
 
 	call a20waitout
 
@@ -116,8 +117,8 @@ a20waitin:
 	jmp 0x7E00
 
 a20waitout:
-	inb $0x64, %al
-	testb $2, %al
+	inb $PS2STATUSPORT, %al
+	testb $PS2INPUTFULL, %al
 
 	jnz a20waitout
 

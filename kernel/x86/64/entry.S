@@ -1,3 +1,5 @@
+#include <ps2.h>
+
 .set INTERRUPT, 0xE
 .set TRAP, 0xF
 
@@ -363,7 +365,7 @@ isr0x20:
 isr0x21:
 	PUSHALL
 
-	inb $0x60, %al
+	inb $PS2DATAPORT, %al
 	movq $0x21, %rdi
 	call isrcommon
 	movb $0x20, %al
