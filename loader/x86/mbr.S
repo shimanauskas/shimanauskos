@@ -34,44 +34,44 @@ boot:
 
 # Enable A20.
 
-	call a20waitout
+	call flushps2input
 
-	movb $PS2KEYBOARDDISABLE, %al
+	movb $DISABLEPS2KEYBOARD, %al
 	outb %al, $PS2CMDPORT
 
-	call a20waitout
+	call flushps2input
 
 	movb $READPS2OUTPUTPORT, %al
 	outb %al, $PS2CMDPORT
 
-a20waitin:
+waitforps2output:
 	inb $PS2STATUSPORT, %al
 	testb $PS2OUTPUTFULL, %al
 
-	jz a20waitin
+	jz waitforps2output
 
 	inb $PS2DATAPORT, %al
 
 	pushw %ax
 
-	call a20waitout
+	call flushps2input
 
 	movb $WRITEPS2OUTPUTPORT, %al
 	outb %al, $PS2CMDPORT
 
-	call a20waitout
+	call flushps2input
 
 	popw %ax
 
-	orb $A20ENABLE, %al
+	orb $ENABLEA20, %al
 	outb %al, $PS2DATAPORT
 
-	call a20waitout
+	call flushps2input
 
-	movb $PS2KEYBOARDENABLE, %al
+	movb $ENABLEPS2KEYBOARD, %al
 	outb %al, $PS2CMDPORT
 
-	call a20waitout
+	call flushps2input
 
 # Load loader.
 
@@ -116,11 +116,11 @@ a20waitin:
 
 	jmp 0x7E00
 
-a20waitout:
+flushps2input:
 	inb $PS2STATUSPORT, %al
 	testb $PS2INPUTFULL, %al
 
-	jnz a20waitout
+	jnz flushps2input
 
 	ret
 
