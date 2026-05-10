@@ -44,11 +44,7 @@ boot:
 	movb $READPS2OUTPUTPORT, %al
 	outb %al, $PS2CMDPORT
 
-waitforps2output:
-	inb $PS2STATUSPORT, %al
-	testb $PS2OUTPUTFULL, %al
-
-	jz waitforps2output
+	call waitforps2output
 
 	inb $PS2DATAPORT, %al
 
@@ -121,6 +117,14 @@ flushps2input:
 	testb $PS2INPUTFULL, %al
 
 	jnz flushps2input
+
+	ret
+
+waitforps2output:
+	inb $PS2STATUSPORT, %al
+	testb $PS2OUTPUTFULL, %al
+
+	jz waitforps2output
 
 	ret
 
