@@ -55,9 +55,9 @@ boot:
 	movb $WRITEPS2OUTPUTPORT, %al
 	outb %al, $PS2CMDPORT
 
-	call flushps2input
-
 	popw %ax
+
+	call flushps2input
 
 	orb $ENABLEA20, %al
 	outb %al, $PS2DATAPORT
@@ -113,10 +113,15 @@ boot:
 	jmp 0x7E00
 
 flushps2input:
+	pushw %ax
+
+0:
 	inb $PS2STATUSPORT, %al
 	testb $PS2INPUTFULL, %al
 
-	jnz flushps2input
+	jnz 0b
+
+	popw %ax
 
 	ret
 
