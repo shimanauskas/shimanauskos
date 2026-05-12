@@ -35,35 +35,29 @@ boot:
 # Enable A20.
 
 	call flushps2input
-
 	movb $DISABLEPS2KEYBOARD, %al
 	outb %al, $PS2CMDPORT
 
 	call flushps2input
-
 	movb $READPS2OUTPUTPORT, %al
 	outb %al, $PS2CMDPORT
 
 	call waitforps2output
-
 	inb $PS2DATAPORT, %al
 
 	pushw %ax
 
 	call flushps2input
-
 	movb $WRITEPS2OUTPUTPORT, %al
 	outb %al, $PS2CMDPORT
 
 	popw %ax
 
 	call flushps2input
-
 	orb $ENABLEA20, %al
 	outb %al, $PS2DATAPORT
 
 	call flushps2input
-
 	movb $ENABLEPS2KEYBOARD, %al
 	outb %al, $PS2CMDPORT
 
