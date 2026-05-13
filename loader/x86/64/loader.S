@@ -21,7 +21,7 @@ _start:
 	int $0x13
 	movw $msg, %si
 
-	jc error
+	jc panic
 
 # Set segments for working with paging.
 
@@ -113,7 +113,7 @@ hang:
 
 	jmp hang
 
-error:
+panic:
 	cld
 	lodsb
 	orb %al, %al
@@ -124,7 +124,7 @@ error:
 	xorb %bh, %bh
 	int $0x10
 
-	jmp error
+	jmp panic
 
 map:
 	movl %eax, (%di)
