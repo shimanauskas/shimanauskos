@@ -156,7 +156,7 @@ dap:
 	.quad 1
 
 msg:
-	.asciz "Can not load loader\r\n"
+	.asciz "Can not load loader"
 
 . = 440
 

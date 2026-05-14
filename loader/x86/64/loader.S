@@ -169,7 +169,7 @@ gdtr:
 	.quad gdt
 
 msg:
-	.asciz "Can not load kernel\r\n"
+	.asciz "Can not load kernel"
 
 . = 0x200
 
