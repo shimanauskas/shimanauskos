@@ -1,6 +1,8 @@
 #include <E820.h>
 #include <ps2.h>
 
+.include "dap.S"
+
 .set BOOTABLE, 0x80
 
 .macro PARTITION flag, type, start, len
@@ -132,12 +134,7 @@ waitforps2output:
 .align 16
 
 dap:
-	.byte 16
-	.byte 0
-	.word 3
-	.word 0x7E00
-	.word 0
-	.quad 1
+	DAP 1, 0, 0x7E00, 3
 
 msg:
 	.asciz "MBR: Can not load loader"

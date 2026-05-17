@@ -1,5 +1,7 @@
 #include <paging.h>
 
+.include "dap.S"
+
 .set PAE, (1 << 5) # Physical Address Extension.
 
 .set EFER, 0xC0000080
@@ -136,12 +138,7 @@ trampoline:
 .align 16
 
 dap:
-	.byte 16
-	.byte 0
-	.word 64
-	.word 0
-	.word 0x1000
-	.quad 4
+	DAP 4, 0x1000, 0, 64
 
 gdt:
 	.quad 0
