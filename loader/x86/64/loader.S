@@ -138,7 +138,7 @@ trampoline:
 .align 16
 
 dap:
-	DAP 4, 0x1000, 0, 64
+	DAP 4, 0x10000, 64
 
 gdt:
 	.quad 0

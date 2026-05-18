@@ -134,7 +134,7 @@ waitforps2output:
 .align 16
 
 dap:
-	DAP 1, 0, 0x7E00, 3
+	DAP 1, 0x7E00, 3
 
 msg:
 	.asciz "MBR: Can not load loader"

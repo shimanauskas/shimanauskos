@@ -1,7 +1,7 @@
-.macro DAP lba, segment, offset, len
+.macro DAP lba, dest, len
 	.word 16 # Size of this structure.
 	.word \len
-	.word \offset
-	.word \segment
+	.word \dest & 0xFFFF # Offset.
+	.word (\dest & ~0xFFFF) >> 4 # Segment.
 	.quad \lba
 .endm
