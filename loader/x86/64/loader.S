@@ -1,4 +1,5 @@
 #include <paging.h>
+#include <layout.h>
 
 .include "dap.S"
 
@@ -81,7 +82,7 @@ _start:
 	movw $0x7000, %di
 	movl $0x76000 | PRESENT | RW, (%di)
 
-	movl $0x10000 | PRESENT | RW, %eax
+	movl $KERNELPADDR | PRESENT | RW, %eax
 	movw $8, %cx
 	movw $0x6000, %di
 	call map
@@ -131,14 +132,14 @@ trampoline:
 	movw %ax, %gs
 	movw %ax, %ss
 	movq $0x7C00, %rsp
-	movq $0xFFFFFFFF80000000, %rax
+	movq $KERNELVADDR, %rax
 
 	jmp *%rax
 
 .align 16
 
 dap:
-	DAP 4, 0x10000, 64
+	DAP 4, KERNELPADDR, 64
 
 gdt:
 	.quad 0
@@ -186,7 +187,7 @@ aptrampoline:
 	movw %ax, %fs
 	movw %ax, %gs
 	movw %ax, %ss
-	movq $0xFFFFFFFF80000008, %rax
+	movq $KERNELVADDR + APENTRYOFFSET, %rax
 
 	jmp *%rax
 

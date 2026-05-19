@@ -1,3 +1,4 @@
+#include <layout.h>
 #include <ps2.h>
 
 .set INTERRUPT, 0xE
@@ -69,12 +70,12 @@ isr\n:
 .endm
 
 .macro IDTENTRY n, type
-	.word (isr\n - _start + 0xFFFFFFFF80000000) & 0xFFFF
+	.word (isr\n - _start + KERNELVADDR) & 0xFFFF
 	.word 8
 	.byte 0
 	.byte 0x80 | \type
-	.word (isr\n - _start + 0xFFFFFFFF80000000) >> 16 & 0xFFFF
-	.quad (isr\n - _start + 0xFFFFFFFF80000000) >> 32
+	.word (isr\n - _start + KERNELVADDR) >> 16 & 0xFFFF
+	.quad (isr\n - _start + KERNELVADDR) >> 32
 .endm
 
 .global _start
@@ -86,7 +87,7 @@ isr\n:
 _start:
 	jmp start
 
-. = 8
+. = APENTRYOFFSET
 
 	jmp allcores
 

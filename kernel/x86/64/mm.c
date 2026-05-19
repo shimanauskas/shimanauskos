@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <unistd.h>
 
+#include <layout.h>
 #include <E820.h>
 #include <align.h>
 #include <asm.h>
@@ -12,7 +13,7 @@
 #include <panic.h>
 #include <string.h>
 
-#define ZEROPAGE 0xFFFFFFFF80008000
+#define ZEROPAGE (KERNELVADDR + 0x8000)
 
 #define VADDRMASK 0xFFFFFFFFFFFF
 #define PADDRMASK 0xFFFFFFFFFFFFF
