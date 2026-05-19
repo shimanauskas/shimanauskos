@@ -2,12 +2,12 @@
 #include <stdint.h>
 #include <unistd.h>
 
-#include <layout.h>
 #include <E820.h>
 #include <align.h>
 #include <asm.h>
 #include <cpu.h>
 #include <kprintf.h>
+#include <layout.h>
 #include <mm.h>
 #include <paging.h>
 #include <panic.h>
