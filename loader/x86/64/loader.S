@@ -1,5 +1,5 @@
-#include <paging.h>
 #include <layout.h>
+#include <paging.h>
 
 .include "dap.S"
 
