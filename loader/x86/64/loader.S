@@ -114,11 +114,20 @@ _start:
 .include "panic.S"
 
 map:
+	pushl %eax
+	pushw %cx
+	pushw %di
+
+0:
 	movl %eax, (%di)
 	addl $PAGE, %eax
 	addw $8, %di
 
-	loop map
+	loop 0b
+
+	popw %di
+	popw %cx
+	popl %eax
 
 	ret
 

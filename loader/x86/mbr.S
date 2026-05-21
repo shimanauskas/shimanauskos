@@ -124,10 +124,15 @@ flushps2input:
 	ret
 
 waitforps2output:
+	pushw %ax
+
+0:
 	inb $PS2STATUSPORT, %al
 	testb $PS2OUTPUTFULL, %al
 
-	jz waitforps2output
+	jz 0b
+
+	popw %ax
 
 	ret
 
