@@ -50,7 +50,7 @@ _start:
 	movw $0xD000, %di
 	movl $0x7C000 | PRESENT | RW, (%di)
 
-	movl $0 | PRESENT | RW | PWT | PCD, %eax
+	movl $0 | PRESENT | RW, %eax
 	movw $0x100, %cx
 	movw $0xC000, %di
 	call map
