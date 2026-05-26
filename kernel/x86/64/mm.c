@@ -115,11 +115,12 @@ void initmm(void){
 				entryend = entry->start + entry->size;
 				entryend &= (uint64_t)~PAGEMASK;
 
-				while(frame < entryend){
-					if(frame >= 0x100000){
-						freeframe(frame);
-					}
+				if(frame < 0x100000){
+					frame = 0x100000;
+				}
 
+				while(frame < entryend){
+					freeframe(frame);
 					frame += PAGE;
 				}
 			}
