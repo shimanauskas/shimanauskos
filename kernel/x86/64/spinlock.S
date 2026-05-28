@@ -9,7 +9,7 @@
 	pause
 
 acquire:
-	movq $1, %rax
+	movq $-1, %rax
 	xchgq %rax, (%rdi)
 	testq %rax, %rax
 
