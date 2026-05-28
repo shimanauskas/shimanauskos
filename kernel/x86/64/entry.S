@@ -44,7 +44,7 @@
 isr\n:
 	PUSHALL
 
-	movq $\n, %rdi
+	movl $\n, %edi
 	call isrcommon
 	movb $0x20, %al
 	outb %al, $0x20
@@ -58,7 +58,7 @@ isr\n:
 isr\n:
 	PUSHALL
 
-	movq $\n, %rdi
+	movl $\n, %edi
 	call isrcommon
 	movb $0x20, %al
 	outb %al, $0xA0
@@ -141,49 +141,49 @@ allcores:
 	jmp hang
 
 isr0x00:
-	xorq %rdi, %rdi
+	xorl %edi, %edi
 	call isrcommon
 
 	jmp hang
 
 isr0x01:
-	movq $1, %rdi
+	movl $1, %edi
 	call isrcommon
 
 	jmp hang
 
 isr0x02:
-	movq $2, %rdi
+	movl $2, %edi
 	call isrcommon
 
 	jmp hang
 
 isr0x03:
-	movq $3, %rdi
+	movl $3, %edi
 	call isrcommon
 
 	jmp hang
 
 isr0x04:
-	movq $4, %rdi
+	movl $4, %edi
 	call isrcommon
 
 	jmp hang
 
 isr0x05:
-	movq $5, %rdi
+	movl $5, %edi
 	call isrcommon
 
 	jmp hang
 
 isr0x06:
-	movq $6, %rdi
+	movl $6, %edi
 	call isrcommon
 
 	jmp hang
 
 isr0x07:
-	movq $7, %rdi
+	movl $7, %edi
 	call isrcommon
 
 	jmp hang
@@ -191,13 +191,13 @@ isr0x07:
 isr0x08:
 	popq %rsi
 
-	movq $8, %rdi
+	movl $8, %edi
 	call isrerrorcode
 
 	jmp hang
 
 isr0x09:
-	movq $9, %rdi
+	movl $9, %edi
 	call isrcommon
 
 	jmp hang
@@ -205,7 +205,7 @@ isr0x09:
 isr0x0A:
 	popq %rsi
 
-	movq $0xA, %rdi
+	movl $0xA, %edi
 	call isrerrorcode
 
 	jmp hang
@@ -213,7 +213,7 @@ isr0x0A:
 isr0x0B:
 	popq %rsi
 
-	movq $0xB, %rdi
+	movl $0xB, %edi
 	call isrerrorcode
 
 	jmp hang
@@ -221,7 +221,7 @@ isr0x0B:
 isr0x0C:
 	popq %rsi
 
-	movq $0xC, %rdi
+	movl $0xC, %edi
 	call isrerrorcode
 
 	jmp hang
@@ -229,7 +229,7 @@ isr0x0C:
 isr0x0D:
 	popq %rsi
 
-	movq $0xD, %rdi
+	movl $0xD, %edi
 	call isrerrorcode
 
 	jmp hang
@@ -243,13 +243,13 @@ isr0x0E:
 	jmp hang
 
 isr0x0F:
-	movq $0xF, %rdi
+	movl $0xF, %edi
 	call isrcommon
 
 	jmp hang
 
 isr0x10:
-	movq $0x10, %rdi
+	movl $0x10, %edi
 	call isrcommon
 
 	jmp hang
@@ -257,25 +257,25 @@ isr0x10:
 isr0x11:
 	popq %rsi
 
-	movq $0x11, %rdi
+	movl $0x11, %edi
 	call isrerrorcode
 
 	jmp hang
 
 isr0x12:
-	movq $0x12, %rdi
+	movl $0x12, %edi
 	call isrcommon
 
 	jmp hang
 
 isr0x13:
-	movq $0x13, %rdi
+	movl $0x13, %edi
 	call isrcommon
 
 	jmp hang
 
 isr0x14:
-	movq $0x14, %rdi
+	movl $0x14, %edi
 	call isrcommon
 
 	jmp hang
@@ -283,49 +283,49 @@ isr0x14:
 isr0x15:
 	popq %rsi
 
-	movq $0x15, %rdi
+	movl $0x15, %edi
 	call isrerrorcode
 
 	jmp hang
 
 isr0x16:
-	movq $0x16, %rdi
+	movl $0x16, %edi
 	call isrcommon
 
 	jmp hang
 
 isr0x17:
-	movq $0x17, %rdi
+	movl $0x17, %edi
 	call isrcommon
 
 	jmp hang
 
 isr0x18:
-	movq $0x18, %rdi
+	movl $0x18, %edi
 	call isrcommon
 
 	jmp hang
 
 isr0x19:
-	movq $0x19, %rdi
+	movl $0x19, %edi
 	call isrcommon
 
 	jmp hang
 
 isr0x1A:
-	movq $0x1A, %rdi
+	movl $0x1A, %edi
 	call isrcommon
 
 	jmp hang
 
 isr0x1B:
-	movq $0x1B, %rdi
+	movl $0x1B, %edi
 	call isrcommon
 
 	jmp hang
 
 isr0x1C:
-	movq $0x1C, %rdi
+	movl $0x1C, %edi
 	call isrcommon
 
 	jmp hang
@@ -333,7 +333,7 @@ isr0x1C:
 isr0x1D:
 	popq %rsi
 
-	movq $0x1D, %rdi
+	movl $0x1D, %edi
 	call isrerrorcode
 
 	jmp hang
@@ -341,13 +341,13 @@ isr0x1D:
 isr0x1E:
 	popq %rsi
 
-	movq $0x1E, %rdi
+	movl $0x1E, %edi
 	call isrerrorcode
 
 	jmp hang
 
 isr0x1F:
-	movq $0x1F, %rdi
+	movl $0x1F, %edi
 	call isrcommon
 
 	jmp hang
@@ -367,7 +367,7 @@ isr0x21:
 	PUSHALL
 
 	inb $PS2DATAPORT, %al
-	movq $0x21, %rdi
+	movl $0x21, %edi
 	call isrcommon
 	movb $0x20, %al
 	outb %al, $0x20
@@ -389,7 +389,7 @@ isr0x27:
 	outb %al, $0x20
 	inb $0x20, %al
 	testb $0x80, %al
-	movq $0x27, %rdi
+	movl $0x27, %edi
 
 	jz 0f
 
@@ -422,7 +422,7 @@ isr0x2F:
 	outb %al, $0xA0
 	inb $0xA0, %al
 	testb $0x80, %al
-	movq $0x2F, %rdi
+	movl $0x2F, %edi
 
 	jz 0f
 

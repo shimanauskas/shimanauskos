@@ -140,7 +140,7 @@ trampoline:
 	movw %ax, %fs
 	movw %ax, %gs
 	movw %ax, %ss
-	movq $0x7C00, %rsp
+	movl $0x7C00, %esp
 	movq $KERNELVADDR, %rax
 
 	jmp *%rax

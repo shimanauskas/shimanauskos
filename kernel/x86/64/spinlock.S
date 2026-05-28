@@ -18,7 +18,7 @@ acquire:
 	ret
 
 release:
-	xorq %rax, %rax
+	xorl %eax, %eax
 	xchgq %rax, (%rdi)
 
 	ret
