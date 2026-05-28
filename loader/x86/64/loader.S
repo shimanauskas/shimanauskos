@@ -34,10 +34,10 @@ _start:
 
 # Clear page tables.
 
-	xorb %al, %al
-	movw $PAGE * 10, %cx
+	xorl %eax, %eax
+	movw $PAGE * 10 / 4, %cx
 	movw $0x6000, %di
-	rep stosb
+	rep stosl
 
 # Identity map the first 1MiB.
 

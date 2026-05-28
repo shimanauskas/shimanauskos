@@ -102,9 +102,9 @@ boot:
 0:
 	cld
 
-	xorb %al, %al
-	movw $E820ENTRYSIZE, %cx
-	rep stosb
+	xorl %eax, %eax
+	movw $E820ENTRYSIZE / 4, %cx
+	rep stosl
 
 	popw %dx # Restore boot drive number.
 
