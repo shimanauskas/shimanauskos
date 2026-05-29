@@ -3,6 +3,8 @@ hang:
 
 	jmp hang
 
+# In: si - message address.
+
 panic:
 	cld
 	lodsb

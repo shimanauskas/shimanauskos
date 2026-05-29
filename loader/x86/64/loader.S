@@ -113,6 +113,9 @@ _start:
 
 .include "panic.S"
 
+# In: eax - starting page frame;
+#     cx - number of page frames;
+#     di - page table.
 map:
 	pushl %eax
 	pushw %cx
