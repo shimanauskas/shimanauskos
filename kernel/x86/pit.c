@@ -28,10 +28,14 @@ void pitsleep(const size_t us){
 		panic("PIT sleep duration too long");
 	}
 
+	interruptsoff();
+
 	tick = 0;
 	outb(CMDPORT, MODE | ACCESS | CHANNEL);
 	outb(DATAPORT, (uint8_t)count);
 	outb(DATAPORT, (uint8_t)(count >> 8));
+
+	interruptson();
 
 	while(!tick){
 		spinhint();
