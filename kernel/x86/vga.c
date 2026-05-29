@@ -20,6 +20,7 @@ static void cursor(void){
 	outb(0x3D5, (uint8_t)position);
 	outb(0x3D4, 0xE);
 	outb(0x3D5, (uint8_t)(position >> 8));
+
 	vga[position] = COLOR;
 }
 
@@ -37,8 +38,10 @@ static void newline(void){
 
 void vgaclear(void){
 	memset(vga, 0, WIDTH * HEIGHT * 2);
+
 	x = 0;
 	y = 0;
+
 	cursor();
 }
 

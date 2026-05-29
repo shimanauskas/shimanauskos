@@ -31,6 +31,7 @@ void pitsleep(const size_t us){
 	interruptsoff();
 
 	tick = 0;
+
 	outb(CMDPORT, MODE | ACCESS | CHANNEL);
 	outb(DATAPORT, (uint8_t)count);
 	outb(DATAPORT, (uint8_t)(count >> 8));
