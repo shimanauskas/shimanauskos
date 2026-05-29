@@ -1,1 +1,1 @@
-void panic(const char *str);
+void panic(const char *msg);

@@ -5,8 +5,8 @@
 #include <kprintf.h>
 #include <panic.h>
 
-void panic(const char *str){
+void panic(const char *msg){
 	interruptsoff();
-	kprintf("Panic: %s", str);
+	kprintf("Panic: %s", msg);
 	hang();
 }
