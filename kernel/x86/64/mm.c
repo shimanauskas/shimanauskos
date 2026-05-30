@@ -13,7 +13,8 @@
 #include <panic.h>
 #include <string.h>
 
-#define ZERO_PAGE (KERNEL_VADDR + 0x8000)
+#define ZERO_PAGE_OFFSET 0x10000
+#define ZERO_PAGE (KERNEL_VADDR + ZERO_PAGE_OFFSET)
 
 #define VADDR_MASK 0xFFFFFFFFFFFF
 #define PADDR_MASK 0xFFFFFFFFFFFFF
