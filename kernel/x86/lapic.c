@@ -13,138 +13,138 @@
 #define ID (0x20 / 4)
 #define EOI (0xB0 / 4)
 #define SPURIOUS (0xF0 / 4)
-#define CMDLO (0x300 / 4)
-#define CMDHI (0x310 / 4)
-#define LVTTIMER (0x320 / 4)
-#define TIMERINITCOUNT (0x380 / 4)
-#define TIMERCURRCOUNT (0x390 / 4)
-#define TIMERDIVCONF (0x3E0 / 4)
+#define CMD_LO (0x300 / 4)
+#define CMD_HI (0x310 / 4)
+#define LVT_TIMER (0x320 / 4)
+#define TIMER_INIT_COUNT (0x380 / 4)
+#define TIMER_CURR_COUNT (0x390 / 4)
+#define TIMER_DIV_CONF (0x3E0 / 4)
 
-#define DELIVERYPENDING (1 << 12)
+#define DELIVERY_PENDING (1 << 12)
 
-#define APICSWENABLE (1 << 8)
-#define TIMERDIVBY16 3
-#define TIMERMODEONESHOT (0 << 17)
+#define APIC_SW_ENABLE (1 << 8)
+#define TIMER_DIV_BY_16 3
+#define TIMER_MODE_ONE_SHOT (0 << 17)
 
-#define INITIPI (5 << 8)
-#define STARTUPIPI (6 << 8)
+#define INIT_IPI (5 << 8)
+#define STARTUP_IPI (6 << 8)
 
 static volatile uint32_t *lapic;
-static uint64_t lapicframe, freq;
+static uint64_t lapic_frame, freq;
 static unsigned int lapics;
-static uint8_t ticks[256], lapicids[256], apready, bspdone;
+static uint8_t ticks[256], lapic_ids[256], ap_ready, bsp_done;
 
-size_t *apstack;
+size_t *ap_stack;
 
-static void allocstack(void){
-	bumpkbreak(PAGE);
-	apstack = bumpkbreak(0);
+static void alloc_stack(void){
+	bump_kbreak(PAGE);
+	ap_stack = bump_kbreak(0);
 }
 
-static void waitfordelivery(void){
-	while(lapic[CMDLO] & DELIVERYPENDING){
-		spinhint();
+static void wait_for_delivery(void){
+	while(lapic[CMD_LO] & DELIVERY_PENDING){
+		spin_hint();
 	}
 }
 
-static void sendinitipi(uint8_t lapicid){
-	lapic[CMDHI] = (uint32_t)lapicid << 24;
-	lapic[CMDLO] = INITIPI;
-	waitfordelivery();
+static void send_init_ipi(uint8_t lapic_id){
+	lapic[CMD_HI] = (uint32_t)lapic_id << 24;
+	lapic[CMD_LO] = INIT_IPI;
+	wait_for_delivery();
 }
 
-static void sendstartupipi(uint8_t lapicid){
-	lapic[CMDHI] = (uint32_t)lapicid << 24;
-	lapic[CMDLO] = 8 | STARTUPIPI;
-	waitfordelivery();
+static void send_startup_ipi(uint8_t lapic_id){
+	lapic[CMD_HI] = (uint32_t)lapic_id << 24;
+	lapic[CMD_LO] = 8 | STARTUP_IPI;
+	wait_for_delivery();
 }
 
-static void settimer(size_t us){
-	ticks[lapicid()] = 0;
-	lapic[TIMERINITCOUNT] = (uint32_t)(freq * us / 1000000);
+static void set_timer(size_t us){
+	ticks[lapic_id()] = 0;
+	lapic[TIMER_INIT_COUNT] = (uint32_t)(freq * us / 1000000);
 }
 
-static void waitforap(size_t us){
-	settimer(us);
+static void wait_for_ap(size_t us){
+	set_timer(us);
 
-	while(!ticks[lapicid()] && !apready){
-		spinhint();
+	while(!ticks[lapic_id()] && !ap_ready){
+		spin_hint();
 	}
 
-	lapic[TIMERINITCOUNT] = 0;
+	lapic[TIMER_INIT_COUNT] = 0;
 }
 
-void setlapicframe(uint64_t frame){
-	lapicframe = frame;
+void set_lapic_frame(uint64_t frame){
+	lapic_frame = frame;
 }
 
-void registerlapicid(uint8_t lapicid){
-	lapicids[lapics] = lapicid;
+void register_lapic_id(uint8_t lapic_id){
+	lapic_ids[lapics] = lapic_id;
 	lapics++;
 }
 
-void initlapic(void){
-	lapic[SPURIOUS] = 0x3F | APICSWENABLE;
-	lapic[TIMERDIVCONF] = TIMERDIVBY16;
-	lapic[LVTTIMER] = 0x30 | TIMERMODEONESHOT;
+void init_lapic(void){
+	lapic[SPURIOUS] = 0x3F | APIC_SW_ENABLE;
+	lapic[TIMER_DIV_CONF] = TIMER_DIV_BY_16;
+	lapic[LVT_TIMER] = 0x30 | TIMER_MODE_ONE_SHOT;
 }
 
-void initbsplapic(void){
+void init_bsp_lapic(void){
 	if(!lapics){
 		panic("No local APICs present");
 	}
 
-	lapic = mapkbreak(lapicframe, PRESENT | RW | PWT | PCD);
-	initlapic();
-	lapic[TIMERINITCOUNT] = 0xFFFFFFFF;
-	pitsleep(50000);
-	freq = (lapic[TIMERINITCOUNT] - lapic[TIMERCURRCOUNT]) * 20;
-	lapic[TIMERINITCOUNT] = 0;
+	lapic = map_kbreak(lapic_frame, PRESENT | RW | PWT | PCD);
+	init_lapic();
+	lapic[TIMER_INIT_COUNT] = 0xFFFFFFFF;
+	pit_sleep(50000);
+	freq = (lapic[TIMER_INIT_COUNT] - lapic[TIMER_CURR_COUNT]) * 20;
+	lapic[TIMER_INIT_COUNT] = 0;
 }
 
-uint8_t lapicid(void){
+uint8_t lapic_id(void){
 	return (uint8_t)(lapic[ID] >> 24);
 }
 
-void lapicack(void){
+void lapic_ack(void){
 	lapic[EOI] = 0;
 }
 
-void isrlapictimer(void){
-	ticks[lapicid()] = 1;
-	lapicack();
+void isr_lapic_timer(void){
+	ticks[lapic_id()] = 1;
+	lapic_ack();
 }
 
-void lapicsleep(size_t us){
-	settimer(us);
+void lapic_sleep(size_t us){
+	set_timer(us);
 
-	while(!ticks[lapicid()]){
-		spinhint();
+	while(!ticks[lapic_id()]){
+		spin_hint();
 	}
 }
 
-void initcores(void){
+void init_cores(void){
 	unsigned int i = 0;
 
 	while(i < lapics){
-		if(lapicids[i] != lapicid()){
-			apready = 0;
-			allocstack();
+		if(lapic_ids[i] != lapic_id()){
+			ap_ready = 0;
+			alloc_stack();
 
-			sendinitipi(lapicids[i]);
-			lapicsleep(10000);
+			send_init_ipi(lapic_ids[i]);
+			lapic_sleep(10000);
 
-			sendstartupipi(lapicids[i]);
-			waitforap(1000);
+			send_startup_ipi(lapic_ids[i]);
+			wait_for_ap(1000);
 
-			if(apready){
-				ticks[lapicids[i]] = 1;
+			if(ap_ready){
+				ticks[lapic_ids[i]] = 1;
 			}else{
-				sendstartupipi(lapicids[i]);
-				waitforap(200000);
+				send_startup_ipi(lapic_ids[i]);
+				wait_for_ap(200000);
 
-				if(apready){
-					ticks[lapicids[i]] = 1;
+				if(ap_ready){
+					ticks[lapic_ids[i]] = 1;
 				}
 			}
 		}
@@ -152,17 +152,17 @@ void initcores(void){
 		i++;
 	}
 
-	allocstack();
-	ticks[lapicid()] = 1;
-	bspdone = 1;
+	alloc_stack();
+	ticks[lapic_id()] = 1;
+	bsp_done = 1;
 }
 
-void setapready(void){
-	apready = 1;
+void set_ap_ready(void){
+	ap_ready = 1;
 }
 
-void waitforapgoahead(void){
-	while(!ticks[lapicid()] || !bspdone){
-		spinhint();
+void wait_for_ap_go_ahead(void){
+	while(!ticks[lapic_id()] || !bsp_done){
+		spin_hint();
 	}
 }

@@ -1,7 +1,7 @@
 .global hang
-.global spinhint
-.global interruptson
-.global interruptsoff
+.global spin_hint
+.global interrupts_on
+.global interrupts_off
 
 .section .text
 
@@ -12,17 +12,17 @@ hang:
 
 	jmp hang
 
-spinhint:
+spin_hint:
 	pause
 
 	ret
 
-interruptson:
+interrupts_on:
 	sti
 
 	ret
 
-interruptsoff:
+interrupts_off:
 	cli
 
 	ret

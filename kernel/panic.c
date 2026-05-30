@@ -6,7 +6,7 @@
 #include <panic.h>
 
 void panic(const char *msg){
-	interruptsoff();
+	interrupts_off();
 	kprintf("Panic: %s", msg);
 	hang();
 }

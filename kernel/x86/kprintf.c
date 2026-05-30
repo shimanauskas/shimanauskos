@@ -10,7 +10,7 @@ static size_t lock;
 
 static void kprints(const char *str){
 	while(*str){
-		vgaputchar(*str);
+		vga_putchar(*str);
 		str++;
 	}
 }
@@ -23,7 +23,7 @@ static void kprintu(size_t val, size_t radix){
 		kprintu(quotient, radix);
 	}
 
-	vgaputchar(digits[val % radix]);
+	vga_putchar(digits[val % radix]);
 }
 
 void kprintf(const char *fmt, ...){
@@ -48,7 +48,7 @@ void kprintf(const char *fmt, ...){
 				kprintu(va_arg(args, size_t), 16);
 			}
 		}else{
-			vgaputchar(*fmt);
+			vga_putchar(*fmt);
 		}
 
 		fmt++;

@@ -36,7 +36,7 @@ static void newline(void){
 	memset(&vga[WIDTH * y], 0, WIDTH * 2);
 }
 
-void vgaclear(void){
+void vga_clear(void){
 	memset(vga, 0, WIDTH * HEIGHT * 2);
 
 	x = 0;
@@ -45,7 +45,7 @@ void vgaclear(void){
 	cursor();
 }
 
-void vgaputchar(char c){
+void vga_putchar(char c){
 	if(c == '\n'){
 		newline();
 	}else{

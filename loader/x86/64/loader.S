@@ -82,7 +82,7 @@ _start:
 	movw $0x7000, %di
 	movl $0x76000 | PRESENT | RW, (%di)
 
-	movl $KERNELPADDR | PRESENT | RW, %eax
+	movl $KERNEL_PADDR | PRESENT | RW, %eax
 	movw $8, %cx
 	movw $0x6000, %di
 	call map
@@ -145,14 +145,14 @@ trampoline:
 	movw %ax, %gs
 	movw %ax, %ss
 	movl $0x7C00, %esp
-	movq $KERNELVADDR, %rax
+	movq $KERNEL_VADDR, %rax
 
 	jmp *%rax
 
 .align 16
 
 dap:
-	DAP 4, KERNELPADDR, 64
+	DAP 4, KERNEL_PADDR, 64
 
 gdt:
 	.quad 0
@@ -189,18 +189,18 @@ msg:
 
 	lgdt gdtr
 
-	ljmp $8, $aptrampoline
+	ljmp $8, $ap_trampoline
 
 .code64
 
-aptrampoline:
+ap_trampoline:
 	movw $16, %ax
 	movw %ax, %ds
 	movw %ax, %es
 	movw %ax, %fs
 	movw %ax, %gs
 	movw %ax, %ss
-	movq $KERNELVADDR + APENTRYOFFSET, %rax
+	movq $KERNEL_VADDR + AP_ENTRY_OFFSET, %rax
 
 	jmp *%rax
 

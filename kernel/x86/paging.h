@@ -4,4 +4,4 @@
 #define PCD (1 << 4)
 
 #define PAGE 0x1000
-#define PAGEMASK (PAGE - 1)
+#define PAGE_MASK (PAGE - 1)

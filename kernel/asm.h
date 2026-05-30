@@ -1,4 +1,4 @@
 void hang(void);
-void spinhint(void);
-void interruptson(void);
-void interruptsoff(void);
+void spin_hint(void);
+void interrupts_on(void);
+void interrupts_off(void);

@@ -14,7 +14,7 @@
 typedef struct {
 	char sig[8];
 	uint8_t sum;
-	char oemid[6];
+	char oem_id[6];
 	uint8_t revision;
 	uint32_t rsdt;
 } RSDP;
@@ -32,11 +32,11 @@ typedef struct {
 	uint32_t size;
 	uint8_t revision;
 	uint8_t sum;
-	char oemid[6];
-	char oemtableid[8];
-	uint32_t oemrevision;
-	uint32_t creatorid;
-	uint32_t creatorrevision;
+	char oem_id[6];
+	char oem_table_id[8];
+	uint32_t oem_revision;
+	uint32_t creator_id;
+	uint32_t creator_revision;
 } SDTHeader;
 
 typedef struct {
@@ -52,18 +52,18 @@ typedef struct {
 
 typedef struct {
 	MADTEntry header;
-	uint8_t processorid;
-	uint8_t lapicid;
+	uint8_t processor_id;
+	uint8_t lapic_id;
 	uint32_t flags;
 } MADTEntry0;
 
 typedef struct {
 	MADTEntry header;
 	uint16_t reserved;
-	uint64_t addroverride;
+	uint64_t addr_override;
 } MADTEntry5;
 
-static void *findrsdp(size_t addr, const size_t end){
+static void *find_rsdp(size_t addr, const size_t end){
 	RSDP *rsdp;
 	XSDP *xsdp;
 	uint8_t sum;
@@ -90,30 +90,30 @@ static void *findrsdp(size_t addr, const size_t end){
 	return 0;
 }
 
-static void *mapsdt(const uint64_t paddr){
-	size_t vaddr = align((size_t)bumpkbreak(0), PAGE);
-	SDTHeader *vsdt = (SDTHeader *)(vaddr + (size_t)(paddr & PAGEMASK));
-	uint64_t frame = paddr & (uint64_t)~PAGEMASK;
+static void *map_sdt(const uint64_t paddr){
+	size_t vaddr = align((size_t)bump_kbreak(0), PAGE);
+	SDTHeader *vsdt = (SDTHeader *)(vaddr + (size_t)(paddr & PAGE_MASK));
+	uint64_t frame = paddr & (uint64_t)~PAGE_MASK;
 
-	while((size_t)bumpkbreak(0) < (size_t)vsdt + sizeof(SDTHeader)){
-		mapkbreak(frame, PRESENT);
+	while((size_t)bump_kbreak(0) < (size_t)vsdt + sizeof(SDTHeader)){
+		map_kbreak(frame, PRESENT);
 		frame += PAGE;
 	}
 
-	while((size_t)bumpkbreak(0) < (size_t)vsdt + vsdt->size){
-		mapkbreak(frame, PRESENT);
+	while((size_t)bump_kbreak(0) < (size_t)vsdt + vsdt->size){
+		map_kbreak(frame, PRESENT);
 		frame += PAGE;
 	}
 
 	return (void *)vsdt;
 }
 
-static void handlemadt(const SDTHeader *sdt){
+static void handle_madt(const SDTHeader *sdt){
 	size_t addr;
-	MADTHeader *madtheader = (MADTHeader *)sdt;
-	MADTEntry *madtentry;
-	MADTEntry0 *madtentry0;
-	MADTEntry5 *madtentry5;
+	MADTHeader *madt_header = (MADTHeader *)sdt;
+	MADTEntry *madt_entry;
+	MADTEntry0 *madt_entry0;
+	MADTEntry5 *madt_entry5;
 
 	if(memcmp(sdt->sig, "APIC", 4) != 0){
 		return;
@@ -123,43 +123,43 @@ static void handlemadt(const SDTHeader *sdt){
 		return;
 	}
 
-	addr = (size_t)madtheader + sizeof(MADTHeader);
-	setlapicframe(madtheader->addr);
+	addr = (size_t)madt_header + sizeof(MADTHeader);
+	set_lapic_frame(madt_header->addr);
 
 	while(addr < (size_t)sdt + sdt->size){
-		madtentry = (MADTEntry *)addr;
+		madt_entry = (MADTEntry *)addr;
 
-		switch(madtentry->type){
+		switch(madt_entry->type){
 		case 0:
-			madtentry0 = (MADTEntry0 *)madtentry;
+			madt_entry0 = (MADTEntry0 *)madt_entry;
 
-			if(madtentry0->flags & 1){
-				registerlapicid(madtentry0->lapicid);
+			if(madt_entry0->flags & 1){
+				register_lapic_id(madt_entry0->lapic_id);
 				break;
 			}
 
-			if(madtentry0->flags & 2){
-				registerlapicid(madtentry0->lapicid);
+			if(madt_entry0->flags & 2){
+				register_lapic_id(madt_entry0->lapic_id);
 			}
 
 			break;
 		case 5:
-			madtentry5 = (MADTEntry5 *)madtentry;
-			setlapicframe(madtentry5->addroverride);
+			madt_entry5 = (MADTEntry5 *)madt_entry;
+			set_lapic_frame(madt_entry5->addr_override);
 		}
 
-		addr += madtentry->size;
+		addr += madt_entry->size;
 	}
 }
 
-static void handlesdts(uint64_t sdt){
-	sdt = (uint64_t)mapsdt(sdt);
-	handlemadt((void *)sdt);
+static void handle_sdts(uint64_t sdt){
+	sdt = (uint64_t)map_sdt(sdt);
+	handle_madt((void *)sdt);
 
 	// Here we could handle other SDTs as well.
 }
 
-static void handlersdt(const SDTHeader *sdt){
+static void handle_rsdt(const SDTHeader *sdt){
 	size_t n = (sdt->size - sizeof(SDTHeader)) / 4;
 	uint32_t *sdts = (uint32_t *)((size_t)sdt + sizeof(SDTHeader));
 
@@ -172,13 +172,13 @@ static void handlersdt(const SDTHeader *sdt){
 	}
 
 	while(n){
-		handlesdts(*sdts);
+		handle_sdts(*sdts);
 		sdts++;
 		n--;
 	}
 }
 
-static void handlexsdt(const SDTHeader *sdt){
+static void handle_xsdt(const SDTHeader *sdt){
 	size_t n = (sdt->size - sizeof(SDTHeader)) / 8;
 	uint64_t *sdts = (uint64_t *)((size_t)sdt + sizeof(SDTHeader));
 
@@ -191,20 +191,20 @@ static void handlexsdt(const SDTHeader *sdt){
 	}
 
 	while(n){
-		handlesdts(*sdts);
+		handle_sdts(*sdts);
 		sdts++;
 		n--;
 	}
 }
 
-void parseacpi(void){
+void parse_acpi(void){
 	RSDP *rsdp;
 	XSDP *xsdp;
 	size_t ebda = (size_t) *(uint16_t *)0x40E << 4;
-	size_t oldkbreak = align((size_t)bumpkbreak(0), PAGE);
+	size_t old_kbreak = align((size_t)bump_kbreak(0), PAGE);
 
-	if(!(rsdp = findrsdp(ebda, ebda + 1024))){
-		rsdp = findrsdp(0xE0000, 0x100000);
+	if(!(rsdp = find_rsdp(ebda, ebda + 1024))){
+		rsdp = find_rsdp(0xE0000, 0x100000);
 	}
 
 	if(!rsdp){
@@ -212,13 +212,13 @@ void parseacpi(void){
 	}
 
 	if(rsdp->revision < 2){
-		handlersdt(mapsdt(rsdp->rsdt));
+		handle_rsdt(map_sdt(rsdp->rsdt));
 	}else{
 		xsdp = (XSDP *)rsdp;
-		handlexsdt(mapsdt(xsdp->xsdt));
+		handle_xsdt(map_sdt(xsdp->xsdt));
 	}
 
-	while(oldkbreak < (size_t)bumpkbreak(0)){
-		unmapkbreak();
+	while(old_kbreak < (size_t)bump_kbreak(0)){
+		unmap_kbreak();
 	}
 }

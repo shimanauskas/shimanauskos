@@ -4,7 +4,7 @@
 .set INTERRUPT, 0xE
 .set TRAP, 0xF
 
-.macro PUSHALL
+.macro PUSH_ALL
 	pushq %rax
 	pushq %rbx
 	pushq %rcx
@@ -22,7 +22,7 @@
 	pushq %r15
 .endm
 
-.macro POPALL
+.macro POP_ALL
 	popq %r15
 	popq %r14
 	popq %r13
@@ -40,42 +40,42 @@
 	popq %rax
 .endm
 
-.macro ISRPIC1 n
-isr\n:
-	PUSHALL
+.macro ISR_PIC1 n
+isr_\n:
+	PUSH_ALL
 
 	movl $\n, %edi
-	call isrcommon
+	call isr_common
 	movb $0x20, %al
 	outb %al, $0x20
 
-	POPALL
+	POP_ALL
 
 	iretq
 .endm
 
-.macro ISRPIC2 n
-isr\n:
-	PUSHALL
+.macro ISR_PIC2 n
+isr_\n:
+	PUSH_ALL
 
 	movl $\n, %edi
-	call isrcommon
+	call isr_common
 	movb $0x20, %al
 	outb %al, $0xA0
 	outb %al, $0x20
 
-	POPALL
+	POP_ALL
 
 	iretq
 .endm
 
-.macro IDTENTRY n, type
-	.word (isr\n - _start + KERNELVADDR) & 0xFFFF
+.macro IDT_ENTRY n, type
+	.word (isr_\n - _start + KERNEL_VADDR) & 0xFFFF
 	.word 8
 	.byte 0
 	.byte 0x80 | \type
-	.word (isr\n - _start + KERNELVADDR) >> 16 & 0xFFFF
-	.quad (isr\n - _start + KERNELVADDR) >> 32
+	.word (isr_\n - _start + KERNEL_VADDR) >> 16 & 0xFFFF
+	.quad (isr_\n - _start + KERNEL_VADDR) >> 32
 .endm
 
 .global _start
@@ -87,9 +87,9 @@ isr\n:
 _start:
 	jmp start
 
-. = APENTRYOFFSET
+. = AP_ENTRY_OFFSET
 
-	jmp allcores
+	jmp all_cores
 
 start:
 	movb $0x11, %al
@@ -131,8 +131,8 @@ start:
 
 	cli
 
-allcores:
-	movq apstack, %rsp
+all_cores:
+	movq ap_stack, %rsp
 
 	lidt idtr
 
@@ -140,250 +140,250 @@ allcores:
 
 	jmp hang
 
-isr0x00:
+isr_0x00:
 	xorl %edi, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x01:
+isr_0x01:
 	movl $1, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x02:
+isr_0x02:
 	movl $2, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x03:
+isr_0x03:
 	movl $3, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x04:
+isr_0x04:
 	movl $4, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x05:
+isr_0x05:
 	movl $5, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x06:
+isr_0x06:
 	movl $6, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x07:
+isr_0x07:
 	movl $7, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x08:
+isr_0x08:
 	popq %rsi
 
 	movl $8, %edi
-	call isrerrorcode
+	call isr_error_code
 
 	jmp hang
 
-isr0x09:
+isr_0x09:
 	movl $9, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x0A:
+isr_0x0A:
 	popq %rsi
 
 	movl $0xA, %edi
-	call isrerrorcode
+	call isr_error_code
 
 	jmp hang
 
-isr0x0B:
+isr_0x0B:
 	popq %rsi
 
 	movl $0xB, %edi
-	call isrerrorcode
+	call isr_error_code
 
 	jmp hang
 
-isr0x0C:
+isr_0x0C:
 	popq %rsi
 
 	movl $0xC, %edi
-	call isrerrorcode
+	call isr_error_code
 
 	jmp hang
 
-isr0x0D:
+isr_0x0D:
 	popq %rsi
 
 	movl $0xD, %edi
-	call isrerrorcode
+	call isr_error_code
 
 	jmp hang
 
-isr0x0E:
+isr_0x0E:
 	popq %rdi
 
 	movq %cr2, %rsi
-	call isrpagefault
+	call isr_pagefault
 
 	jmp hang
 
-isr0x0F:
+isr_0x0F:
 	movl $0xF, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x10:
+isr_0x10:
 	movl $0x10, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x11:
+isr_0x11:
 	popq %rsi
 
 	movl $0x11, %edi
-	call isrerrorcode
+	call isr_error_code
 
 	jmp hang
 
-isr0x12:
+isr_0x12:
 	movl $0x12, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x13:
+isr_0x13:
 	movl $0x13, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x14:
+isr_0x14:
 	movl $0x14, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x15:
+isr_0x15:
 	popq %rsi
 
 	movl $0x15, %edi
-	call isrerrorcode
+	call isr_error_code
 
 	jmp hang
 
-isr0x16:
+isr_0x16:
 	movl $0x16, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x17:
+isr_0x17:
 	movl $0x17, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x18:
+isr_0x18:
 	movl $0x18, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x19:
+isr_0x19:
 	movl $0x19, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x1A:
+isr_0x1A:
 	movl $0x1A, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x1B:
+isr_0x1B:
 	movl $0x1B, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x1C:
+isr_0x1C:
 	movl $0x1C, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x1D:
+isr_0x1D:
 	popq %rsi
 
 	movl $0x1D, %edi
-	call isrerrorcode
+	call isr_error_code
 
 	jmp hang
 
-isr0x1E:
+isr_0x1E:
 	popq %rsi
 
 	movl $0x1E, %edi
-	call isrerrorcode
+	call isr_error_code
 
 	jmp hang
 
-isr0x1F:
+isr_0x1F:
 	movl $0x1F, %edi
-	call isrcommon
+	call isr_common
 
 	jmp hang
 
-isr0x20:
-	PUSHALL
+isr_0x20:
+	PUSH_ALL
 
-	call isrpit
+	call isr_pit
 	movb $0x20, %al
 	outb %al, $0x20
 
-	POPALL
+	POP_ALL
 
 	iretq
 
-isr0x21:
-	PUSHALL
+isr_0x21:
+	PUSH_ALL
 
-	inb $PS2DATAPORT, %al
+	inb $PS2_DATA_PORT, %al
 	movl $0x21, %edi
-	call isrcommon
+	call isr_common
 	movb $0x20, %al
 	outb %al, $0x20
 
-	POPALL
+	POP_ALL
 
 	iretq
 
-ISRPIC1 0x22
-ISRPIC1 0x23
-ISRPIC1 0x24
-ISRPIC1 0x25
-ISRPIC1 0x26
+ISR_PIC1 0x22
+ISR_PIC1 0x23
+ISR_PIC1 0x24
+ISR_PIC1 0x25
+ISR_PIC1 0x26
 
-isr0x27:
-	PUSHALL
+isr_0x27:
+	PUSH_ALL
 
 	movb $0xB, %al
 	outb %al, $0x20
@@ -393,30 +393,30 @@ isr0x27:
 
 	jz 0f
 
-	call isrcommon
+	call isr_common
 	movb $0x20, %al
 	outb %al, $0x20
 
 	jmp 1f
 
 0:
-	call isrspurious
+	call isr_spurious
 
 1:
-	POPALL
+	POP_ALL
 
 	iretq
 
-ISRPIC2 0x28
-ISRPIC2 0x29
-ISRPIC2 0x2A
-ISRPIC2 0x2B
-ISRPIC2 0x2C
-ISRPIC2 0x2D
-ISRPIC2 0x2E
+ISR_PIC2 0x28
+ISR_PIC2 0x29
+ISR_PIC2 0x2A
+ISR_PIC2 0x2B
+ISR_PIC2 0x2C
+ISR_PIC2 0x2D
+ISR_PIC2 0x2E
 
-isr0x2F:
-	PUSHALL
+isr_0x2F:
+	PUSH_ALL
 
 	movb $0xB, %al
 	outb %al, $0xA0
@@ -426,38 +426,38 @@ isr0x2F:
 
 	jz 0f
 
-	call isrcommon
+	call isr_common
 	movb $0x20, %al
 	outb %al, $0xA0
 
 	jmp 1f
 
 0:
-	call isrspurious
+	call isr_spurious
 	movb $0x20, %al
 
 1:
 	outb %al, $0x20
 
-	POPALL
+	POP_ALL
 
 	iretq
 
-isr0x30:
-	PUSHALL
+isr_0x30:
+	PUSH_ALL
 
-	call isrlapictimer
+	call isr_lapic_timer
 
-	POPALL
+	POP_ALL
 
 	iretq
 
-isr0x3F:
-	PUSHALL
+isr_0x3F:
+	PUSH_ALL
 
-	call lapicack
+	call lapic_ack
 
-	POPALL
+	POP_ALL
 
 	iretq
 
@@ -466,70 +466,70 @@ isr0x3F:
 .align 16
 
 idt:
-	IDTENTRY 0x00, TRAP
-	IDTENTRY 0x01, TRAP
-	IDTENTRY 0x02, INTERRUPT
-	IDTENTRY 0x03, TRAP
-	IDTENTRY 0x04, TRAP
-	IDTENTRY 0x05, TRAP
-	IDTENTRY 0x06, TRAP
-	IDTENTRY 0x07, TRAP
-	IDTENTRY 0x08, TRAP
-	IDTENTRY 0x09, TRAP
-	IDTENTRY 0x0A, TRAP
-	IDTENTRY 0x0B, TRAP
-	IDTENTRY 0x0C, TRAP
-	IDTENTRY 0x0D, TRAP
-	IDTENTRY 0x0E, TRAP
-	IDTENTRY 0x0F, TRAP
-	IDTENTRY 0x10, TRAP
-	IDTENTRY 0x11, TRAP
-	IDTENTRY 0x12, TRAP
-	IDTENTRY 0x13, TRAP
-	IDTENTRY 0x14, TRAP
-	IDTENTRY 0x15, TRAP
-	IDTENTRY 0x16, TRAP
-	IDTENTRY 0x17, TRAP
-	IDTENTRY 0x18, TRAP
-	IDTENTRY 0x19, TRAP
-	IDTENTRY 0x1A, TRAP
-	IDTENTRY 0x1B, TRAP
-	IDTENTRY 0x1C, TRAP
-	IDTENTRY 0x1D, TRAP
-	IDTENTRY 0x1E, TRAP
-	IDTENTRY 0x1F, TRAP
-	IDTENTRY 0x20, INTERRUPT
-	IDTENTRY 0x21, INTERRUPT
-	IDTENTRY 0x22, INTERRUPT
-	IDTENTRY 0x23, INTERRUPT
-	IDTENTRY 0x24, INTERRUPT
-	IDTENTRY 0x25, INTERRUPT
-	IDTENTRY 0x26, INTERRUPT
-	IDTENTRY 0x27, INTERRUPT
-	IDTENTRY 0x28, INTERRUPT
-	IDTENTRY 0x29, INTERRUPT
-	IDTENTRY 0x2A, INTERRUPT
-	IDTENTRY 0x2B, INTERRUPT
-	IDTENTRY 0x2C, INTERRUPT
-	IDTENTRY 0x2D, INTERRUPT
-	IDTENTRY 0x2E, INTERRUPT
-	IDTENTRY 0x2F, INTERRUPT
-	IDTENTRY 0x30, INTERRUPT
-	IDTENTRY 0x3F, INTERRUPT
-	IDTENTRY 0x3F, INTERRUPT
-	IDTENTRY 0x3F, INTERRUPT
-	IDTENTRY 0x3F, INTERRUPT
-	IDTENTRY 0x3F, INTERRUPT
-	IDTENTRY 0x3F, INTERRUPT
-	IDTENTRY 0x3F, INTERRUPT
-	IDTENTRY 0x3F, INTERRUPT
-	IDTENTRY 0x3F, INTERRUPT
-	IDTENTRY 0x3F, INTERRUPT
-	IDTENTRY 0x3F, INTERRUPT
-	IDTENTRY 0x3F, INTERRUPT
-	IDTENTRY 0x3F, INTERRUPT
-	IDTENTRY 0x3F, INTERRUPT
-	IDTENTRY 0x3F, INTERRUPT
+	IDT_ENTRY 0x00, TRAP
+	IDT_ENTRY 0x01, TRAP
+	IDT_ENTRY 0x02, INTERRUPT
+	IDT_ENTRY 0x03, TRAP
+	IDT_ENTRY 0x04, TRAP
+	IDT_ENTRY 0x05, TRAP
+	IDT_ENTRY 0x06, TRAP
+	IDT_ENTRY 0x07, TRAP
+	IDT_ENTRY 0x08, TRAP
+	IDT_ENTRY 0x09, TRAP
+	IDT_ENTRY 0x0A, TRAP
+	IDT_ENTRY 0x0B, TRAP
+	IDT_ENTRY 0x0C, TRAP
+	IDT_ENTRY 0x0D, TRAP
+	IDT_ENTRY 0x0E, TRAP
+	IDT_ENTRY 0x0F, TRAP
+	IDT_ENTRY 0x10, TRAP
+	IDT_ENTRY 0x11, TRAP
+	IDT_ENTRY 0x12, TRAP
+	IDT_ENTRY 0x13, TRAP
+	IDT_ENTRY 0x14, TRAP
+	IDT_ENTRY 0x15, TRAP
+	IDT_ENTRY 0x16, TRAP
+	IDT_ENTRY 0x17, TRAP
+	IDT_ENTRY 0x18, TRAP
+	IDT_ENTRY 0x19, TRAP
+	IDT_ENTRY 0x1A, TRAP
+	IDT_ENTRY 0x1B, TRAP
+	IDT_ENTRY 0x1C, TRAP
+	IDT_ENTRY 0x1D, TRAP
+	IDT_ENTRY 0x1E, TRAP
+	IDT_ENTRY 0x1F, TRAP
+	IDT_ENTRY 0x20, INTERRUPT
+	IDT_ENTRY 0x21, INTERRUPT
+	IDT_ENTRY 0x22, INTERRUPT
+	IDT_ENTRY 0x23, INTERRUPT
+	IDT_ENTRY 0x24, INTERRUPT
+	IDT_ENTRY 0x25, INTERRUPT
+	IDT_ENTRY 0x26, INTERRUPT
+	IDT_ENTRY 0x27, INTERRUPT
+	IDT_ENTRY 0x28, INTERRUPT
+	IDT_ENTRY 0x29, INTERRUPT
+	IDT_ENTRY 0x2A, INTERRUPT
+	IDT_ENTRY 0x2B, INTERRUPT
+	IDT_ENTRY 0x2C, INTERRUPT
+	IDT_ENTRY 0x2D, INTERRUPT
+	IDT_ENTRY 0x2E, INTERRUPT
+	IDT_ENTRY 0x2F, INTERRUPT
+	IDT_ENTRY 0x30, INTERRUPT
+	IDT_ENTRY 0x3F, INTERRUPT
+	IDT_ENTRY 0x3F, INTERRUPT
+	IDT_ENTRY 0x3F, INTERRUPT
+	IDT_ENTRY 0x3F, INTERRUPT
+	IDT_ENTRY 0x3F, INTERRUPT
+	IDT_ENTRY 0x3F, INTERRUPT
+	IDT_ENTRY 0x3F, INTERRUPT
+	IDT_ENTRY 0x3F, INTERRUPT
+	IDT_ENTRY 0x3F, INTERRUPT
+	IDT_ENTRY 0x3F, INTERRUPT
+	IDT_ENTRY 0x3F, INTERRUPT
+	IDT_ENTRY 0x3F, INTERRUPT
+	IDT_ENTRY 0x3F, INTERRUPT
+	IDT_ENTRY 0x3F, INTERRUPT
+	IDT_ENTRY 0x3F, INTERRUPT
 
 idtr:
 	.word idtr - idt - 1

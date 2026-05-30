@@ -18,5 +18,5 @@ SECTIONS{
 		*(.bss*)
 	}
 
-	kernelend = .;
+	kernel_end = .;
 }

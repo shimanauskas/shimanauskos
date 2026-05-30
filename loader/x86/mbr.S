@@ -3,7 +3,7 @@
 
 .include "dap.S"
 
-.set LOADERPADDR, 0x7E00
+.set LOADER_PADDR, 0x7E00
 
 .set BOOTABLE, 0x80
 
@@ -38,34 +38,34 @@ boot:
 
 # Enable A20.
 
-	call flushps2input
-	movb $DISABLEPS2KEYBOARD, %al
-	outb %al, $PS2CMDPORT
+	call flush_ps2_input
+	movb $DISABLE_PS2_KEYBOARD, %al
+	outb %al, $PS2_CMD_PORT
 
-	call flushps2input
-	movb $READPS2OUTPUTPORT, %al
-	outb %al, $PS2CMDPORT
+	call flush_ps2_input
+	movb $READ_PS2_OUTPUT_PORT, %al
+	outb %al, $PS2_CMD_PORT
 
-	call waitforps2output
-	inb $PS2DATAPORT, %al
+	call wait_for_ps2_output
+	inb $PS2_DATA_PORT, %al
 
 	pushw %ax
 
-	call flushps2input
-	movb $WRITEPS2OUTPUTPORT, %al
-	outb %al, $PS2CMDPORT
+	call flush_ps2_input
+	movb $WRITE_PS2_OUTPUT_PORT, %al
+	outb %al, $PS2_CMD_PORT
 
 	popw %ax
 
-	call flushps2input
-	orb $ENABLEA20, %al
-	outb %al, $PS2DATAPORT
+	call flush_ps2_input
+	orb $ENABLE_A20, %al
+	outb %al, $PS2_DATA_PORT
 
-	call flushps2input
-	movb $ENABLEPS2KEYBOARD, %al
-	outb %al, $PS2CMDPORT
+	call flush_ps2_input
+	movb $ENABLE_PS2_KEYBOARD, %al
+	outb %al, $PS2_CMD_PORT
 
-	call flushps2input
+	call flush_ps2_input
 
 # Load loader.
 
@@ -79,22 +79,22 @@ boot:
 # Get memory map.
 
 	xorl %ebx, %ebx
-	movw $E820START, %di
+	movw $E820_START, %di
 
 0:
-	cmpw $E820LIMIT, %di
+	cmpw $E820_LIMIT, %di
 
 	jg 0f
 
 	movl $0xE820, %eax
-	movl $E820ENTRYSIZE, %ecx # Requested entry size.
+	movl $E820_ENTRY_SIZE, %ecx # Requested entry size.
 	movl $0x534D4150, %edx # Big-endian "SMAP".
-	movl $E820ACPIUSABLE, 20(%di) # In case we get a 20 byte entry.
+	movl $E820_ACPI_USABLE, 20(%di) # In case we get a 20 byte entry.
 	int $0x15
 
 	jc 0f
 
-	addw $E820ENTRYSIZE, %di
+	addw $E820_ENTRY_SIZE, %di
 	testl %ebx, %ebx
 
 	jnz 0b
@@ -103,19 +103,19 @@ boot:
 	cld
 
 	xorl %eax, %eax
-	movw $E820ENTRYSIZE / 4, %cx
+	movw $E820_ENTRY_SIZE / 4, %cx
 	rep stosl
 
 	popw %dx # Restore boot drive number.
 
-	jmp LOADERPADDR
+	jmp LOADER_PADDR
 
-flushps2input:
+flush_ps2_input:
 	pushw %ax
 
 0:
-	inb $PS2STATUSPORT, %al
-	testb $PS2INPUTFULL, %al
+	inb $PS2_STATUS_PORT, %al
+	testb $PS2_INPUT_FULL, %al
 
 	jnz 0b
 
@@ -123,12 +123,12 @@ flushps2input:
 
 	ret
 
-waitforps2output:
+wait_for_ps2_output:
 	pushw %ax
 
 0:
-	inb $PS2STATUSPORT, %al
-	testb $PS2OUTPUTFULL, %al
+	inb $PS2_STATUS_PORT, %al
+	testb $PS2_OUTPUT_FULL, %al
 
 	jz 0b
 
@@ -141,7 +141,7 @@ waitforps2output:
 .align 16
 
 dap:
-	DAP 1, LOADERPADDR, 3
+	DAP 1, LOADER_PADDR, 3
 
 msg:
 	.asciz "MBR: Can not load loader"

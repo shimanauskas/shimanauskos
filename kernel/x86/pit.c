@@ -8,8 +8,8 @@
 
 #define FREQ 1193182
 
-#define CMDPORT 0x43
-#define DATAPORT 0x40
+#define CMD_PORT 0x43
+#define DATA_PORT 0x40
 
 #define MODE 0 // 16-bit binary mode, interrupt on terminal count.
 #define ACCESS (3 << 4) // Low-byte, high-byte.
@@ -17,28 +17,28 @@
 
 static char tick;
 
-void isrpit(void){
+void isr_pit(void){
 	tick = 1;
 }
 
-void pitsleep(const size_t us){
+void pit_sleep(const size_t us){
 	uint64_t count = (uint64_t)FREQ * us / 1000000;
 
 	if(count & 0xFFFFFFFFFFFF0000){
 		panic("PIT sleep duration too long");
 	}
 
-	interruptsoff();
+	interrupts_off();
 
 	tick = 0;
 
-	outb(CMDPORT, MODE | ACCESS | CHANNEL);
-	outb(DATAPORT, (uint8_t)count);
-	outb(DATAPORT, (uint8_t)(count >> 8));
+	outb(CMD_PORT, MODE | ACCESS | CHANNEL);
+	outb(DATA_PORT, (uint8_t)count);
+	outb(DATA_PORT, (uint8_t)(count >> 8));
 
-	interruptson();
+	interrupts_on();
 
 	while(!tick){
-		spinhint();
+		spin_hint();
 	}
 }
