@@ -3,8 +3,8 @@
 
 .include "dap.S"
 
+.set BOOT_SIG, 0xAA55
 .set LOADER_PADDR, 0x7E00
-
 .set BOOTABLE, 0x80
 
 .macro PARTITION flag, type, start, len
@@ -38,6 +38,18 @@ boot:
 
 # Enable A20.
 
+	notw %ax
+	movw %ax, %fs
+
+	movw $0x7DFE, %si
+	movw $0x7E0E, %di
+
+	notw %ds:(%si)
+
+	cmpw $BOOT_SIG, %fs:(%di)
+
+	jne 0f
+
 	call flush_ps2_input
 	movb $DISABLE_PS2_KEYBOARD, %al
 	outb %al, $PS2_CMD_PORT
@@ -66,6 +78,8 @@ boot:
 	outb %al, $PS2_CMD_PORT
 
 	call flush_ps2_input
+
+0:
 
 # Load loader.
 
@@ -156,4 +170,4 @@ PARTITION 0, 0, 0, 0
 PARTITION 0, 0, 0, 0
 PARTITION 0, 0, 0, 0
 
-.word 0xAA55
+.word BOOT_SIG
