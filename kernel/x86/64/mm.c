@@ -74,7 +74,7 @@ static int table_empty(uint64_t *entry){
 uint64_t alloc_frame(void){
 	uint64_t frame;
 
-	if(frame_stack >= (uint64_t *)FRAME_STACK_START){
+	if(frame_stack == (uint64_t *)FRAME_STACK_START){
 		panic("Out of memory");
 	}
 
@@ -96,7 +96,7 @@ uint64_t alloc_frame(void){
 void free_frame(uint64_t frame){
 	frame &= PADDR_MASK & ~PAGE_MASK;
 
-	if((uint64_t)frame_stack <= frame_stack_page){
+	if((uint64_t)frame_stack == frame_stack_page){
 		frame_stack_page -= PAGE;
 		map_page(frame_stack_page, frame, PRESENT | RW);
 	}else{
