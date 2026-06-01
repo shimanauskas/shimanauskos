@@ -38,17 +38,10 @@ boot:
 
 # Enable A20.
 
-	notw %ax
-	movw %ax, %fs
+	call check_a20
+	testw $1, %ax
 
-	movw $0x7DFE, %si
-	movw $0x7E0E, %di
-
-	notw %ds:(%si)
-
-	cmpw $BOOT_SIG, %fs:(%di)
-
-	jne 0f
+	jnz 0f
 
 	call flush_ps2_input
 	movb $DISABLE_PS2_KEYBOARD, %al
@@ -123,6 +116,36 @@ boot:
 	popw %dx # Restore boot drive number.
 
 	jmp LOADER_PADDR
+
+# Out: ax - A20 line status flag.
+
+check_a20:
+	pushw %si
+	pushw %di
+	pushw %es
+
+	movw $0xFFFF, %ax
+	movw %ax, %es
+	xorw %ax, %ax
+
+	movw $0x7DFE, %di
+	movw $0x7E0E, %si
+
+	notw %ds:(%di)
+	cmpw $BOOT_SIG, %es:(%si)
+
+	je 0f
+
+	movw $1, %ax
+
+0:
+	movw $BOOT_SIG, %ds:(%di)
+
+	popw %es
+	popw %di
+	popw %si
+
+	ret
 
 flush_ps2_input:
 	pushw %ax
