@@ -43,6 +43,14 @@ boot:
 
 	jnz 0f
 
+	movw $0x2401, %ax
+	int $0x15
+
+	call check_a20
+	testw $1, %ax
+
+	jnz 0f
+
 	call flush_ps2_input
 	movb $DISABLE_PS2_KEYBOARD, %al
 	outb %al, $PS2_CMD_PORT
