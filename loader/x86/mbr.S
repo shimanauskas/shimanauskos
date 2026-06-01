@@ -187,6 +187,7 @@ wait_for_ps2_output:
 
 	ret
 
+.include "print.S"
 .include "panic.S"
 
 .align 16
@@ -194,11 +195,14 @@ wait_for_ps2_output:
 dap:
 	DAP 1, LOADER_PADDR, 3
 
+component_prefix:
+	.asciz "MBR: "
+
 msg_a20:
-	.asciz "MBR: Can not enable A20 line"
+	.asciz "Can not enable A20 line"
 
 msg_load:
-	.asciz "MBR: Can not load loader"
+	.asciz "Can not load loader"
 
 . = 440
 

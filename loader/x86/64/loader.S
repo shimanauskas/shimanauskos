@@ -111,6 +111,7 @@ _start:
 
 	ljmp $8, $trampoline
 
+.include "print.S"
 .include "panic.S"
 
 # In: eax - starting page frame;
@@ -163,8 +164,11 @@ gdtr:
 	.word gdtr - gdt - 1
 	.quad gdt
 
+component_prefix:
+	.asciz "Loader: "
+
 msg:
-	.asciz "Loader: Can not load kernel"
+	.asciz "Can not load kernel"
 
 . = 0x200
 
