@@ -72,6 +72,12 @@ boot:
 
 	call flush_ps2_input
 
+	call check_a20
+	testw $1, %ax
+	movw $msg_a20, %si
+
+	jz panic
+
 0:
 
 # Load loader.
@@ -79,7 +85,7 @@ boot:
 	movb $0x42, %ah
 	movw $dap, %si
 	int $0x13
-	movw $msg, %si
+	movw $msg_load, %si
 
 	jc panic
 
@@ -180,7 +186,10 @@ wait_for_ps2_output:
 dap:
 	DAP 1, LOADER_PADDR, 3
 
-msg:
+msg_a20:
+	.asciz "MBR: Can not enable A20 line"
+
+msg_load:
 	.asciz "MBR: Can not load loader"
 
 . = 440
