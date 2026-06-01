@@ -39,7 +39,7 @@ boot:
 # Enable A20.
 
 	call check_a20
-	testw $1, %ax
+	testb $1, %al
 
 	jnz 0f
 
@@ -47,7 +47,7 @@ boot:
 	int $0x15
 
 	call check_a20
-	testw $1, %ax
+	testb $1, %al
 
 	jnz 0f
 
@@ -81,7 +81,7 @@ boot:
 	call flush_ps2_input
 
 	call check_a20
-	testw $1, %ax
+	testb $1, %al
 	movw $msg_a20, %si
 
 	jz panic
