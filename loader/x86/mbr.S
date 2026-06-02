@@ -108,14 +108,14 @@ boot:
 	jg 0f
 
 	movl $0xE820, %eax
-	movl $E820_ENTRY_SIZE, %ecx # Requested entry size.
+	movl $24, %ecx # Requested entry size.
 	movl $0x534D4150, %edx # Big-endian "SMAP".
 	movl $E820_ACPI_USABLE, 20(%di) # In case we get a 20 byte entry.
 	int $0x15
 
 	jc 0f
 
-	addw $E820_ENTRY_SIZE, %di
+	addw $24, %di
 	testl %ebx, %ebx
 
 	jnz 0b
@@ -124,7 +124,7 @@ boot:
 	cld
 
 	xorl %eax, %eax
-	movw $E820_ENTRY_SIZE / 4, %cx
+	movw $24 / 4, %cx
 	rep stosl
 
 	popw %dx # Restore boot drive number.

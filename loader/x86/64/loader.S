@@ -146,7 +146,7 @@ trampoline:
 	movw %ax, %gs
 	movw %ax, %ss
 	movl $0x7C00, %esp
-	movq $KERNEL_VADDR, %rax
+	movq $0xFFFFFFFF80000000, %rax
 
 	jmp *%rax
 
@@ -204,7 +204,7 @@ ap_trampoline:
 	movw %ax, %fs
 	movw %ax, %gs
 	movw %ax, %ss
-	movq $KERNEL_VADDR + AP_ENTRY_OFFSET, %rax
+	movq $0xFFFFFFFF80000000 + AP_ENTRY_OFFSET, %rax
 
 	jmp *%rax
 

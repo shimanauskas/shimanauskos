@@ -70,12 +70,12 @@ isr_\n:
 .endm
 
 .macro IDT_ENTRY n, type
-	.word (isr_\n - _start + KERNEL_VADDR) & 0xFFFF
+	.word (isr_\n - _start + 0xFFFFFFFF80000000) & 0xFFFF
 	.word 8
 	.byte 0
 	.byte 0x80 | \type
-	.word (isr_\n - _start + KERNEL_VADDR) >> 16 & 0xFFFF
-	.quad (isr_\n - _start + KERNEL_VADDR) >> 32
+	.word (isr_\n - _start + 0xFFFFFFFF80000000) >> 16 & 0xFFFF
+	.quad (isr_\n - _start + 0xFFFFFFFF80000000) >> 32
 .endm
 
 .global _start

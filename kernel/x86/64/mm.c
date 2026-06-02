@@ -11,8 +11,7 @@
 #include <panic.h>
 #include <string.h>
 
-#define ZERO_PAGE_OFFSET 0x10000
-#define ZERO_PAGE (KERNEL_VADDR + ZERO_PAGE_OFFSET)
+#define ZERO_PAGE (0xFFFFFFFF80000000 + 0x10000)
 
 #define VADDR_MASK 0xFFFFFFFFFFFF
 #define PADDR_MASK 0xFFFFFFFFFFFFF
@@ -26,8 +25,8 @@ typedef struct {
 	uint32_t acpi;
 } E820Entry;
 
-static uint64_t *frame_stack = (uint64_t *)FRAME_STACK_START;
-static uint64_t frame_stack_page = (uint64_t)FRAME_STACK_START - PAGE;
+static uint64_t *frame_stack = (uint64_t *)0xFFFFFFFF80000000;
+static uint64_t frame_stack_page = (uint64_t)0xFFFFFFFF80000000 - PAGE;
 
 static uint64_t *pml1 = (uint64_t *)0xFFFF800000000000;
 static uint64_t *pml2 = (uint64_t *)0xFFFF804000000000;
@@ -72,7 +71,7 @@ static int table_empty(uint64_t *entry){
 uint64_t alloc_frame(void){
 	uint64_t frame;
 
-	if(frame_stack == (uint64_t *)FRAME_STACK_START){
+	if(frame_stack == (uint64_t *)0xFFFFFFFF80000000){
 		panic("Out of memory");
 	}
 

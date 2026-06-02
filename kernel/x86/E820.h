@@ -1,6 +1,5 @@
 #define E820_START 0x500
-#define E820_ENTRY_SIZE 24
-#define E820_LIMIT (0x1000 - E820_ENTRY_SIZE * 2)
+#define E820_LIMIT (0x1000 - 24 * 2)
 
 #define E820_ACPI_USABLE 1
 #define E820_ACPI_MASK 3
