@@ -46,7 +46,7 @@ boot:
 	movw $0x2401, %ax
 	int $0x15
 
-	call check_a20
+	call poll_a20
 	testb $1, %al
 
 	jnz 0f
@@ -80,7 +80,7 @@ boot:
 
 	call flush_ps2_input
 
-	call check_a20
+	call poll_a20
 	testb $1, %al
 	movw $msg_a20, %si
 
@@ -158,6 +158,26 @@ check_a20:
 	popw %es
 	popw %di
 	popw %si
+
+	ret
+
+# Out: ax - A20 line status flag.
+
+poll_a20:
+	pushw %cx
+
+	movw $0xFFFF, %cx
+
+0:
+	call check_a20
+	testb $1, %al
+
+	jnz 0f
+
+	loop 0b
+
+0:
+	popw %cx
 
 	ret
 
