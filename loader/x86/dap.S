@@ -1,4 +1,4 @@
-.macro DAP lba, dest, len
+.macro DISK_ADDR_PACKET lba, dest, len
 	.word 16 # Size of this structure.
 	.word \len
 	.word \dest & 0xFFFF # Offset.

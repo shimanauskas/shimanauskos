@@ -213,7 +213,7 @@ wait_for_ps2_output:
 .align 16
 
 dap:
-	DAP 1, LOADER_PADDR, 3
+	DISK_ADDR_PACKET 1, LOADER_PADDR, 3
 
 component_prefix:
 	.asciz "MBR: "

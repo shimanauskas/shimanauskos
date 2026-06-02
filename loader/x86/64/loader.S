@@ -153,7 +153,7 @@ trampoline:
 .align 16
 
 dap:
-	DAP 4, KERNEL_PADDR, 64
+	DISK_ADDR_PACKET 4, KERNEL_PADDR, 64
 
 gdt:
 	.quad 0
