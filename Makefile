@@ -33,6 +33,11 @@ LOADER/x86/64/OBJ = \
 	loader/x86/mbr.o \
 	loader/x86/64/loader.o
 
+LOADER/x86/MODULES = \
+	loader/x86/dap.S \
+	loader/x86/panic.S \
+	loader/x86/print.S
+
 OBJ = \
 	$(KERNEL/OBJ) \
 	$(LIB/OBJ) \
@@ -75,11 +80,11 @@ lib/lib.a: $(LIB/OBJ)
 target:
 	mkdir -p target/$(ARCH)
 
-target/x86/mbr: loader/x86/mbr.o
+target/x86/mbr: loader/x86/mbr.o  $(LOADER/x86/MODULES)
 	$(LD) -o target/x86/mbr --oformat binary -Ttext 0x7C00 \
 	loader/x86/mbr.o
 
-target/x86/64/loader: loader/x86/64/loader.o
+target/x86/64/loader: loader/x86/64/loader.o $(LOADER/x86/MODULES)
 	$(LD) -o target/x86/64/loader --oformat binary -Ttext 0x7E00 \
 	loader/x86/64/loader.o
 
