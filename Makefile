@@ -96,7 +96,7 @@ target/x86/64/disk: target/x86/mbr target/x86/64/loader target/x86/64/kernel
 	dd if=/dev/zero of=target/x86/64/disk count=68
 	dd if=target/x86/mbr of=target/x86/64/disk conv=notrunc
 	dd if=target/x86/64/loader of=target/x86/64/disk conv=notrunc seek=1
-	dd if=target/x86/64/kernel of=target/x86/64/disk conv=notrunc seek=4
+	dd if=target/x86/64/kernel of=target/x86/64/disk conv=notrunc seek=3
 
 run/x86/64:
 	qemu-system-x86_64 -drive format=raw,file=target/x86/64/disk \

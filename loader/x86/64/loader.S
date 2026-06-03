@@ -153,7 +153,7 @@ trampoline:
 .align 16
 
 dap:
-	DISK_ADDR_PACKET 4, 0x10000, 64
+	DISK_ADDR_PACKET 3, 0x10000, 64
 
 gdt:
 	.quad 0
@@ -208,4 +208,4 @@ ap_trampoline:
 
 	jmp *%rax
 
-. = 0x600
+. = 0x400

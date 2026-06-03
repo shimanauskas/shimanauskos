@@ -220,7 +220,7 @@ wait_for_ps2_output:
 .align 16
 
 dap:
-	DISK_ADDR_PACKET 1, 0x7E00, 3
+	DISK_ADDR_PACKET 1, 0x7E00, 2
 
 component_prefix:
 	.asciz "MBR: "
@@ -236,7 +236,7 @@ msg_load:
 .skip 4 # Unique disk ID.
 .skip 2 # Reserved.
 
-PARTITION BOOTABLE, 0x7F, 4, 64
+PARTITION BOOTABLE, 0x7F, 3, 64
 PARTITION 0, 0, 0, 0
 PARTITION 0, 0, 0, 0
 PARTITION 0, 0, 0, 0

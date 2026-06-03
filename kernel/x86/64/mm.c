@@ -11,7 +11,7 @@
 #include <panic.h>
 #include <string.h>
 
-#define ZERO_PAGE (0xFFFFFFFF80000000 + 0x10000)
+#define ZERO_PAGE (0xFFFFFFFF80000000 + 0x8000)
 
 #define VADDR_MASK 0xFFFFFFFFFFFF
 #define PADDR_MASK 0xFFFFFFFFFFFFF
