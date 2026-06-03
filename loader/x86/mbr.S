@@ -3,7 +3,6 @@
 
 .include "dap.S"
 
-.set LOADER_PADDR, 0x7E00
 .set BOOTABLE, 0x80
 
 .macro PARTITION flag, type, lba, len
@@ -128,7 +127,7 @@ boot:
 
 	popw %dx # Restore boot drive number.
 
-	jmp LOADER_PADDR
+	jmp 0x7E00
 
 # Out: ax - A20 status flag.
 
@@ -221,7 +220,7 @@ wait_for_ps2_output:
 .align 16
 
 dap:
-	DISK_ADDR_PACKET 1, LOADER_PADDR, 3
+	DISK_ADDR_PACKET 1, 0x7E00, 3
 
 component_prefix:
 	.asciz "MBR: "

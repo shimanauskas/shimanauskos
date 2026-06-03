@@ -82,7 +82,7 @@ _start:
 	movw $0x7000, %di
 	movl $0x76000 | PRESENT | RW, (%di)
 
-	movl $KERNEL_PADDR | PRESENT | RW, %eax
+	movl $0x10000 | PRESENT | RW, %eax
 	movw $8, %cx
 	movw $0x6000, %di
 	call map
@@ -153,7 +153,7 @@ trampoline:
 .align 16
 
 dap:
-	DISK_ADDR_PACKET 4, KERNEL_PADDR, 64
+	DISK_ADDR_PACKET 4, 0x10000, 64
 
 gdt:
 	.quad 0
