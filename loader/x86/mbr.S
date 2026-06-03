@@ -3,7 +3,6 @@
 
 .include "dap.S"
 
-.set BOOT_SIG, 0xAA55
 .set LOADER_PADDR, 0x7E00
 .set BOOTABLE, 0x80
 
@@ -134,30 +133,39 @@ boot:
 # Out: ax - A20 line status flag.
 
 check_a20:
+	pushw %dx
 	pushw %si
 	pushw %di
 	pushw %es
 
 	movw $0xFFFF, %ax
 	movw %ax, %es
+
 	xorw %ax, %ax
 
-	movw $0x7DFE, %di
-	movw $0x7E0E, %si
+	movw $0x7DFE, %si
+	movw $0x7E0E, %di
 
-	notw %ds:(%di)
-	cmpw $BOOT_SIG, %es:(%si)
+	movw %ds:(%si), %dx
+	cmpw %dx, %es:(%di)
 
-	je 0f
+	jne 0f
 
-	movw $1, %ax
+	notw %ds:(%si)
+	movw %ds:(%si), %dx
+	cmpw %dx, %es:(%di)
+	notw %ds:(%si)
+
+	je 1f
 
 0:
-	movw $BOOT_SIG, %ds:(%di)
+	movw $1, %ax
 
+1:
 	popw %es
 	popw %di
 	popw %si
+	popw %dx
 
 	ret
 
@@ -234,4 +242,4 @@ PARTITION 0, 0, 0, 0
 PARTITION 0, 0, 0, 0
 PARTITION 0, 0, 0, 0
 
-.word BOOT_SIG
+.word 0xAA55
