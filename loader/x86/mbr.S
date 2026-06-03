@@ -130,7 +130,7 @@ boot:
 
 	jmp LOADER_PADDR
 
-# Out: ax - A20 line status flag.
+# Out: ax - A20 status flag.
 
 check_a20:
 	pushw %dx
@@ -169,7 +169,7 @@ check_a20:
 
 	ret
 
-# Out: ax - A20 line status flag.
+# Out: ax - A20 status flag.
 
 poll_a20:
 	pushw %cx
@@ -227,7 +227,7 @@ component_prefix:
 	.asciz "MBR: "
 
 msg_a20:
-	.asciz "Can not enable A20 line"
+	.asciz "Can not enable A20"
 
 msg_load:
 	.asciz "Can not load loader"
