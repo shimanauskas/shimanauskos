@@ -6,12 +6,12 @@
 .set LOADER_PADDR, 0x7E00
 .set BOOTABLE, 0x80
 
-.macro PARTITION flag, type, start, len
+.macro PARTITION flag, type, lba, len
 	.byte \flag
 	.skip 3
 	.byte \type
 	.skip 3
-	.long \start
+	.long \lba
 	.long \len
 .endm
 
