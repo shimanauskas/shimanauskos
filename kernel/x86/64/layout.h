@@ -1,2 +1,1 @@
-#define KERNEL_PADDR 0x10000
 #define AP_ENTRY_OFFSET 8
