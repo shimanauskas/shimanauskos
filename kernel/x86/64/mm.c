@@ -21,7 +21,7 @@ typedef struct {
 } E820Entry;
 
 static uint64_t *frame_stack = (uint64_t *)0xFFFFFFFF80000000;
-static uint64_t frame_stack_page = (uint64_t)0xFFFFFFFF80000000 - PAGE;
+static uint64_t frame_stack_page = (uint64_t)0xFFFFFFFF80000000;
 
 static uint64_t *pml1 = (uint64_t *)0xFFFF800000000000;
 static uint64_t *pml2 = (uint64_t *)0xFFFF804000000000;

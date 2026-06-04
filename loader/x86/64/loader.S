@@ -39,8 +39,8 @@ _start:
 	# Clear page tables.
 
 	xorl %eax, %eax
-	movw $PAGE * 10 / 4, %cx
-	movw $0x6000, %di
+	movw $PAGE * 9 / 4, %cx
+	movw $0x7000, %di
 	rep stosl
 
 	# Identity map the first 1MiB.
@@ -64,7 +64,7 @@ _start:
 	movw $0xF800, %di
 	movl $0x7F000 | PRESENT | RW, (%di)
 
-	# Map the first page for the frame stack.
+	# Map PML4 through PML2 for the frame stack.
 
 	movw $0xFFF8, %di
 	movl $0x7B000 | PRESENT | RW, (%di)
@@ -75,20 +75,17 @@ _start:
 	movw $0xAFF8, %di
 	movl $0x79000 | PRESENT | RW, (%di)
 
-	movw $0x9FF8, %di
-	movl $0x78000 | PRESENT | RW, (%di)
-
 	# Map higher-half kernel.
 
 	movw $0xBFF0, %di
-	movl $0x77000 | PRESENT | RW, (%di)
+	movl $0x78000 | PRESENT | RW, (%di)
 
-	movw $0x7000, %di
-	movl $0x76000 | PRESENT | RW, (%di)
+	movw $0x8000, %di
+	movl $0x77000 | PRESENT | RW, (%di)
 
 	movl $0x10000 | PRESENT | RW, %eax
 	movw $8, %cx
-	movw $0x6000, %di
+	movw $0x7000, %di
 	call map
 
 	popw %es
