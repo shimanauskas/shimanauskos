@@ -4,7 +4,6 @@
 #include <E820.h>
 #include <align.h>
 #include <cpu.h>
-#include <layout.h>
 #include <mm.h>
 #include <paging.h>
 #include <panic.h>

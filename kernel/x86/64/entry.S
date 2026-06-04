@@ -1,4 +1,3 @@
-#include <layout.h>
 #include <ps2.h>
 
 .set INTERRUPT, 0xE
