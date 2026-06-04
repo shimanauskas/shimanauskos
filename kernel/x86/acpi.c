@@ -90,22 +90,22 @@ static void *find_rsdp(size_t addr, const size_t end){
 	return 0;
 }
 
-static void *map_sdt(const uint64_t paddr){
-	size_t vaddr = align((size_t)bump_kbreak(0), PAGE);
-	SDTHeader *vsdt = (SDTHeader *)(vaddr + (size_t)(paddr & PAGE_MASK));
-	uint64_t frame = paddr & (uint64_t)~PAGE_MASK;
+static void *map_sdt(uint64_t paddr){
+	SDTHeader *sdt = (SDTHeader *)(curr_kbreak() + (paddr & PAGE_MASK));
 
-	while((size_t)bump_kbreak(0) < (size_t)vsdt + sizeof(SDTHeader)){
-		map_kbreak(frame, PRESENT);
-		frame += PAGE;
+	paddr &= (uint64_t)~PAGE_MASK;
+
+	while(curr_kbreak() < (size_t)sdt + sizeof(SDTHeader)){
+		map_kbreak(paddr, PRESENT);
+		paddr += PAGE;
 	}
 
-	while((size_t)bump_kbreak(0) < (size_t)vsdt + vsdt->size){
-		map_kbreak(frame, PRESENT);
-		frame += PAGE;
+	while(curr_kbreak() < (size_t)sdt + sdt->size){
+		map_kbreak(paddr, PRESENT);
+		paddr += PAGE;
 	}
 
-	return (void *)vsdt;
+	return (void *)sdt;
 }
 
 static void handle_madt(const SDTHeader *sdt){
@@ -201,7 +201,7 @@ void parse_acpi(void){
 	RSDP *rsdp;
 	XSDP *xsdp;
 	size_t ebda = (size_t) *(uint16_t *)0x40E << 4;
-	size_t old_kbreak = align((size_t)bump_kbreak(0), PAGE);
+	size_t old_kbreak = curr_kbreak();
 
 	if(!(rsdp = find_rsdp(ebda, ebda + 1024))){
 		rsdp = find_rsdp(0xE0000, 0x100000);
@@ -218,7 +218,7 @@ void parse_acpi(void){
 		handle_xsdt(map_sdt(xsdp->xsdt));
 	}
 
-	while(old_kbreak < (size_t)bump_kbreak(0)){
+	while(old_kbreak < curr_kbreak()){
 		unmap_kbreak();
 	}
 }

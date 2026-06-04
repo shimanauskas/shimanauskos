@@ -174,11 +174,11 @@ uint64_t unmap_page(uint64_t vaddr){
 void *map_kbreak(uint64_t frame, uint64_t flags){
 	uint64_t ret = kbreak;
 
-	if(align(kbreak, PAGE) == 0){
+	if(kbreak == 0){
 		panic("Out of kernel address space");
 	}
 
-	map_page(align(kbreak, PAGE), frame, flags);
+	map_page(kbreak, frame, flags);
 	kbreak += PAGE;
 
 	return (void *)ret;
@@ -187,32 +187,9 @@ void *map_kbreak(uint64_t frame, uint64_t flags){
 uint64_t unmap_kbreak(void){
 	kbreak -= PAGE;
 
-	return unmap_page(align(kbreak, PAGE));
+	return unmap_page(kbreak);
 }
 
-void *bump_kbreak(ssize_t size){
-	size_t n;
-	uint64_t new_kbreak = kbreak + (uint64_t)size, ret = kbreak;
-
-	if(size > 0){
-		n = (align(new_kbreak, PAGE) - align(kbreak, PAGE)) / PAGE;
-
-		while(n){
-			map_kbreak(alloc_frame(), PRESENT | RW);
-			n--;
-		}
-	}
-
-	if(size < 0){
-		n = (align(kbreak, PAGE) - align(new_kbreak, PAGE)) / PAGE;
-
-		while(n){
-			free_frame(unmap_kbreak());
-			n--;
-		}
-	}
-
-	kbreak = new_kbreak;
-
-	return (void *)ret;
+uint64_t curr_kbreak(void){
+	return kbreak;
 }

@@ -33,11 +33,11 @@ static uint64_t lapic_frame, freq;
 static unsigned int lapics;
 static uint8_t ticks[256], lapic_ids[256], ap_ready, bsp_done;
 
-size_t *ap_stack;
+size_t ap_stack;
 
 static void alloc_stack(void){
-	bump_kbreak(PAGE);
-	ap_stack = bump_kbreak(0);
+	map_kbreak(alloc_frame(), PRESENT | RW);
+	ap_stack = curr_kbreak();
 }
 
 static void wait_for_delivery(void){
