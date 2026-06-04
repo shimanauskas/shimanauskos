@@ -27,6 +27,9 @@ _start:
 
 # Set segments for working with paging.
 
+	pushw %ds
+	pushw %es
+
 	movw $0x7000, %ax
 	movw %ax, %ds
 	movw %ax, %es
@@ -86,10 +89,10 @@ _start:
 	movw $0x6000, %di
 	call map
 
-# Enter long mode.
+	popw %es
+	popw %ds
 
-	xorw %ax, %ax
-	movw %ax, %ds
+# Enter long mode.
 
 	movl $PAE, %eax
 	movl %eax, %cr4
