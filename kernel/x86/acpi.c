@@ -1,6 +1,5 @@
 #include <stddef.h>
 #include <stdint.h>
-#include <unistd.h>
 
 #include <acpi.h>
 #include <align.h>

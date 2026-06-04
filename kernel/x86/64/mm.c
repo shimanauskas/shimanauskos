@@ -1,6 +1,5 @@
 #include <stddef.h>
 #include <stdint.h>
-#include <unistd.h>
 
 #include <E820.h>
 #include <align.h>
