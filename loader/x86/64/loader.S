@@ -43,6 +43,8 @@ _start:
 	movw $0x7000, %di
 	rep stosl
 
+	popw %es
+
 	# Identity map the first 1MiB.
 
 	movw $0xF000, %di
@@ -88,7 +90,6 @@ _start:
 	movw $0x7000, %di
 	call map
 
-	popw %es
 	popw %ds
 
 # Enter long mode.
