@@ -1,7 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <E820.h>
 #include <align.h>
 #include <cpu.h>
 #include <mm.h>
@@ -13,8 +12,6 @@
 
 #define VADDR_MASK 0xFFFFFFFFFFFF
 #define PADDR_MASK 0xFFFFFFFFFFFFF
-
-#define USABLE 1
 
 typedef struct {
 	uint64_t start;
@@ -101,24 +98,22 @@ void free_frame(uint64_t frame){
 }
 
 void init_mm(void){
-	E820Entry *entry = (E820Entry *)E820_START;
+	E820Entry *entry = (E820Entry *)0x500;
 	uint64_t frame, entry_end;
 
 	while(entry->type){
-		if(entry->type == USABLE){
-			if((entry->acpi & E820_ACPI_MASK) == E820_ACPI_USABLE){
-				frame = align(entry->start, PAGE);
-				entry_end = entry->start + entry->size;
-				entry_end &= (uint64_t)~PAGE_MASK;
+		if(entry->type == 1 && entry->acpi == 1){
+			frame = align(entry->start, PAGE);
+			entry_end = entry->start + entry->size;
+			entry_end &= (uint64_t)~PAGE_MASK;
 
-				if(frame < 0x100000){
-					frame = 0x100000;
-				}
+			if(frame < 0x100000){
+				frame = 0x100000;
+			}
 
-				while(frame < entry_end){
-					free_frame(frame);
-					frame += PAGE;
-				}
+			while(frame < entry_end){
+				free_frame(frame);
+				frame += PAGE;
 			}
 		}
 

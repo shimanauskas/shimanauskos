@@ -1,4 +1,3 @@
-#include <E820.h>
 #include <ps2.h>
 
 .include "dap.S"
@@ -98,17 +97,17 @@ boot:
 # Get memory map.
 
 	xorl %ebx, %ebx
-	movw $E820_START, %di
+	movw $0x500, %di
 
 0:
-	cmpw $E820_LIMIT, %di
+	cmpw $0x1000 - 24 * 2, %di
 
 	jg 0f
 
 	movl $0xE820, %eax
 	movl $24, %ecx # Requested entry size.
 	movl $0x534D4150, %edx # Big-endian "SMAP".
-	movl $E820_ACPI_USABLE, 20(%di) # In case we get a 20 byte entry.
+	movl $1, 20(%di) # Force valid entry in case we get 20 bytes.
 	int $0x15
 
 	jc 0f
