@@ -87,7 +87,7 @@ isr_\n:
 _start:
 	jmp start
 
-. = AP_ENTRY_OFFSET
+. = 8
 
 	jmp all_cores
 

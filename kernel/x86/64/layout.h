@@ -1,1 +1,0 @@
-#define AP_ENTRY_OFFSET 8

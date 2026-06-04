@@ -200,7 +200,7 @@ ap_trampoline:
 	movw %ax, %fs
 	movw %ax, %gs
 	movw %ax, %ss
-	movq $0xFFFFFFFF80000000 + AP_ENTRY_OFFSET, %rax
+	movq $0xFFFFFFFF80000000 + 8, %rax
 
 	jmp *%rax
 
