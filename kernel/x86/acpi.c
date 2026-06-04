@@ -2,7 +2,6 @@
 #include <stdint.h>
 
 #include <acpi.h>
-#include <align.h>
 #include <checksum.h>
 #include <lapic.h>
 #include <mm.h>
