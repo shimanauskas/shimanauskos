@@ -4,7 +4,7 @@
 
 .set PAE, (1 << 5) # Physical Address Extension.
 
-.set EFER, 0xC0000080
+.set EFER, 0xC0000080 # Extended Feature Enable Register.
 .set LME, (1 << 8) # Long Mode Enable.
 
 .set PE, 1 # Protected Mode Enable.
@@ -25,23 +25,25 @@ _start:
 
 	jc panic
 
-# Set segments for working with paging.
+# Set up paging.
 
 	pushw %ds
 	pushw %es
+
+	# Set segments for working with paging.
 
 	movw $0x7000, %ax
 	movw %ax, %ds
 	movw %ax, %es
 
-# Clear page tables.
+	# Clear page tables.
 
 	xorl %eax, %eax
 	movw $PAGE * 10 / 4, %cx
 	movw $0x6000, %di
 	rep stosl
 
-# Identity map the first 1MiB.
+	# Identity map the first 1MiB.
 
 	movw $0xF000, %di
 	movl $0x7E000 | PRESENT | RW, (%di)
@@ -57,12 +59,12 @@ _start:
 	movw $0xC000, %di
 	call map
 
-# Set up recursive paging.
+	# Set up recursive paging.
 
 	movw $0xF800, %di
 	movl $0x7F000 | PRESENT | RW, (%di)
 
-# Map the first page for page frame stack.
+	# Map the first page for the frame stack.
 
 	movw $0xFFF8, %di
 	movl $0x7B000 | PRESENT | RW, (%di)
@@ -76,7 +78,7 @@ _start:
 	movw $0x9FF8, %di
 	movl $0x78000 | PRESENT | RW, (%di)
 
-# Map higher half kernel.
+	# Map higher-half kernel.
 
 	movw $0xBFF0, %di
 	movl $0x77000 | PRESENT | RW, (%di)
@@ -159,6 +161,8 @@ msg:
 	.asciz "Can not load kernel"
 
 . = 0x200
+
+# AP start. Enter long mode.
 
 	cli
 	cld
