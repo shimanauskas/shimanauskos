@@ -136,20 +136,6 @@ map:
 
 	ret
 
-.code64
-
-trampoline:
-	movw $16, %ax
-	movw %ax, %ds
-	movw %ax, %es
-	movw %ax, %fs
-	movw %ax, %gs
-	movw %ax, %ss
-	movl $0x7C00, %esp
-	movq $0xFFFFFFFF80000000, %rax
-
-	jmp *%rax
-
 .align 16
 
 dap:
@@ -171,8 +157,6 @@ msg:
 	.asciz "Can not load kernel"
 
 . = 0x200
-
-.code16
 
 	cli
 	cld
@@ -196,6 +180,18 @@ msg:
 	ljmp $8, $ap_trampoline
 
 .code64
+
+trampoline:
+	movw $16, %ax
+	movw %ax, %ds
+	movw %ax, %es
+	movw %ax, %fs
+	movw %ax, %gs
+	movw %ax, %ss
+	movl $0x7C00, %esp
+	movq $0xFFFFFFFF80000000, %rax
+
+	jmp *%rax
 
 ap_trampoline:
 	movw $16, %ax
