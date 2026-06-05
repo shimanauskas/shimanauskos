@@ -10,11 +10,7 @@
 .set PE, 1 # Protected Mode Enable.
 .set PG, (1 << 31) # Paging.
 
-.global _start
-
 .code16
-
-_start:
 
 # Load kernel.
 

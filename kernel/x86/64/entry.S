@@ -77,8 +77,6 @@ isr_\n:
 	.quad (isr_\n - _start + 0xFFFFFFFF80000000) >> 32
 .endm
 
-.global _start
-
 .section .text
 
 .code64
