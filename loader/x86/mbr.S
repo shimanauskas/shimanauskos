@@ -91,7 +91,7 @@ boot:
 
 	jc panic
 
-# Get memory map.
+# Get E820 memory map.
 
 	xorl %ebx, %ebx
 	movw $0x500, %di

@@ -41,7 +41,7 @@
 
 	popw %es
 
-	# Identity map the first 1MiB.
+	# Identity-map the first 1MiB.
 
 	movw $0xF000, %di
 	movl $0x7E000 | PRESENT | RW, (%di)
