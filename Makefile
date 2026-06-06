@@ -76,15 +76,15 @@ target:
 	mkdir -p target/$(ARCH)
 
 target/x86/mbr: loader/x86/mbr.o
-	$(LD) -o target/x86/mbr --oformat binary -Ttext 0x7C00 \
-	loader/x86/mbr.o
+	$(LD) -o target/x86/mbr --fatal-warnings --oformat binary \
+	-Ttext 0x7C00 loader/x86/mbr.o
 
 target/x86/64/loader: loader/x86/64/loader.o
-	$(LD) -o target/x86/64/loader --oformat binary -Ttext 0x7E00 \
-	loader/x86/64/loader.o
+	$(LD) -o target/x86/64/loader --fatal-warnings --oformat binary \
+	-Ttext 0x7E00 loader/x86/64/loader.o
 
 target/x86/64/kernel: $(KERNEL/OBJ) kernel/x86/64/kernel.ld lib/lib.a
-	$(LD) -o target/x86/64/kernel --oformat binary \
+	$(LD) -o target/x86/64/kernel --fatal-warnings --oformat binary \
 	-T kernel/x86/64/kernel.ld $(KERNEL/OBJ) lib/lib.a
 
 target/x86/64/disk: target/x86/mbr target/x86/64/loader target/x86/64/kernel

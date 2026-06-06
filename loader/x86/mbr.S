@@ -13,8 +13,11 @@
 	.long \len
 .endm
 
+.global _start
+
 .code16
 
+_start:
 	ljmp $0, $boot
 
 . = 11
