@@ -24,109 +24,8 @@ _start:
 
 .skip 79 # Space for a full DOS 7.1 Extended BIOS Parameter Block for FAT32.
 
-boot:
-	xorw %ax, %ax
-	movw %ax, %ds
-	movw %ax, %es
-	movw %ax, %ss
-	movw $0x7C00, %sp
-
-	pushw %dx # Save boot drive number.
-
-# Enable A20.
-
-	call check_a20
-	testb $1, %al
-
-	jnz 0f
-
-	movw $0x2401, %ax
-	int $0x15
-
-	call poll_a20
-	testb $1, %al
-
-	jnz 0f
-
-	call flush_ps2_input
-	movb $DISABLE_PS2_KEYBOARD, %al
-	outb %al, $PS2_CMD_PORT
-
-	call flush_ps2_input
-	movb $READ_PS2_OUTPUT_PORT, %al
-	outb %al, $PS2_CMD_PORT
-
-	call wait_for_ps2_output
-	inb $PS2_DATA_PORT, %al
-
-	pushw %ax
-
-	call flush_ps2_input
-	movb $WRITE_PS2_OUTPUT_PORT, %al
-	outb %al, $PS2_CMD_PORT
-
-	popw %ax
-
-	call flush_ps2_input
-	orb $ENABLE_A20, %al
-	outb %al, $PS2_DATA_PORT
-
-	call flush_ps2_input
-	movb $ENABLE_PS2_KEYBOARD, %al
-	outb %al, $PS2_CMD_PORT
-
-	call flush_ps2_input
-
-	call poll_a20
-	testb $1, %al
-	movw $msg_a20, %si
-
-	jz panic
-
-0:
-
-# Load loader.
-
-	movb $0x42, %ah
-	movw $dap, %si
-	int $0x13
-	movw $msg_load, %si
-
-	jc panic
-
-# Get E820 memory map.
-
-	xorl %ebx, %ebx
-	movw $0x500, %di
-
-0:
-	cmpw $0x1000 - 24 * 2, %di
-
-	jg 0f
-
-	movl $0xE820, %eax
-	movl $24, %ecx # Requested entry size.
-	movl $0x534D4150, %edx # Big-endian "SMAP".
-	movl $1, 20(%di) # Force valid entry in case we get 20 bytes.
-	int $0x15
-
-	jc 0f
-
-	addw $24, %di
-	testl %ebx, %ebx
-
-	jnz 0b
-
-0:
-	cld
-
-	xorl %eax, %eax
-	movw $24 / 4, %cx
-	rep stosl
-
-	popw %dx # Restore boot drive number.
-
-	jmp 0x7E00
+.include "print.S"
+.include "panic.S"
 
 # Out: ax - A20 status flag.
 
@@ -213,8 +112,109 @@ wait_for_ps2_output:
 
 	ret
 
-.include "print.S"
-.include "panic.S"
+boot:
+	xorw %ax, %ax
+	movw %ax, %ds
+	movw %ax, %es
+	movw %ax, %ss
+	movw $0x7C00, %sp
+
+	pushw %dx # Save boot drive number.
+
+# Load loader.
+
+	movb $0x42, %ah
+	movw $dap, %si
+	int $0x13
+	movw $msg_load, %si
+
+	jc panic
+
+# Enable A20.
+
+	call check_a20
+	testb $1, %al
+
+	jnz 0f
+
+	movw $0x2401, %ax
+	int $0x15
+
+	call poll_a20
+	testb $1, %al
+
+	jnz 0f
+
+	call flush_ps2_input
+	movb $DISABLE_PS2_KEYBOARD, %al
+	outb %al, $PS2_CMD_PORT
+
+	call flush_ps2_input
+	movb $READ_PS2_OUTPUT_PORT, %al
+	outb %al, $PS2_CMD_PORT
+
+	call wait_for_ps2_output
+	inb $PS2_DATA_PORT, %al
+
+	pushw %ax
+
+	call flush_ps2_input
+	movb $WRITE_PS2_OUTPUT_PORT, %al
+	outb %al, $PS2_CMD_PORT
+
+	popw %ax
+
+	call flush_ps2_input
+	orb $ENABLE_A20, %al
+	outb %al, $PS2_DATA_PORT
+
+	call flush_ps2_input
+	movb $ENABLE_PS2_KEYBOARD, %al
+	outb %al, $PS2_CMD_PORT
+
+	call flush_ps2_input
+
+	call poll_a20
+	testb $1, %al
+	movw $msg_a20, %si
+
+	jz panic
+
+0:
+
+# Get E820 memory map.
+
+	xorl %ebx, %ebx
+	movw $0x500, %di
+
+0:
+	cmpw $0x1000 - 24 * 2, %di
+
+	jg 0f
+
+	movl $0xE820, %eax
+	movl $24, %ecx # Requested entry size.
+	movl $0x534D4150, %edx # Big-endian "SMAP".
+	movl $1, 20(%di) # Force valid entry in case we get 20 bytes.
+	int $0x15
+
+	jc 0f
+
+	addw $24, %di
+	testl %ebx, %ebx
+
+	jnz 0b
+
+0:
+	cld
+
+	xorl %eax, %eax
+	movw $24 / 4, %cx
+	rep stosl
+
+	popw %dx # Restore boot drive number.
+
+	jmp 0x7E00
 
 .align 16
 
