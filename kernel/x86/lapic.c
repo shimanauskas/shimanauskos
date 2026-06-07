@@ -39,7 +39,7 @@ static void alloc_stack(void){
 	ap_stack = curr_kbreak();
 }
 
-static void wait_for_delivery(void){
+static void wait_for_ipi_delivery(void){
 	while(lapic[CMD_LO] & DELIVERY_PENDING){
 		spin_hint();
 	}
@@ -48,13 +48,13 @@ static void wait_for_delivery(void){
 static void send_init_ipi(uint8_t lapic_id){
 	lapic[CMD_HI] = (uint32_t)lapic_id << 24;
 	lapic[CMD_LO] = INIT_IPI;
-	wait_for_delivery();
+	wait_for_ipi_delivery();
 }
 
 static void send_startup_ipi(uint8_t lapic_id){
 	lapic[CMD_HI] = (uint32_t)lapic_id << 24;
 	lapic[CMD_LO] = 8 | STARTUP_IPI;
-	wait_for_delivery();
+	wait_for_ipi_delivery();
 }
 
 static void set_timer(size_t us){
@@ -81,7 +81,7 @@ void register_lapic_id(uint8_t lapic_id){
 	lapics++;
 }
 
-void init_lapic(void){
+void init_ap_lapic(void){
 	lapic[SPURIOUS] = 0x3F | APIC_SW_ENABLE;
 	lapic[TIMER_DIV_CONF] = TIMER_DIV_BY_16;
 	lapic[LVT_TIMER] = 0x30 | TIMER_MODE_ONE_SHOT;
@@ -93,7 +93,7 @@ void init_bsp_lapic(void){
 	}
 
 	lapic = map_kbreak(lapic_frame, PRESENT | RW | PWT | PCD);
-	init_lapic();
+	init_ap_lapic();
 	lapic[TIMER_INIT_COUNT] = 0xFFFFFFFF;
 	pit_sleep(50000);
 	freq = (lapic[TIMER_INIT_COUNT] - lapic[TIMER_CURR_COUNT]) * 20;
@@ -121,7 +121,7 @@ void lapic_sleep(size_t us){
 	}
 }
 
-void init_cores(void){
+void init_aps(void){
 	unsigned int i = 0;
 
 	while(i < lapics){

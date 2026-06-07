@@ -1,2 +1,2 @@
-void kernel(void);
-void core(void);
+void singlecore(void);
+void multicore(void);

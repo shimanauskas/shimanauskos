@@ -13,7 +13,7 @@
 
 extern char bss[], kernel_end[];
 
-void kernel(void){
+void singlecore(void){
 	memset(bss, 0, (size_t)(kernel_end - bss));
 	vga_clear();
 	kprintf("shimanauskOS\n");
@@ -21,13 +21,13 @@ void kernel(void){
 	init_mm();
 	parse_acpi();
 	init_bsp_lapic();
-	init_cores();
+	init_aps();
 }
 
-void core(void){
+void multicore(void){
 	set_ap_ready();
 	wait_for_ap_go_ahead();
-	init_lapic();
+	init_ap_lapic();
 
 	while(1){
 		interrupts_off();

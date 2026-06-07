@@ -21,7 +21,7 @@ _start:
 	movb $0x42, %ah
 	movw $dap, %si
 	int $0x13
-	movw $msg, %si
+	movw $msg_load, %si
 
 	jc panic
 
@@ -155,7 +155,7 @@ gdtr:
 component_prefix:
 	.asciz "Loader: "
 
-msg:
+msg_load:
 	.asciz "Can not load kernel"
 
 . = 0x200

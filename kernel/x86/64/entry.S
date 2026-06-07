@@ -84,13 +84,13 @@ isr_\n:
 .code64
 
 _start:
-	jmp start
+	jmp bsp
 
 . = 8
 
-	jmp all_cores
+	jmp ap
 
-start:
+bsp:
 	movb $0x11, %al
 	outb %al, $0x20
 	outb %al, $0x80
@@ -126,16 +126,16 @@ start:
 	lidt idtr
 	sti
 
-	call kernel
+	call singlecore
 
 	cli
 
-all_cores:
+ap:
 	movq ap_stack, %rsp
 
 	lidt idtr
 
-	call core
+	call multicore
 
 	jmp hang
 
@@ -237,7 +237,7 @@ isr_0x0E:
 	popq %rdi
 
 	movq %cr2, %rsi
-	call isr_pagefault
+	call isr_page_fault
 
 	jmp hang
 

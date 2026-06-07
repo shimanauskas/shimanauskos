@@ -11,7 +11,7 @@ void isr_error_code(size_t n, size_t error_code){
 	kprintf("Interrupt %X\nError code %X\n", n, error_code);
 }
 
-void isr_pagefault(size_t error_code, size_t addr){
+void isr_page_fault(size_t error_code, size_t addr){
 	kprintf("Page fault\nError code %X\nAddress %X\n", error_code, addr);
 }
 
