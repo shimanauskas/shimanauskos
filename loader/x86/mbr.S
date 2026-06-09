@@ -71,17 +71,14 @@ check_a20:
 poll_a20:
 	pushw %cx
 
-	movw $0xFFFF, %cx
+	xorw %cx, %cx
 
 0:
 	call check_a20
 	testb $1, %al
 
-	jnz 0f
+	loopz 0b
 
-	loop 0b
-
-0:
 	popw %cx
 
 	ret
