@@ -5,7 +5,6 @@ KERNEL/x86/OBJ = \
 	kernel/x86/asm.o \
 	kernel/x86/isr.o \
 	kernel/x86/kernel.o \
-	kernel/x86/kprintf.o \
 	kernel/x86/lapic.o \
 	kernel/x86/pit.o \
 	kernel/x86/vga.o
@@ -20,6 +19,7 @@ KERNEL/x86/64/OBJ = \
 
 KERNEL/OBJ = \
 	$(KERNEL/$(ARCH)/OBJ) \
+	kernel/kprintf.o \
 	kernel/panic.o
 
 LIB/OBJ = \

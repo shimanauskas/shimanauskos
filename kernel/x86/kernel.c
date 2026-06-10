@@ -15,7 +15,7 @@ extern char bss[], kernel_end[];
 
 void singlecore(void){
 	memset(bss, 0, (size_t)(kernel_end - bss));
-	vga_clear();
+	clear_screen();
 	kprintf("shimanauskOS\n");
 	pit_sleep(1); // Reset the PIT.
 	init_mm();
