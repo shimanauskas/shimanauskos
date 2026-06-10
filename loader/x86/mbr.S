@@ -143,11 +143,11 @@ boot:
 	jnz 0f
 
 	call flush_ps2_input
-	movb $DISABLE_PS2_KEYBOARD, %al
+	movb $PS2_KEYBOARD_DISABLE, %al
 	outb %al, $PS2_CMD_PORT
 
 	call flush_ps2_input
-	movb $READ_PS2_OUTPUT_PORT, %al
+	movb $PS2_OUTPUT_PORT_READ, %al
 	outb %al, $PS2_CMD_PORT
 
 	call wait_for_ps2_output
@@ -156,17 +156,17 @@ boot:
 	pushw %ax
 
 	call flush_ps2_input
-	movb $WRITE_PS2_OUTPUT_PORT, %al
+	movb $PS2_OUTPUT_PORT_WRITE, %al
 	outb %al, $PS2_CMD_PORT
 
 	popw %ax
 
 	call flush_ps2_input
-	orb $ENABLE_A20, %al
+	orb $PS2_A20_ENABLE, %al
 	outb %al, $PS2_DATA_PORT
 
 	call flush_ps2_input
-	movb $ENABLE_PS2_KEYBOARD, %al
+	movb $PS2_KEYBOARD_ENABLE, %al
 	outb %al, $PS2_CMD_PORT
 
 	call flush_ps2_input
