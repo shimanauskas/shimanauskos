@@ -107,11 +107,11 @@ static void *map_sdt(uint64_t paddr){
 }
 
 static void handle_madt(const SDTHeader *sdt){
-	size_t addr;
 	MADTHeader *madt_header = (MADTHeader *)sdt;
 	MADTEntry *madt_entry;
 	MADTEntry0 *madt_entry0;
 	MADTEntry5 *madt_entry5;
+	size_t addr = (size_t)madt_header + sizeof(MADTHeader);
 
 	if(memcmp(sdt->sig, "APIC", 4) != 0){
 		return;
@@ -121,7 +121,6 @@ static void handle_madt(const SDTHeader *sdt){
 		return;
 	}
 
-	addr = (size_t)madt_header + sizeof(MADTHeader);
 	set_lapic_frame(madt_header->addr);
 
 	while(addr < (size_t)sdt + sdt->size){
