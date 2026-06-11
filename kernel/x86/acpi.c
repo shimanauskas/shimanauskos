@@ -91,8 +91,6 @@ static void *find_rsdp(size_t addr, const size_t end){
 static void *map_sdt(uint64_t paddr){
 	SDTHeader *sdt = (SDTHeader *)(curr_kbreak() + (paddr & PAGE_MASK));
 
-	paddr &= (uint64_t)~PAGE_MASK;
-
 	while(curr_kbreak() < (size_t)sdt + sizeof(SDTHeader)){
 		map_kbreak(paddr, PRESENT);
 		paddr += PAGE;

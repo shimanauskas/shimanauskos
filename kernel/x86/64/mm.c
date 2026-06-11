@@ -9,9 +9,7 @@
 #include <string.h>
 
 #define ZERO_PAGE (0xFFFFFFFF80000000 + 0x8000)
-
 #define VADDR_MASK 0xFFFFFFFFFFFF
-#define PADDR_MASK 0xFFFFFFFFFFFFF
 
 typedef struct {
 	uint64_t start;
@@ -86,8 +84,6 @@ uint64_t alloc_frame(void){
 }
 
 void free_frame(uint64_t frame){
-	frame &= PADDR_MASK & ~PAGE_MASK;
-
 	if((uint64_t)frame_stack == frame_stack_page){
 		frame_stack_page -= PAGE;
 		map_page(frame_stack_page, frame, PRESENT | RW);
@@ -134,7 +130,7 @@ void *map_page(uint64_t vaddr, uint64_t paddr, uint64_t flags){
 		pml2[pml2_index(vaddr)] = alloc_frame() | PRESENT | RW;
 	}
 
-	pml1[pml1_index(vaddr)] = paddr | flags;
+	pml1[pml1_index(vaddr)] = (paddr & (uint64_t)~PAGE_MASK) | flags;
 
 	return (void *)vaddr;
 }
