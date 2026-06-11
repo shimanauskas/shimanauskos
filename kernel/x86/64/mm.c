@@ -44,10 +44,9 @@ static uint64_t pml4_index(uint64_t vaddr){
 	return (vaddr & VADDR_MASK) >> 39;
 }
 
-static int table_empty(uint64_t *entry){
+static int table_empty(uint64_t *vaddr){
+	uint64_t *entry = (uint64_t *)align_down((size_t)vaddr, PAGE);
 	unsigned int n = PAGE / sizeof(*entry);
-
-	entry = (uint64_t *)((uint64_t)entry & (uint64_t)~PAGE_MASK);
 
 	while(n){
 		if(*entry & PRESENT){
@@ -99,9 +98,9 @@ void init_mm(void){
 
 	while(entry->type){
 		if(entry->type == 1 && entry->acpi == 1){
-			frame = align(entry->start, PAGE);
+			frame = align_up(entry->start, PAGE);
 			entry_end = entry->start + entry->size;
-			entry_end &= (uint64_t)~PAGE_MASK;
+			entry_end = align_down(entry_end, PAGE);
 
 			if(frame < 0x100000){
 				frame = 0x100000;
@@ -130,7 +129,7 @@ void *map_page(uint64_t vaddr, uint64_t paddr, uint64_t flags){
 		pml2[pml2_index(vaddr)] = alloc_frame() | PRESENT | RW;
 	}
 
-	pml1[pml1_index(vaddr)] = (paddr & (uint64_t)~PAGE_MASK) | flags;
+	pml1[pml1_index(vaddr)] = align_down(paddr, PAGE) | flags;
 
 	return (void *)vaddr;
 }
