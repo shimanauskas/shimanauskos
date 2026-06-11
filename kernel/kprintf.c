@@ -8,19 +8,19 @@
 
 static size_t lock;
 
-static void kprints(const char *str){
+static void print_str(const char *str){
 	while(*str){
 		print_char(*str);
 		str++;
 	}
 }
 
-static void kprintu(size_t val, size_t radix){
+static void print_unsigned(size_t val, size_t radix){
 	char digits[] = "0123456789ABCDEF";
 	size_t quotient = val / radix;
 
 	if(quotient){
-		kprintu(quotient, radix);
+		print_unsigned(quotient, radix);
 	}
 
 	print_char(digits[val % radix]);
@@ -38,14 +38,14 @@ void kprintf(const char *fmt, ...){
 
 			switch(*fmt){
 			case 's':
-				kprints(va_arg(args, char *));
+				print_str(va_arg(args, char *));
 				break;
 			case 'u':
-				kprintu(va_arg(args, size_t), 10);
+				print_unsigned(va_arg(args, size_t), 10);
 				break;
 			case 'X':
-				kprints("0x");
-				kprintu(va_arg(args, size_t), 16);
+				print_str("0x");
+				print_unsigned(va_arg(args, size_t), 16);
 			}
 		}else{
 			print_char(*fmt);
