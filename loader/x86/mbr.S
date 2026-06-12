@@ -120,12 +120,17 @@ boot:
 
 # Load loader.
 
+	movw $msg_load, %si
+	call print
+
 	movb $0x42, %ah
 	movw $dap, %si
 	int $0x13
-	movw $msg_load, %si
 
-	jc panic
+	jc hang
+
+	movw $msg_ok, %si
+	call print
 
 # Enable A20.
 
@@ -218,14 +223,14 @@ boot:
 dap:
 	DISK_ADDR_PACKET 1, 0x7E00, 2
 
-component_prefix:
-	.asciz "MBR: "
+msg_load:
+	.asciz "MBR: Loading loader..."
+
+msg_ok:
+	.asciz " OK\r\n"
 
 msg_a20:
-	.asciz "Can not enable A20"
-
-msg_load:
-	.asciz "Can not load loader"
+	.asciz "MBR: Can not enable A20"
 
 . = 440
 

@@ -18,12 +18,18 @@ _start:
 
 # Load kernel.
 
+	movw $msg_load, %si
+	call print
+
 	movb $0x42, %ah
 	movw $dap, %si
 	int $0x13
 	movw $msg_load, %si
 
-	jc panic
+	jc hang
+
+	movw $msg_ok, %si
+	call print
 
 # Set up paging.
 
@@ -114,7 +120,7 @@ _start:
 	ljmp $8, $trampoline
 
 .include "print.S"
-.include "panic.S"
+.include "hang.S"
 
 # In: eax - starting page frame;
 #     cx - number of page frames;
@@ -152,11 +158,11 @@ gdtr:
 	.word gdtr - gdt - 1
 	.quad gdt
 
-component_prefix:
-	.asciz "Loader: "
-
 msg_load:
-	.asciz "Can not load kernel"
+	.asciz "Loader: Loading kernel..."
+
+msg_ok:
+	.asciz " OK\r\n"
 
 . = 0x200
 

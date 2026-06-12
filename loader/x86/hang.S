@@ -1,0 +1,4 @@
+hang:
+	hlt
+
+	jmp hang
