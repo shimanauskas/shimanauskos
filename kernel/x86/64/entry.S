@@ -131,7 +131,7 @@ bsp:
 	cli
 
 ap:
-	movq ap_stack, %rsp
+	movq kbreak, %rsp
 
 	lidt idtr
 

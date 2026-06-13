@@ -32,13 +32,6 @@ static uint64_t lapic_frame, freq;
 static unsigned int lapics;
 static uint8_t ticks[256], lapic_ids[256], ap_ready, bsp_done;
 
-size_t ap_stack;
-
-static void alloc_stack(void){
-	map_kbreak(alloc_frame(), PRESENT | RW);
-	ap_stack = curr_kbreak();
-}
-
 static void wait_for_ipi_delivery(void){
 	while(lapic[CMD_LO] & DELIVERY_PENDING){
 		spin_hint();
@@ -126,8 +119,8 @@ void init_aps(void){
 
 	while(i < lapics){
 		if(lapic_ids[i] != lapic_id()){
+			map_kbreak(alloc_frame(), PRESENT | RW);
 			ap_ready = 0;
-			alloc_stack();
 
 			send_init_ipi(lapic_ids[i]);
 			lapic_sleep(10000);
@@ -150,7 +143,7 @@ void init_aps(void){
 		i++;
 	}
 
-	alloc_stack();
+	map_kbreak(alloc_frame(), PRESENT | RW);
 	ticks[lapic_id()] = 1;
 	bsp_done = 1;
 }

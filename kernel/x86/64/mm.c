@@ -177,7 +177,3 @@ uint64_t unmap_kbreak(void){
 
 	return unmap_page(kbreak);
 }
-
-uint64_t curr_kbreak(void){
-	return kbreak;
-}

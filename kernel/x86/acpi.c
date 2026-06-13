@@ -61,6 +61,8 @@ typedef struct {
 	uint64_t addr_override;
 } MADTEntry5;
 
+extern size_t kbreak;
+
 static void *find_rsdp(size_t addr, const size_t end){
 	RSDP *rsdp;
 	XSDP *xsdp;
@@ -89,14 +91,14 @@ static void *find_rsdp(size_t addr, const size_t end){
 }
 
 static void *map_sdt(uint64_t paddr){
-	SDTHeader *sdt = (SDTHeader *)(curr_kbreak() + (paddr & PAGE_MASK));
+	SDTHeader *sdt = (SDTHeader *)(kbreak + (paddr & PAGE_MASK));
 
-	while(curr_kbreak() < (size_t)sdt + sizeof(SDTHeader)){
+	while(kbreak < (size_t)sdt + sizeof(SDTHeader)){
 		map_kbreak(paddr, PRESENT);
 		paddr += PAGE;
 	}
 
-	while(curr_kbreak() < (size_t)sdt + sdt->size){
+	while(kbreak < (size_t)sdt + sdt->size){
 		map_kbreak(paddr, PRESENT);
 		paddr += PAGE;
 	}
@@ -196,7 +198,7 @@ void parse_acpi(void){
 	RSDP *rsdp;
 	XSDP *xsdp;
 	size_t ebda = (size_t) *(uint16_t *)0x40E << 4;
-	size_t old_kbreak = curr_kbreak();
+	size_t old_kbreak = kbreak;
 
 	if(!(rsdp = find_rsdp(ebda, ebda + 1024))){
 		rsdp = find_rsdp(0xE0000, 0x100000);
@@ -213,7 +215,7 @@ void parse_acpi(void){
 		handle_xsdt(map_sdt(xsdp->xsdt));
 	}
 
-	while(old_kbreak < curr_kbreak()){
+	while(old_kbreak < kbreak){
 		unmap_kbreak();
 	}
 }
