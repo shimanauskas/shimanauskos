@@ -96,7 +96,7 @@ void init_bsp_lapic(void){
 	init_ap_lapic();
 	lapic[TIMER_INIT_COUNT] = 0xFFFFFFFF;
 	pit_sleep(10000);
-	freq = (lapic[TIMER_INIT_COUNT] - lapic[TIMER_CURR_COUNT]) * 100;
+	freq = ~lapic[TIMER_CURR_COUNT] * 100;
 	lapic[TIMER_INIT_COUNT] = 0;
 }
 
