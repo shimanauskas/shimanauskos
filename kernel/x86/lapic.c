@@ -70,8 +70,10 @@ void set_lapic_frame(uint64_t frame){
 }
 
 void register_lapic_id(uint8_t lapic_id){
-	lapic_ids[lapics] = lapic_id;
-	lapics++;
+	if(lapics != 256){
+		lapic_ids[lapics] = lapic_id;
+		lapics++;
+	}
 }
 
 void init_ap_lapic(void){
