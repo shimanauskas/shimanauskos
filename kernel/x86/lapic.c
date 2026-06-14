@@ -28,7 +28,7 @@
 #define STARTUP_IPI (6 << 8)
 
 static volatile uint32_t *lapic;
-static uint64_t lapic_frame, freq;
+static uint64_t lapic_frame = 0xFEE00000, freq;
 static unsigned int lapics;
 static uint8_t ticks[256], lapic_ids[256], ap_ready, bsp_done;
 
@@ -83,10 +83,6 @@ void init_ap_lapic(void){
 }
 
 void init_bsp_lapic(void){
-	if(!lapics){
-		panic("No local APICs present");
-	}
-
 	lapic = map_kbreak(lapic_frame, PRESENT | RW | PWT | PCD);
 	init_ap_lapic();
 	lapic[TIMER_INIT_COUNT] = 0xFFFFFFFF;
