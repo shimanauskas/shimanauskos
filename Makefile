@@ -6,6 +6,7 @@ KERNEL/x86/OBJ = \
 	kernel/x86/isr.o \
 	kernel/x86/kernel.o \
 	kernel/x86/lapic.o \
+	kernel/x86/madt.o \
 	kernel/x86/pit.o \
 	kernel/x86/vga.o
 

@@ -1,0 +1,75 @@
+#include <stddef.h>
+#include <stdint.h>
+
+#include <acpi.h>
+#include <checksum.h>
+#include <lapic.h>
+#include <madt.h>
+#include <string.h>
+
+typedef struct {
+	SDTHeader header;
+	uint32_t addr;
+	uint32_t flags;
+} MADTHeader;
+
+typedef struct {
+	uint8_t type;
+	uint8_t size;
+} MADTEntry;
+
+typedef struct {
+	MADTEntry header;
+	uint8_t processor_id;
+	uint8_t lapic_id;
+	uint32_t flags;
+} MADTEntry0;
+
+typedef struct {
+	MADTEntry header;
+	uint16_t reserved;
+	uint64_t addr_override;
+} MADTEntry5;
+
+void handle_madt(const SDTHeader *sdt){
+	MADTHeader *madt_header = (MADTHeader *)sdt;
+	MADTEntry *madt_entry;
+	MADTEntry0 *madt_entry0;
+	MADTEntry5 *madt_entry5;
+	size_t addr = (size_t)madt_header + sizeof(MADTHeader);
+
+	if(memcmp(sdt->sig, "APIC", 4) != 0){
+		return;
+	}
+
+	if(checksum(sdt, sdt->size) != 0){
+		return;
+	}
+
+	set_lapic_frame(madt_header->addr);
+
+	while(addr < (size_t)sdt + sdt->size){
+		madt_entry = (MADTEntry *)addr;
+
+		switch(madt_entry->type){
+		case 0:
+			madt_entry0 = (MADTEntry0 *)madt_entry;
+
+			if(madt_entry0->flags & 1){
+				register_lapic_id(madt_entry0->lapic_id);
+				break;
+			}
+
+			if(madt_entry0->flags & 2){
+				register_lapic_id(madt_entry0->lapic_id);
+			}
+
+			break;
+		case 5:
+			madt_entry5 = (MADTEntry5 *)madt_entry;
+			set_lapic_frame(madt_entry5->addr_override);
+		}
+
+		addr += madt_entry->size;
+	}
+}
