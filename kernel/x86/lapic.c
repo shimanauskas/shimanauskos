@@ -28,9 +28,11 @@
 #define STARTUP_IPI (6 << 8)
 
 static volatile uint32_t *lapic;
-static uint64_t lapic_frame = 0xFEE00000, freq;
+static uint64_t freq;
 static unsigned int lapics;
 static uint8_t ticks[256], lapic_ids[256], ap_ready, bsp_done;
+
+uint64_t lapic_frame = 0xFEE00000;
 
 static void wait_for_ipi_delivery(void){
 	while(lapic[CMD_LO] & DELIVERY_PENDING){
@@ -63,10 +65,6 @@ static void wait_for_ap(size_t us){
 	}
 
 	lapic[TIMER_INIT_COUNT] = 0;
-}
-
-void set_lapic_frame(uint64_t frame){
-	lapic_frame = frame;
 }
 
 void register_lapic_id(uint8_t lapic_id){

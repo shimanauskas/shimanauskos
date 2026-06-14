@@ -1,4 +1,3 @@
-void set_lapic_frame(uint64_t frame);
 void register_lapic_id(uint8_t lapicid);
 void init_ap_lapic(void);
 void init_bsp_lapic(void);

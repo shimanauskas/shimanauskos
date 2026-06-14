@@ -34,6 +34,8 @@ typedef struct {
 	uint64_t addr_override;
 } MADTEntry5;
 
+extern uint64_t lapic_frame;
+
 void handle_madt(const SDTHeader *sdt){
 	MADTHeader *madt_header = (MADTHeader *)sdt;
 	MADTEntry *madt_entry;
@@ -49,7 +51,7 @@ void handle_madt(const SDTHeader *sdt){
 		return;
 	}
 
-	set_lapic_frame(madt_header->addr);
+	lapic_frame = madt_header->addr;
 
 	while(addr < (size_t)sdt + sdt->size){
 		madt_entry = (MADTEntry *)addr;
@@ -70,7 +72,7 @@ void handle_madt(const SDTHeader *sdt){
 			break;
 		case 5:
 			madt_entry5 = (MADTEntry5 *)madt_entry;
-			set_lapic_frame(madt_entry5->addr_override);
+			lapic_frame = madt_entry5->addr_override;
 		}
 
 		addr += madt_entry->size;
