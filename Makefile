@@ -1,6 +1,7 @@
 ARCH = x86/64
 
 KERNEL/x86/OBJ = \
+	kernel/x86/E820.o \
 	kernel/x86/acpi.o \
 	kernel/x86/asm.o \
 	kernel/x86/isr.o \

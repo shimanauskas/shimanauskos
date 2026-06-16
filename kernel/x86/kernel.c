@@ -1,12 +1,12 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <E820.h>
 #include <acpi.h>
 #include <asm.h>
 #include <kernel.h>
 #include <kprintf.h>
 #include <lapic.h>
-#include <mm.h>
 #include <pit.h>
 #include <string.h>
 #include <vga.h>

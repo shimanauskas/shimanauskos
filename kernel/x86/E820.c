@@ -1,0 +1,38 @@
+#include <stddef.h>
+#include <stdint.h>
+
+#include <E820.h>
+#include <align.h>
+#include <mm.h>
+#include <paging.h>
+
+typedef struct {
+	uint64_t start;
+	uint64_t size;
+	uint32_t type;
+	uint32_t acpi;
+} E820Entry;
+
+void init_mm(void){
+	E820Entry *entry = (E820Entry *)0x500;
+	uint64_t frame, entry_end;
+
+	while(entry->type){
+		if(entry->type == 1 && entry->acpi == 1){
+			frame = align_up(entry->start, PAGE);
+			entry_end = entry->start + entry->size;
+			entry_end = align_down(entry_end, PAGE);
+
+			if(frame < 0x100000){
+				frame = 0x100000;
+			}
+
+			while(frame < entry_end){
+				free_frame(frame);
+				frame += PAGE;
+			}
+		}
+
+		entry++;
+	}
+}

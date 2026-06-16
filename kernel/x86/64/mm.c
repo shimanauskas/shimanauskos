@@ -11,13 +11,6 @@
 #define ZERO_PAGE (0xFFFFFFFF80000000 + 0x8000)
 #define VADDR_MASK 0xFFFFFFFFFFFF
 
-typedef struct {
-	uint64_t start;
-	uint64_t size;
-	uint32_t type;
-	uint32_t acpi;
-} E820Entry;
-
 static uint64_t *frame_stack = (uint64_t *)0xFFFFFFFF80000000;
 static uint64_t frame_stack_page = (uint64_t)0xFFFFFFFF80000000;
 
@@ -89,30 +82,6 @@ void free_frame(uint64_t frame){
 	}else{
 		frame_stack--;
 		*frame_stack = frame;
-	}
-}
-
-void init_mm(void){
-	E820Entry *entry = (E820Entry *)0x500;
-	uint64_t frame, entry_end;
-
-	while(entry->type){
-		if(entry->type == 1 && entry->acpi == 1){
-			frame = align_up(entry->start, PAGE);
-			entry_end = entry->start + entry->size;
-			entry_end = align_down(entry_end, PAGE);
-
-			if(frame < 0x100000){
-				frame = 0x100000;
-			}
-
-			while(frame < entry_end){
-				free_frame(frame);
-				frame += PAGE;
-			}
-		}
-
-		entry++;
 	}
 }
 
