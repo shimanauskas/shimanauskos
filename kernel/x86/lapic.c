@@ -60,7 +60,7 @@ static void set_timer(size_t us){
 static void wait_for_ap(size_t us){
 	set_timer(us);
 
-	while(!ticks[lapic_id()] && !ap_ready){
+	while(!(ticks[lapic_id()] | ap_ready)){
 		spin_hint();
 	}
 
@@ -149,7 +149,7 @@ void set_ap_ready(void){
 }
 
 void wait_for_ap_go_ahead(void){
-	while(!ticks[lapic_id()] || !bsp_done){
+	while(!(ticks[lapic_id()] & bsp_done)){
 		spin_hint();
 	}
 }
