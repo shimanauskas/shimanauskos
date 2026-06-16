@@ -52,13 +52,13 @@ static void send_startup_ipi(uint8_t lapic_id){
 	wait_for_ipi_delivery();
 }
 
-static void set_timer(size_t us){
+static void set_lapic_timer(size_t us){
 	ticks[lapic_id()] = 0;
 	lapic[TIMER_INIT_COUNT] = (uint32_t)(freq * us / 1000000);
 }
 
 static void wait_for_ap(size_t us){
-	set_timer(us);
+	set_lapic_timer(us);
 
 	while(!(ticks[lapic_id()] | ap_ready)){
 		spin_hint();
@@ -103,7 +103,7 @@ void isr_lapic_timer(void){
 }
 
 void lapic_sleep(size_t us){
-	set_timer(us);
+	set_lapic_timer(us);
 
 	while(!ticks[lapic_id()]){
 		spin_hint();
