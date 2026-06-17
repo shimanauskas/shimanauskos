@@ -83,8 +83,10 @@ void init_ap_lapic(void){
 void init_bsp_lapic(void){
 	lapic = map_kbreak(lapic_frame, PRESENT | RW | PWT | PCD);
 	init_ap_lapic();
+
+	set_pit(10000);
 	lapic[TIMER_INIT_COUNT] = 0xFFFFFFFF;
-	pit_sleep(10000);
+	pit_wait();
 	freq = ~lapic[TIMER_CURR_COUNT] * 100;
 	lapic[TIMER_INIT_COUNT] = 0;
 }
