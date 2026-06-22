@@ -53,8 +53,14 @@ static void send_startup_ipi(uint8_t lapic_id){
 }
 
 static void set_lapic_timer(size_t us){
+	uint64_t count = freq * us / 1000000;
+
+	if(count & (uint64_t)-0x100000000){
+		panic("Local APIC timer duration too long");
+	}
+
 	ticks[lapic_id()] = 0;
-	lapic[TIMER_INIT_COUNT] = (uint32_t)(freq * us / 1000000);
+	lapic[TIMER_INIT_COUNT] = (uint32_t)count;
 }
 
 static void wait_for_ap(size_t us){
