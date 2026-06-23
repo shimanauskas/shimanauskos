@@ -63,6 +63,12 @@ static void set_lapic_timer(size_t us){
 	lapic[TIMER_INIT_COUNT] = (uint32_t)count;
 }
 
+static void lapic_timer_wait(void){
+	while(!ticks[lapic_id()]){
+		spin_hint();
+	}
+}
+
 static void wait_for_ap(size_t us){
 	set_lapic_timer(us);
 
@@ -112,10 +118,7 @@ void isr_lapic_timer(void){
 
 void lapic_sleep(size_t us){
 	set_lapic_timer(us);
-
-	while(!ticks[lapic_id()]){
-		spin_hint();
-	}
+	lapic_timer_wait();
 }
 
 void init_aps(void){
