@@ -6,7 +6,7 @@
 #include <mm.h>
 #include <paging.h>
 #include <panic.h>
-#include <pit.h>
+#include <timer.h>
 
 #define ID (0x20 / 4)
 #define EOI (0xB0 / 4)
@@ -70,7 +70,7 @@ static void lapic_timer_wait(void){
 }
 
 static void wait_for_ap(size_t us){
-	set_lapic_timer(us);
+	set_timer(us);
 
 	while(!(ticks[lapic_id()] | ap_ready)){
 		spin_hint();
@@ -96,11 +96,14 @@ void init_bsp_lapic(void){
 	lapic = map_kbreak(lapic_frame, PRESENT | RW | PWT | PCD);
 	init_ap_lapic();
 
-	set_pit(10000);
+	set_timer(10000);
 	lapic[TIMER_INIT_COUNT] = 0xFFFFFFFF;
-	pit_wait();
+	wait();
 	freq = ~lapic[TIMER_CURR_COUNT] * 100;
 	lapic[TIMER_INIT_COUNT] = 0;
+
+	set_timer = &set_lapic_timer;
+	wait = &lapic_timer_wait;
 }
 
 uint8_t lapic_id(void){
@@ -116,11 +119,6 @@ void isr_lapic_timer(void){
 	lapic_ack();
 }
 
-void lapic_sleep(size_t us){
-	set_lapic_timer(us);
-	lapic_timer_wait();
-}
-
 void init_aps(void){
 	unsigned int i = 0;
 
@@ -130,7 +128,7 @@ void init_aps(void){
 			ap_ready = 0;
 
 			send_init_ipi(lapic_ids[i]);
-			lapic_sleep(10000);
+			sleep(10000);
 
 			send_startup_ipi(lapic_ids[i]);
 			wait_for_ap(1000);

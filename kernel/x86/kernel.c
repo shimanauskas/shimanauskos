@@ -9,6 +9,7 @@
 #include <lapic.h>
 #include <pit.h>
 #include <string.h>
+#include <timer.h>
 #include <vga.h>
 
 extern char bss[], kernel_end[];
@@ -17,7 +18,7 @@ void singlecore(void){
 	memset(bss, 0, (size_t)(kernel_end - bss));
 	clear_screen();
 	kprintf("shimanauskOS\n");
-	pit_sleep(1); // Reset the PIT.
+	init_pit();
 	init_mm();
 	parse_acpi();
 	init_bsp_lapic();
@@ -33,6 +34,6 @@ void multicore(void){
 		interrupts_off();
 		kprintf("%u\n", lapic_id());
 		interrupts_on();
-		lapic_sleep(1000000);
+		sleep(1000000);
 	}
 }

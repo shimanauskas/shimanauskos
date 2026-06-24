@@ -22,7 +22,8 @@ KERNEL/x86/64/OBJ = \
 
 KERNEL/OBJ = \
 	$(KERNEL/$(ARCH)/OBJ) \
-	kernel/panic.o
+	kernel/panic.o \
+	kernel/timer.o
 
 LIB/OBJ = \
 	lib/align.o \
