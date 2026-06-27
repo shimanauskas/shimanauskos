@@ -1,3 +1,5 @@
+extern uint64_t lapic_frame;
+
 void register_lapic_id(uint8_t lapicid);
 void init_ap_lapic(void);
 void init_bsp_lapic(void);

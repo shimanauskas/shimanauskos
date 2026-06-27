@@ -25,8 +25,6 @@ typedef struct {
 	uint8_t reserved[3];
 } XSDP;
 
-extern size_t kbreak;
-
 static void *find_rsdp(size_t addr, const size_t end){
 	RSDP *rsdp;
 	XSDP *xsdp;

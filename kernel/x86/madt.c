@@ -34,8 +34,6 @@ typedef struct {
 	uint64_t addr_override;
 } MADTEntry5;
 
-extern uint64_t lapic_frame;
-
 void handle_madt(const SDTHeader *sdt){
 	MADTHeader *madt_header = (MADTHeader *)sdt;
 	MADTEntry *madt_entry;
