@@ -4,6 +4,7 @@
 #include <E820.h>
 #include <acpi.h>
 #include <asm.h>
+#include <cpu.h>
 #include <kernel.h>
 #include <kprintf.h>
 #include <lapic.h>
@@ -12,12 +13,14 @@
 #include <timer.h>
 #include <vga.h>
 
-extern char bss[], kernel_end[];
+extern char bss[], kernel_end[], idt[];
 
 void singlecore(void){
 	memset(bss, 0, (size_t)(kernel_end - bss));
 	clear_screen();
 	kprintf("shimanauskOS\n");
+	lidt((uint64_t)idt, (uint16_t)0x3F * 16 - 1);
+	interrupts_on();
 	init_pit();
 	init_mm();
 	parse_acpi();
@@ -28,6 +31,7 @@ void singlecore(void){
 void multicore(void){
 	set_ap_ready();
 	wait_for_ap_go_ahead();
+	lidt((uint64_t)idt, (uint16_t)0x3F * 16 - 1);
 	init_ap_lapic();
 
 	while(1){

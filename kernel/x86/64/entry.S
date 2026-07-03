@@ -78,6 +78,7 @@ isr_\n:
 .endm
 
 .global _start
+.global idt
 
 .section .text
 
@@ -123,17 +124,12 @@ bsp:
 	outb %al, $0xA1
 	outb %al, $0x80
 
-	lidt idtr
-	sti
-
 	call singlecore
 
 	cli
 
 ap:
 	movq kbreak, %rsp
-
-	lidt idtr
 
 	call multicore
 
@@ -529,7 +525,3 @@ idt:
 	IDT_ENTRY 0x3F, INTERRUPT
 	IDT_ENTRY 0x3F, INTERRUPT
 	IDT_ENTRY 0x3F, INTERRUPT
-
-idtr:
-	.word idtr - idt - 1
-	.quad idt
