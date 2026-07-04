@@ -11,8 +11,8 @@
 #define ID (0x20 / 4)
 #define EOI (0xB0 / 4)
 #define SPURIOUS (0xF0 / 4)
-#define CMD_LO (0x300 / 4)
-#define CMD_HI (0x310 / 4)
+#define CMD_LOW (0x300 / 4)
+#define CMD_HIGH (0x310 / 4)
 #define LVT_TIMER (0x320 / 4)
 #define TIMER_INIT_COUNT (0x380 / 4)
 #define TIMER_CURR_COUNT (0x390 / 4)
@@ -35,20 +35,20 @@ static uint8_t ticks[256], lapic_ids[256], ap_ready, bsp_done;
 uint64_t lapic_frame = 0xFEE00000;
 
 static void wait_for_ipi_delivery(void){
-	while(lapic[CMD_LO] & DELIVERY_PENDING){
+	while(lapic[CMD_LOW] & DELIVERY_PENDING){
 		spin_hint();
 	}
 }
 
 static void send_init_ipi(uint8_t lapic_id){
-	lapic[CMD_HI] = (uint32_t)lapic_id << 24;
-	lapic[CMD_LO] = INIT_IPI;
+	lapic[CMD_HIGH] = (uint32_t)lapic_id << 24;
+	lapic[CMD_LOW] = INIT_IPI;
 	wait_for_ipi_delivery();
 }
 
 static void send_startup_ipi(uint8_t lapic_id){
-	lapic[CMD_HI] = (uint32_t)lapic_id << 24;
-	lapic[CMD_LO] = 8 | STARTUP_IPI;
+	lapic[CMD_HIGH] = (uint32_t)lapic_id << 24;
+	lapic[CMD_LOW] = 8 | STARTUP_IPI;
 	wait_for_ipi_delivery();
 }
 

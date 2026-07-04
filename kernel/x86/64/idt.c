@@ -10,12 +10,12 @@
 #define INTERRUPT 0x8E
 
 typedef struct {
-	uint16_t offset_lo;
+	uint16_t offset_low;
 	uint16_t segment;
 	uint8_t interrupt_stack_table;
 	uint8_t flags;
 	uint16_t offset_mid;
-	uint32_t offset_hi;
+	uint32_t offset_high;
 	uint32_t reserved;
 } IDTEntry;
 
@@ -24,12 +24,12 @@ char *idt;
 static void set_idt_entry(void *addr, uint8_t flags, unsigned int n){
 	IDTEntry *idt_entry = (IDTEntry *)(idt + sizeof(IDTEntry) * n);
 
-	idt_entry->offset_lo = (uint16_t)((uint64_t)addr & 0xFFFF);
+	idt_entry->offset_low = (uint16_t)((uint64_t)addr & 0xFFFF);
 	idt_entry->segment = 8;
 	idt_entry->interrupt_stack_table = 0;
 	idt_entry->flags = flags;
 	idt_entry->offset_mid = (uint16_t)((uint64_t)addr >> 16 & 0xFFFF);
-	idt_entry->offset_hi = (uint32_t)((uint64_t)addr >> 32);
+	idt_entry->offset_high = (uint32_t)((uint64_t)addr >> 32);
 }
 
 void init_idt(void){
