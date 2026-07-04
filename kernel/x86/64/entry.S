@@ -5,18 +5,12 @@
 .code64
 
 _start:
-	jmp bsp
-
-. = 8
-
-	jmp ap
-
-bsp:
 	call singlecore
 
 	cli
 
-ap:
+. = 8
+
 	movq kbreak, %rsp
 
 	call multicore
