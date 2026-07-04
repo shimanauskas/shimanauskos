@@ -22,7 +22,7 @@ void singlecore(void){
 	kprintf("shimanauskOS\n");
 	init_mm();
 	init_idt();
-	lidt((uint64_t)idt, (uint16_t)0x3F * 16 - 1);
+	lidt(idt, 64 * 16 - 1);
 	interrupts_on();
 	init_pit();
 	parse_acpi();
@@ -33,7 +33,7 @@ void singlecore(void){
 void multicore(void){
 	set_ap_ready();
 	wait_for_ap_go_ahead();
-	lidt((uint64_t)idt, (uint16_t)0x3F * 16 - 1);
+	lidt(idt, 64 * 16 - 1);
 	init_ap_lapic();
 
 	while(1){
