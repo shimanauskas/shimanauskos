@@ -9,6 +9,7 @@ KERNEL/x86/OBJ = \
 	kernel/x86/kprintf.o \
 	kernel/x86/lapic.o \
 	kernel/x86/madt.o \
+	kernel/x86/pic.o \
 	kernel/x86/pit.o \
 	kernel/x86/vga.o
 

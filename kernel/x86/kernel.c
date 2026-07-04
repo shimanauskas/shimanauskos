@@ -9,6 +9,7 @@
 #include <kernel.h>
 #include <kprintf.h>
 #include <lapic.h>
+#include <pic.h>
 #include <pit.h>
 #include <string.h>
 #include <timer.h>
@@ -21,6 +22,7 @@ void singlecore(void){
 	clear_screen();
 	kprintf("shimanauskOS\n");
 	init_mm();
+	remap_pic();
 	init_idt();
 	lidt(idt, 64 * 16 - 1);
 	interrupts_on();
