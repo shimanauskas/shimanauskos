@@ -25,11 +25,15 @@ void singlecore(void){
 	remap_pic();
 	init_idt();
 	lidt(idt, 64 * 16 - 1);
+
 	interrupts_on();
+
 	init_pit();
 	parse_acpi();
 	init_bsp_lapic();
 	init_aps();
+
+	interrupts_off();
 }
 
 void multicore(void){

@@ -7,10 +7,11 @@
 _start:
 	call singlecore
 
-	cli
+	jmp ap
 
 . = 8
 
+ap:
 	movq kbreak, %rsp
 
 	call multicore
