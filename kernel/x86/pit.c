@@ -9,8 +9,8 @@
 
 #define FREQ 1193182
 
-#define CMD_PORT 0x43
-#define DATA_PORT 0x40
+#define PIT_CMD_PORT 0x43
+#define PIT_DATA_PORT 0x40
 
 #define MODE 0 // 16-bit binary mode, interrupt on terminal count.
 #define ACCESS (3 << 4) // Low-byte, high-byte.
@@ -29,9 +29,9 @@ static void set_pit(const size_t us){
 
 	tick = 0;
 
-	outb(CMD_PORT, MODE | ACCESS | CHANNEL);
-	outb(DATA_PORT, (uint8_t)count);
-	outb(DATA_PORT, (uint8_t)(count >> 8));
+	outb(PIT_CMD_PORT, MODE | ACCESS | CHANNEL);
+	outb(PIT_DATA_PORT, (uint8_t)count);
+	outb(PIT_DATA_PORT, (uint8_t)(count >> 8));
 
 	interrupts_on();
 }
