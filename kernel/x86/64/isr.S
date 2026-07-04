@@ -40,8 +40,8 @@
 isr_\n:
 	PUSH_ALL
 
-	movl $\n, %edi
-	call isr_common
+	movl $\n - 32, %edi
+	call irq_common
 	movb $0x20, %al
 	outb %al, $0x20
 
@@ -54,8 +54,8 @@ isr_\n:
 isr_\n:
 	PUSH_ALL
 
-	movl $\n, %edi
-	call isr_common
+	movl $\n - 32, %edi
+	call irq_common
 	movb $0x20, %al
 	outb %al, $0xA0
 	outb %al, $0x20
@@ -88,49 +88,49 @@ isr_\n:
 
 isr_0x00:
 	xorl %edi, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
 isr_0x01:
 	movl $1, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
 isr_0x02:
 	movl $2, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
 isr_0x03:
 	movl $3, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
 isr_0x04:
 	movl $4, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
 isr_0x05:
 	movl $5, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
 isr_0x06:
 	movl $6, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
 isr_0x07:
 	movl $7, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
@@ -138,13 +138,13 @@ isr_0x08:
 	popq %rsi
 
 	movl $8, %edi
-	call isr_error_code
+	call exception_error_code
 
 	jmp hang
 
 isr_0x09:
 	movl $9, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
@@ -152,7 +152,7 @@ isr_0x0A:
 	popq %rsi
 
 	movl $0xA, %edi
-	call isr_error_code
+	call exception_error_code
 
 	jmp hang
 
@@ -160,7 +160,7 @@ isr_0x0B:
 	popq %rsi
 
 	movl $0xB, %edi
-	call isr_error_code
+	call exception_error_code
 
 	jmp hang
 
@@ -168,7 +168,7 @@ isr_0x0C:
 	popq %rsi
 
 	movl $0xC, %edi
-	call isr_error_code
+	call exception_error_code
 
 	jmp hang
 
@@ -176,7 +176,7 @@ isr_0x0D:
 	popq %rsi
 
 	movl $0xD, %edi
-	call isr_error_code
+	call exception_error_code
 
 	jmp hang
 
@@ -184,19 +184,19 @@ isr_0x0E:
 	popq %rdi
 
 	movq %cr2, %rsi
-	call isr_page_fault
+	call exception_page_fault
 
 	jmp hang
 
 isr_0x0F:
 	movl $0xF, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
 isr_0x10:
 	movl $0x10, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
@@ -204,25 +204,25 @@ isr_0x11:
 	popq %rsi
 
 	movl $0x11, %edi
-	call isr_error_code
+	call exception_error_code
 
 	jmp hang
 
 isr_0x12:
 	movl $0x12, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
 isr_0x13:
 	movl $0x13, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
 isr_0x14:
 	movl $0x14, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
@@ -230,49 +230,49 @@ isr_0x15:
 	popq %rsi
 
 	movl $0x15, %edi
-	call isr_error_code
+	call exception_error_code
 
 	jmp hang
 
 isr_0x16:
 	movl $0x16, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
 isr_0x17:
 	movl $0x17, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
 isr_0x18:
 	movl $0x18, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
 isr_0x19:
 	movl $0x19, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
 isr_0x1A:
 	movl $0x1A, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
 isr_0x1B:
 	movl $0x1B, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
 isr_0x1C:
 	movl $0x1C, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
@@ -280,7 +280,7 @@ isr_0x1D:
 	popq %rsi
 
 	movl $0x1D, %edi
-	call isr_error_code
+	call exception_error_code
 
 	jmp hang
 
@@ -288,13 +288,13 @@ isr_0x1E:
 	popq %rsi
 
 	movl $0x1E, %edi
-	call isr_error_code
+	call exception_error_code
 
 	jmp hang
 
 isr_0x1F:
 	movl $0x1F, %edi
-	call isr_common
+	call exception_no_error_code
 
 	jmp hang
 
@@ -313,8 +313,8 @@ isr_0x21:
 	PUSH_ALL
 
 	inb $PS2_DATA_PORT, %al
-	movl $0x21, %edi
-	call isr_common
+	movl $1, %edi
+	call irq_common
 	movb $0x20, %al
 	outb %al, $0x20
 
@@ -335,18 +335,18 @@ isr_0x27:
 	outb %al, $0x20
 	inb $0x20, %al
 	testb $0x80, %al
-	movl $0x27, %edi
+	movl $0x7, %edi
 
 	jz 0f
 
-	call isr_common
+	call irq_common
 	movb $0x20, %al
 	outb %al, $0x20
 
 	jmp 1f
 
 0:
-	call isr_spurious
+	call irq_spurious
 
 1:
 	POP_ALL
@@ -368,18 +368,18 @@ isr_0x2F:
 	outb %al, $0xA0
 	inb $0xA0, %al
 	testb $0x80, %al
-	movl $0x2F, %edi
+	movl $0xF, %edi
 
 	jz 0f
 
-	call isr_common
+	call irq_common
 	movb $0x20, %al
 	outb %al, $0xA0
 
 	jmp 1f
 
 0:
-	call isr_spurious
+	call irq_spurious
 	movb $0x20, %al
 
 1:

@@ -4,7 +4,8 @@ KERNEL/x86/OBJ = \
 	kernel/x86/E820.o \
 	kernel/x86/acpi.o \
 	kernel/x86/asm.o \
-	kernel/x86/isr.o \
+	kernel/x86/exceptions.o \
+	kernel/x86/irq.o \
 	kernel/x86/kernel.o \
 	kernel/x86/kprintf.o \
 	kernel/x86/lapic.o \

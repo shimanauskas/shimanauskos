@@ -14,8 +14,3 @@ extern char isr_0x00[], isr_0x01[], isr_0x02[], isr_0x03[],
 	isr_0x2C[], isr_0x2D[], isr_0x2E[], isr_0x2F[],
 
 	isr_0x30[], isr_0x3F[];
-
-void isr_common(size_t n);
-void isr_error_code(size_t n, size_t error_code);
-void isr_page_fault(size_t error_code, size_t addr);
-void isr_spurious(size_t n);
