@@ -114,7 +114,7 @@ void lapic_ack(void){
 	lapic[EOI] = 0;
 }
 
-void isr_lapic_timer(void){
+void irq_lapic_timer(void){
 	ticks[lapic_id()] = 1;
 	lapic_ack();
 }

@@ -42,7 +42,7 @@ static void pit_wait(void){
 	}
 }
 
-void isr_pit(void){
+void irq_pit(void){
 	tick = 1;
 }
 

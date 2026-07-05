@@ -313,7 +313,7 @@ isr_0x1F:
 isr_0x20:
 	PUSH_ALL
 
-	call isr_pit
+	call irq_pit
 	movb $0x20, %al
 	outb %al, $0x20
 
@@ -402,7 +402,7 @@ isr_0x2F:
 isr_0x30:
 	PUSH_ALL
 
-	call isr_lapic_timer
+	call irq_lapic_timer
 
 	POP_ALL
 
