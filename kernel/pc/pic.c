@@ -11,7 +11,7 @@ static void wait(void){
 	outb(0x80, 0);
 }
 
-void mask_pic(uint16_t mask){
+static void mask_pic(uint16_t mask){
 	outb(PIC1_DATA_PORT, (uint8_t)mask);
 	outb(PIC2_DATA_PORT, (uint8_t)(mask >> 8));
 }
