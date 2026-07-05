@@ -1,6 +1,5 @@
 #include <stdarg.h>
 #include <stddef.h>
-#include <stdint.h>
 
 #include <kprintf.h>
 #include <spinlock.h>

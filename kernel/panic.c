@@ -1,5 +1,4 @@
 #include <stddef.h>
-#include <stdint.h>
 
 #include <asm.h>
 #include <kprintf.h>

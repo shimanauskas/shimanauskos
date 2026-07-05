@@ -1,7 +1,5 @@
-#include <stddef.h>
 #include <stdint.h>
 
-#include <irq.h>
 #include <pic.h>
 #include <portio.h>
 
