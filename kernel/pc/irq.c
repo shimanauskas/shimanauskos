@@ -21,37 +21,37 @@ void irq_dispatch(size_t n){
 	switch(n){
 	case 0x00:
 		pit_tick = 1;
-		pic1_ack();
+		outb(PIC1_CMD_PORT, 0x20);
 
 		break;
 	case 0x01:
 		irq_keyboard();
-		pic1_ack();
+		outb(PIC1_CMD_PORT, 0x20);
 
 		break;
 	case 0x02:
 		irq_common(n);
-		pic1_ack();
+		outb(PIC1_CMD_PORT, 0x20);
 
 		break;
 	case 0x03:
 		irq_common(n);
-		pic1_ack();
+		outb(PIC1_CMD_PORT, 0x20);
 
 		break;
 	case 0x04:
 		irq_common(n);
-		pic1_ack();
+		outb(PIC1_CMD_PORT, 0x20);
 
 		break;
 	case 0x05:
 		irq_common(n);
-		pic1_ack();
+		outb(PIC1_CMD_PORT, 0x20);
 
 		break;
 	case 0x06:
 		irq_common(n);
-		pic1_ack();
+		outb(PIC1_CMD_PORT, 0x20);
 
 		break;
 	case 0x07:
@@ -59,7 +59,7 @@ void irq_dispatch(size_t n){
 
 		if(inb(PIC1_CMD_PORT) & 0x80){
 			irq_common(n);
-			pic1_ack();
+			outb(PIC1_CMD_PORT, 0x20);
 		}else{
 			irq_spurious(n);
 		}
@@ -67,44 +67,44 @@ void irq_dispatch(size_t n){
 		break;
 	case 0x08:
 		irq_common(n);
-		pic2_ack();
-		pic1_ack();
+		outb(PIC2_CMD_PORT, 0x20);
+		outb(PIC1_CMD_PORT, 0x20);
 
 		break;
 	case 0x09:
 		irq_common(n);
-		pic2_ack();
-		pic1_ack();
+		outb(PIC2_CMD_PORT, 0x20);
+		outb(PIC1_CMD_PORT, 0x20);
 
 		break;
 	case 0x0A:
 		irq_common(n);
-		pic2_ack();
-		pic1_ack();
+		outb(PIC2_CMD_PORT, 0x20);
+		outb(PIC1_CMD_PORT, 0x20);
 
 		break;
 	case 0x0B:
 		irq_common(n);
-		pic2_ack();
-		pic1_ack();
+		outb(PIC2_CMD_PORT, 0x20);
+		outb(PIC1_CMD_PORT, 0x20);
 
 		break;
 	case 0x0C:
 		irq_common(n);
-		pic2_ack();
-		pic1_ack();
+		outb(PIC2_CMD_PORT, 0x20);
+		outb(PIC1_CMD_PORT, 0x20);
 
 		break;
 	case 0x0D:
 		irq_common(n);
-		pic2_ack();
-		pic1_ack();
+		outb(PIC2_CMD_PORT, 0x20);
+		outb(PIC1_CMD_PORT, 0x20);
 
 		break;
 	case 0x0E:
 		irq_common(n);
-		pic2_ack();
-		pic1_ack();
+		outb(PIC2_CMD_PORT, 0x20);
+		outb(PIC1_CMD_PORT, 0x20);
 
 		break;
 	case 0x0F:
@@ -112,12 +112,12 @@ void irq_dispatch(size_t n){
 
 		if(inb(PIC2_CMD_PORT) & 0x80){
 			irq_common(n);
-			pic2_ack();
+			outb(PIC2_CMD_PORT, 0x20);
 		}else{
 			irq_spurious(n);
 		}
 
-		pic1_ack();
+		outb(PIC1_CMD_PORT, 0x20);
 
 		break;
 	case 0x10:

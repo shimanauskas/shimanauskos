@@ -48,11 +48,3 @@ void remap_pic(void){
 
 	mask_pic(0);
 }
-
-void pic1_ack(void){
-	outb(PIC1_CMD_PORT, 0x20);
-}
-
-void pic2_ack(void){
-	outb(PIC2_CMD_PORT, 0x20);
-}

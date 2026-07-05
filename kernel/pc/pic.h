@@ -5,5 +5,3 @@
 #define PIC2_DATA_PORT 0xA1
 
 void remap_pic(void);
-void pic1_ack(void);
-void pic2_ack(void);
