@@ -1,5 +1,3 @@
-#include <stddef.h>
-
 #include <asm.h>
 #include <kprintf.h>
 #include <panic.h>
