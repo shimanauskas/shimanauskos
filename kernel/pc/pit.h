@@ -1,2 +1,3 @@
-void irq_pit(void);
+extern char pit_tick;
+
 void init_pit(void);

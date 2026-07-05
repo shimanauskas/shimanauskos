@@ -20,7 +20,7 @@ static void irq_spurious(size_t n){
 void irq_dispatch(size_t n){
 	switch(n){
 	case 0x00:
-		irq_pit();
+		pit_tick = 1;
 		pic1_ack();
 
 		break;

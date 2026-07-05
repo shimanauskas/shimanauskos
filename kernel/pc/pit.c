@@ -16,7 +16,7 @@
 #define ACCESS (3 << 4) // Low-byte, high-byte.
 #define CHANNEL (0 << 6)
 
-static char tick;
+char pit_tick;
 
 static void set_pit(const size_t us){
 	uint64_t count = (uint64_t)FREQ * us / 1000000;
@@ -27,7 +27,7 @@ static void set_pit(const size_t us){
 
 	interrupts_off();
 
-	tick = 0;
+	pit_tick = 0;
 
 	outb(PIT_CMD_PORT, MODE | ACCESS | CHANNEL);
 	outb(PIT_DATA_PORT, (uint8_t)count);
@@ -37,13 +37,9 @@ static void set_pit(const size_t us){
 }
 
 static void pit_wait(void){
-	while(!tick){
+	while(!pit_tick){
 		spin_hint();
 	}
-}
-
-void irq_pit(void){
-	tick = 1;
 }
 
 void init_pit(void){
