@@ -68,36 +68,43 @@ void irq_dispatch(size_t n){
 	case 0x08:
 		irq_common(n);
 		pic2_ack();
+		pic1_ack();
 
 		break;
 	case 0x09:
 		irq_common(n);
 		pic2_ack();
+		pic1_ack();
 
 		break;
 	case 0x0A:
 		irq_common(n);
 		pic2_ack();
+		pic1_ack();
 
 		break;
 	case 0x0B:
 		irq_common(n);
 		pic2_ack();
+		pic1_ack();
 
 		break;
 	case 0x0C:
 		irq_common(n);
 		pic2_ack();
+		pic1_ack();
 
 		break;
 	case 0x0D:
 		irq_common(n);
 		pic2_ack();
+		pic1_ack();
 
 		break;
 	case 0x0E:
 		irq_common(n);
 		pic2_ack();
+		pic1_ack();
 
 		break;
 	case 0x0F:
