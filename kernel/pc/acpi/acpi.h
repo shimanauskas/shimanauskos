@@ -1,5 +1,3 @@
-void parse_acpi(void);
-
 typedef struct {
 	char sig[4];
 	uint32_t size;
@@ -11,3 +9,5 @@ typedef struct {
 	uint32_t creator_id;
 	uint32_t creator_revision;
 } SDTHeader;
+
+void parse_acpi(void);
