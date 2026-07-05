@@ -1,20 +1,11 @@
 ARCH = x86/64
+PLATFORM = pc
 
 KERNEL/x86/OBJ = \
-	kernel/x86/E820.o \
-	kernel/x86/acpi.o \
 	kernel/x86/asm.o \
 	kernel/x86/exceptions.o \
 	kernel/x86/idt.o \
-	kernel/x86/irq.o \
-	kernel/x86/kernel.o \
-	kernel/x86/keyboard.o \
-	kernel/x86/kprintf.o \
-	kernel/x86/lapic.o \
-	kernel/x86/madt.o \
-	kernel/x86/pic.o \
-	kernel/x86/pit.o \
-	kernel/x86/vga.o
+	kernel/x86/lapic.o
 
 KERNEL/x86/64/OBJ = \
 	kernel/x86/64/entry.o \
@@ -26,8 +17,21 @@ KERNEL/x86/64/OBJ = \
 	kernel/x86/64/spinlock.o \
 	$(KERNEL/x86/OBJ)
 
+KERNEL/pc/OBJ = \
+	kernel/pc/E820.o \
+	kernel/pc/acpi.o \
+	kernel/pc/irq.o \
+	kernel/pc/kernel.o \
+	kernel/pc/keyboard.o \
+	kernel/pc/kprintf.o \
+	kernel/pc/madt.o \
+	kernel/pc/pic.o \
+	kernel/pc/pit.o \
+	kernel/pc/vga.o
+
 KERNEL/OBJ = \
 	$(KERNEL/$(ARCH)/OBJ) \
+	$(KERNEL/$(PLATFORM)/OBJ) \
 	kernel/panic.o \
 	kernel/timer.o
 
@@ -38,14 +42,14 @@ LIB/OBJ = \
 	lib/memcpy.o \
 	lib/memset.o
 
-LOADER/x86/64/OBJ = \
-	loader/x86/mbr.o \
-	loader/x86/64/loader.o
+LOADER/pc/x86/64/OBJ = \
+	loader/pc/x86/64/loader.o \
+	loader/pc/x86/mbr.o
 
 OBJ = \
 	$(KERNEL/OBJ) \
 	$(LIB/OBJ) \
-	$(LOADER/$(ARCH)/OBJ)
+	$(LOADER/$(PLATFORM)/$(ARCH)/OBJ)
 
 WARNINGS = \
 	-Wall \
@@ -65,12 +69,15 @@ WARNINGS = \
 	-Wstrict-prototypes \
 	-Wwrite-strings
 
-CFLAGS/x86/64 = -Ikernel/x86/64 -Ikernel/x86 -Iloader/x86
+CFLAGS/x86/64 = -Ikernel/x86/64 -Ikernel/x86
 
-CFLAGS = $(WARNINGS) $(CFLAGS/$(ARCH)) -Ikernel -Ilib -std=c99 -fno-pic -O3 \
-	-ffreestanding -mcmodel=kernel -mno-red-zone -mno-sse -mno-sse2
+CFLAGS/pc = -Ikernel/pc -Iloader/pc/x86
 
-all: target target/$(ARCH)/disk
+CFLAGS = $(WARNINGS) $(CFLAGS/$(ARCH)) $(CFLAGS/$(PLATFORM)) -Ikernel -Ilib \
+	-std=c99 -fno-pic -O3 -ffreestanding -mcmodel=kernel -mno-red-zone \
+	-mno-sse -mno-sse2
+
+all: target target/$(PLATFORM)/$(ARCH)/disk
 
 %.o: %.c
 	$(CC) -c -o $*.o $(CFLAGS) $*.c
@@ -82,31 +89,34 @@ lib/lib.a: $(LIB/OBJ)
 	$(AR) -rs lib/lib.a $(LIB/OBJ)
 
 target:
-	mkdir -p target/$(ARCH)
+	mkdir -p target/$(PLATFORM)/$(ARCH)
 
-target/x86/mbr: loader/x86/mbr.o
-	$(LD) -o target/x86/mbr --fatal-warnings --oformat binary \
-	-Ttext 0x7C00 loader/x86/mbr.o
+target/pc/x86/mbr: loader/pc/x86/mbr.o
+	$(LD) -o target/pc/x86/mbr --fatal-warnings --oformat binary \
+	-Ttext 0x7C00 loader/pc/x86/mbr.o
 
-target/x86/64/loader: loader/x86/64/loader.o
-	$(LD) -o target/x86/64/loader --fatal-warnings --oformat binary \
-	-Ttext 0x7E00 loader/x86/64/loader.o
+target/pc/x86/64/loader: loader/pc/x86/64/loader.o
+	$(LD) -o target/pc/x86/64/loader --fatal-warnings --oformat binary \
+	-Ttext 0x7E00 loader/pc/x86/64/loader.o
 
-target/x86/64/kernel: $(KERNEL/OBJ) kernel/x86/64/kernel.ld lib/lib.a
-	$(LD) -o target/x86/64/kernel --fatal-warnings --oformat binary \
+target/pc/x86/64/kernel: $(KERNEL/OBJ) kernel/x86/64/kernel.ld lib/lib.a
+	$(LD) -o target/pc/x86/64/kernel --fatal-warnings --oformat binary \
 	-T kernel/x86/64/kernel.ld $(KERNEL/OBJ) lib/lib.a
 
-target/x86/64/disk: target/x86/mbr target/x86/64/loader target/x86/64/kernel
-	dd if=/dev/zero of=target/x86/64/disk count=68
-	dd if=target/x86/mbr of=target/x86/64/disk conv=notrunc
-	dd if=target/x86/64/loader of=target/x86/64/disk conv=notrunc seek=1
-	dd if=target/x86/64/kernel of=target/x86/64/disk conv=notrunc seek=3
+target/pc/x86/64/disk: target/pc/x86/mbr target/pc/x86/64/loader \
+	target/pc/x86/64/kernel
+	dd if=/dev/zero of=target/pc/x86/64/disk count=68
+	dd if=target/pc/x86/mbr of=target/pc/x86/64/disk conv=notrunc
+	dd if=target/pc/x86/64/loader of=target/pc/x86/64/disk conv=notrunc \
+	seek=1
+	dd if=target/pc/x86/64/kernel of=target/pc/x86/64/disk conv=notrunc \
+	seek=3
 
-run/x86/64:
-	qemu-system-x86_64 -drive format=raw,file=target/x86/64/disk \
+run/pc/x86/64:
+	qemu-system-x86_64 -drive format=raw,file=target/pc/x86/64/disk \
 	-smp cores=2
 
-run: all run/$(ARCH)
+run: all run/$(PLATFORM)/$(ARCH)
 
 clean:
 	rm -rf target lib/lib.a $(OBJ)
