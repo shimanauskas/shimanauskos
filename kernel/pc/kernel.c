@@ -37,7 +37,7 @@ void singlecore(void){
 }
 
 void multicore(void){
-	set_ap_ready();
+	ap_ready = 1;
 	wait_for_ap_go_ahead();
 	lidt(idt, 64 * 16 - 1);
 	init_ap_lapic();
