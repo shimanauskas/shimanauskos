@@ -2,12 +2,12 @@
 #include <stdint.h>
 
 #include <irq.h>
-#include <keyboard.h>
 #include <kprintf.h>
 #include <lapic.h>
 #include <pic.h>
 #include <pit.h>
 #include <portio.h>
+#include <ps2.h>
 
 static void irq_common(size_t n){
 	kprintf("IRQ %X\n", n);
@@ -25,7 +25,7 @@ void irq_dispatch(size_t n){
 
 		break;
 	case 0x01:
-		irq_keyboard();
+		kprintf("Scancode %X\n", inb(PS2_DATA_PORT));
 		outb(PIC1_CMD_PORT, 0x20);
 
 		break;

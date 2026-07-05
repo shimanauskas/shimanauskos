@@ -23,7 +23,6 @@ KERNEL/pc/OBJ = \
 	kernel/pc/E820.o \
 	kernel/pc/irq.o \
 	kernel/pc/kernel.o \
-	kernel/pc/keyboard.o \
 	kernel/pc/kprintf.o \
 	kernel/pc/pic.o \
 	kernel/pc/pit.o \
