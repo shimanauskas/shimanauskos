@@ -121,7 +121,7 @@ void irq_dispatch(size_t n){
 
 		break;
 	case 0x10:
-		irq_lapic_timer();
+		ticks[lapic_id()] = 1;
 		lapic_ack();
 
 		break;

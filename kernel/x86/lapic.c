@@ -30,10 +30,10 @@
 static volatile uint32_t *lapic;
 static uint64_t freq;
 static unsigned int lapics;
-static uint8_t ticks[256], lapic_ids[256], bsp_done;
+static uint8_t lapic_ids[256], bsp_done;
 
 uint64_t lapic_frame = 0xFEE00000;
-uint8_t ap_ready;
+uint8_t ticks[256], ap_ready;
 
 static void wait_for_ipi_delivery(void){
 	while(lapic[CMD_LOW] & DELIVERY_PENDING){
@@ -113,10 +113,6 @@ uint8_t lapic_id(void){
 
 void lapic_ack(void){
 	lapic[EOI] = 0;
-}
-
-void irq_lapic_timer(void){
-	ticks[lapic_id()] = 1;
 }
 
 void init_aps(void){
