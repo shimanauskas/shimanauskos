@@ -1,2 +1,2 @@
-void lidt(void *idt, uint16_t size);
+void lidt(void);
 void invlpg(void *vaddr);

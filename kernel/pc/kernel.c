@@ -24,7 +24,7 @@ void singlecore(void){
 	init_mm();
 	remap_pic();
 	init_idt();
-	lidt(idt, 64 * 16 - 1);
+	lidt();
 
 	interrupts_on();
 
@@ -43,7 +43,7 @@ void multicore(void){
 		spin_hint();
 	}
 
-	lidt(idt, 64 * 16 - 1);
+	lidt();
 	init_ap_lapic();
 
 	while(1){

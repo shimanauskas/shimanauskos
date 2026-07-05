@@ -6,8 +6,8 @@
 .code64
 
 lidt:
-	pushq %rdi
-	pushw %si
+	pushq idt
+	pushw $64 * 16 - 1
 
 	lidt (%rsp)
 
