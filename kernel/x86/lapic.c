@@ -9,7 +9,6 @@
 #include <timer.h>
 
 #define ID (0x20 / 4)
-#define EOI (0xB0 / 4)
 #define SPURIOUS (0xF0 / 4)
 #define CMD_LOW (0x300 / 4)
 #define CMD_HIGH (0x310 / 4)
@@ -27,11 +26,11 @@
 #define INIT_IPI (5 << 8)
 #define STARTUP_IPI (6 << 8)
 
-static volatile uint32_t *lapic;
 static uint64_t freq;
 static unsigned int lapics;
 static uint8_t lapic_ids[256];
 
+volatile uint32_t *lapic;
 uint64_t lapic_frame = 0xFEE00000;
 uint8_t ticks[256], ap_ready, bsp_done;
 
@@ -109,10 +108,6 @@ void init_bsp_lapic(void){
 
 uint8_t lapic_id(void){
 	return (uint8_t)(lapic[ID] >> 24);
-}
-
-void lapic_ack(void){
-	lapic[EOI] = 0;
 }
 
 void init_aps(void){

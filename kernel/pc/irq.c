@@ -122,81 +122,81 @@ void irq_dispatch(size_t n){
 		break;
 	case 0x10:
 		ticks[lapic_id()] = 1;
-		lapic_ack();
+		lapic[LAPIC_EOI] = 0;
 
 		break;
 	case 0x11:
 		irq_common(n);
-		lapic_ack();
+		lapic[LAPIC_EOI] = 0;
 
 		break;
 	case 0x12:
 		irq_common(n);
-		lapic_ack();
+		lapic[LAPIC_EOI] = 0;
 
 		break;
 	case 0x13:
 		irq_common(n);
-		lapic_ack();
+		lapic[LAPIC_EOI] = 0;
 
 		break;
 	case 0x14:
 		irq_common(n);
-		lapic_ack();
+		lapic[LAPIC_EOI] = 0;
 
 		break;
 	case 0x15:
 		irq_common(n);
-		lapic_ack();
+		lapic[LAPIC_EOI] = 0;
 
 		break;
 	case 0x16:
 		irq_common(n);
-		lapic_ack();
+		lapic[LAPIC_EOI] = 0;
 
 		break;
 	case 0x17:
 		irq_common(n);
-		lapic_ack();
+		lapic[LAPIC_EOI] = 0;
 
 		break;
 	case 0x18:
 		irq_common(n);
-		lapic_ack();
+		lapic[LAPIC_EOI] = 0;
 
 		break;
 	case 0x19:
 		irq_common(n);
-		lapic_ack();
+		lapic[LAPIC_EOI] = 0;
 
 		break;
 	case 0x1A:
 		irq_common(n);
-		lapic_ack();
+		lapic[LAPIC_EOI] = 0;
 
 		break;
 	case 0x1B:
 		irq_common(n);
-		lapic_ack();
+		lapic[LAPIC_EOI] = 0;
 
 		break;
 	case 0x1C:
 		irq_common(n);
-		lapic_ack();
+		lapic[LAPIC_EOI] = 0;
 
 		break;
 	case 0x1D:
 		irq_common(n);
-		lapic_ack();
+		lapic[LAPIC_EOI] = 0;
 
 		break;
 	case 0x1E:
 		irq_common(n);
-		lapic_ack();
+		lapic[LAPIC_EOI] = 0;
 
 		break;
 	case 0x1F:
 		irq_spurious(n);
-		lapic_ack();
+		lapic[LAPIC_EOI] = 0;
 	}
 }
