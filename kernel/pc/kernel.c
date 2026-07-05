@@ -38,7 +38,11 @@ void singlecore(void){
 
 void multicore(void){
 	ap_ready = 1;
-	wait_for_ap_go_ahead();
+
+	while(!(ticks[lapic_id()] & bsp_done)){
+		spin_hint();
+	}
+
 	lidt(idt, 64 * 16 - 1);
 	init_ap_lapic();
 
