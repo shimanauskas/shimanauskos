@@ -7,6 +7,7 @@ KERNEL/x86/OBJ = \
 	kernel/x86/exceptions.o \
 	kernel/x86/irq.o \
 	kernel/x86/kernel.o \
+	kernel/x86/keyboard.o \
 	kernel/x86/kprintf.o \
 	kernel/x86/lapic.o \
 	kernel/x86/madt.o \

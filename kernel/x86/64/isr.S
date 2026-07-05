@@ -1,5 +1,3 @@
-#include <ps2.h>
-
 .macro PUSH_ALL
 	pushq %rax
 	pushq %rbx
@@ -312,9 +310,7 @@ isr_0x20:
 isr_0x21:
 	PUSH_ALL
 
-	inb $PS2_DATA_PORT, %al
-	movl $1, %edi
-	call irq_common
+	call irq_keyboard
 	movb $0x20, %al
 	outb %al, $0x20
 
