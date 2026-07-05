@@ -1,13 +1,14 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <acpi.h>
 #include <checksum.h>
-#include <madt.h>
 #include <mm.h>
 #include <paging.h>
 #include <panic.h>
 #include <string.h>
+
+#include "acpi.h"
+#include "madt.h"
 
 typedef struct {
 	char sig[8];

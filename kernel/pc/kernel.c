@@ -2,7 +2,7 @@
 #include <stdint.h>
 
 #include <E820.h>
-#include <acpi.h>
+#include <acpi/acpi.h>
 #include <asm.h>
 #include <cpu.h>
 #include <idt.h>

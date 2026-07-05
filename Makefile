@@ -18,13 +18,13 @@ KERNEL/x86/64/OBJ = \
 	$(KERNEL/x86/OBJ)
 
 KERNEL/pc/OBJ = \
+	kernel/pc/acpi/acpi.o \
+	kernel/pc/acpi/madt.o \
 	kernel/pc/E820.o \
-	kernel/pc/acpi.o \
 	kernel/pc/irq.o \
 	kernel/pc/kernel.o \
 	kernel/pc/keyboard.o \
 	kernel/pc/kprintf.o \
-	kernel/pc/madt.o \
 	kernel/pc/pic.o \
 	kernel/pc/pit.o \
 	kernel/pc/vga.o
