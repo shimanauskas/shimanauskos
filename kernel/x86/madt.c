@@ -60,6 +60,7 @@ void handle_madt(const SDTHeader *sdt){
 
 			if(madt_entry0->flags & ENABLED){
 				register_lapic_id(madt_entry0->lapic_id);
+
 				break;
 			}
 

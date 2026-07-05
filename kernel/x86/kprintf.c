@@ -39,9 +39,11 @@ void kprintf(const char *fmt, ...){
 			switch(*fmt){
 			case 's':
 				print_str(va_arg(args, char *));
+
 				break;
 			case 'u':
 				print_unsigned(va_arg(args, size_t), 10);
+
 				break;
 			case 'X':
 				print_str("0x");
