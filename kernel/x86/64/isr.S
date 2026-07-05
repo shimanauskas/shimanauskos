@@ -341,24 +341,9 @@ ISR_PIC1 0x26
 isr_0x27:
 	PUSH_ALL
 
-	movb $0xB, %al
-	outb %al, $0x20
-	inb $0x20, %al
-	testb $0x80, %al
-	movl $0x7, %edi
+	movq $0x07, %rdi
+	call irq_spurious_pic1
 
-	jz 0f
-
-	call irq_common
-	movb $0x20, %al
-	outb %al, $0x20
-
-	jmp 1f
-
-0:
-	call irq_spurious
-
-1:
 	POP_ALL
 
 	iretq
@@ -374,26 +359,8 @@ ISR_PIC2 0x2E
 isr_0x2F:
 	PUSH_ALL
 
-	movb $0xB, %al
-	outb %al, $0xA0
-	inb $0xA0, %al
-	testb $0x80, %al
-	movl $0xF, %edi
-
-	jz 0f
-
-	call irq_common
-	movb $0x20, %al
-	outb %al, $0xA0
-
-	jmp 1f
-
-0:
-	call irq_spurious
-	movb $0x20, %al
-
-1:
-	outb %al, $0x20
+	movq $0x0F, %rdi
+	call irq_spurious_pic2
 
 	POP_ALL
 

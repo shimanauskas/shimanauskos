@@ -1,5 +1,7 @@
+#include <stddef.h>
 #include <stdint.h>
 
+#include <irq.h>
 #include <pic.h>
 #include <portio.h>
 
@@ -13,6 +15,31 @@
 
 static void wait(void){
 	outb(0x80, 0);
+}
+
+void irq_spurious_pic1(size_t n){
+	outb(PIC1_CMD_PORT, 0xB);
+
+	if(inb(PIC1_CMD_PORT) & 0x80){
+		irq_common(n);
+		outb(PIC1_CMD_PORT, 0x20);
+	}else{
+		irq_spurious(n);
+	}
+}
+
+
+void irq_spurious_pic2(size_t n){
+	outb(PIC2_CMD_PORT, 0xB);
+
+	if(inb(PIC2_CMD_PORT) & 0x80){
+		irq_common(n);
+		outb(PIC2_CMD_PORT, 0x20);
+	}else{
+		irq_spurious(n);
+	}
+
+	outb(PIC1_CMD_PORT, 0x20);
 }
 
 void mask_pic(uint16_t mask){
