@@ -1,4 +1,5 @@
-.macro PUSH_ALL
+.macro ISR n
+isr_\n:
 	pushq %rax
 	pushq %rbx
 	pushq %rcx
@@ -14,9 +15,10 @@
 	pushq %r13
 	pushq %r14
 	pushq %r15
-.endm
 
-.macro POP_ALL
+	movl $\n - 0x20, %edi
+	call irq_dispatch
+
 	popq %r15
 	popq %r14
 	popq %r13
@@ -32,44 +34,6 @@
 	popq %rcx
 	popq %rbx
 	popq %rax
-.endm
-
-.macro ISR_PIC1 n
-isr_\n:
-	PUSH_ALL
-
-	movl $\n - 32, %edi
-	call irq_common
-	movb $0x20, %al
-	outb %al, $0x20
-
-	POP_ALL
-
-	iretq
-.endm
-
-.macro ISR_PIC2 n
-isr_\n:
-	PUSH_ALL
-
-	movl $\n - 32, %edi
-	call irq_common
-	movb $0x20, %al
-	outb %al, $0xA0
-	outb %al, $0x20
-
-	POP_ALL
-
-	iretq
-.endm
-
-.macro ISR_LAPIC n
-isr_\n:
-	PUSH_ALL
-
-	call lapic_ack
-
-	POP_ALL
 
 	iretq
 .endm
@@ -310,83 +274,36 @@ isr_0x1F:
 
 	jmp hang
 
-isr_0x20:
-	PUSH_ALL
+ISR 0x20
+ISR 0x21
+ISR 0x22
+ISR 0x23
+ISR 0x24
+ISR 0x25
+ISR 0x26
+ISR 0x27
+ISR 0x28
+ISR 0x29
+ISR 0x2A
+ISR 0x2B
+ISR 0x2C
+ISR 0x2D
+ISR 0x2E
+ISR 0x2F
 
-	call irq_pit
-	movb $0x20, %al
-	outb %al, $0x20
-
-	POP_ALL
-
-	iretq
-
-isr_0x21:
-	PUSH_ALL
-
-	call irq_keyboard
-	movb $0x20, %al
-	outb %al, $0x20
-
-	POP_ALL
-
-	iretq
-
-ISR_PIC1 0x22
-ISR_PIC1 0x23
-ISR_PIC1 0x24
-ISR_PIC1 0x25
-ISR_PIC1 0x26
-
-isr_0x27:
-	PUSH_ALL
-
-	movq $0x07, %rdi
-	call irq_spurious_pic1
-
-	POP_ALL
-
-	iretq
-
-ISR_PIC2 0x28
-ISR_PIC2 0x29
-ISR_PIC2 0x2A
-ISR_PIC2 0x2B
-ISR_PIC2 0x2C
-ISR_PIC2 0x2D
-ISR_PIC2 0x2E
-
-isr_0x2F:
-	PUSH_ALL
-
-	movq $0x0F, %rdi
-	call irq_spurious_pic2
-
-	POP_ALL
-
-	iretq
-
-isr_0x30:
-	PUSH_ALL
-
-	call irq_lapic_timer
-
-	POP_ALL
-
-	iretq
-
-ISR_LAPIC 0x31
-ISR_LAPIC 0x32
-ISR_LAPIC 0x33
-ISR_LAPIC 0x34
-ISR_LAPIC 0x35
-ISR_LAPIC 0x36
-ISR_LAPIC 0x37
-ISR_LAPIC 0x38
-ISR_LAPIC 0x39
-ISR_LAPIC 0x3A
-ISR_LAPIC 0x3B
-ISR_LAPIC 0x3C
-ISR_LAPIC 0x3D
-ISR_LAPIC 0x3E
-ISR_LAPIC 0x3F
+ISR 0x30
+ISR 0x31
+ISR 0x32
+ISR 0x33
+ISR 0x34
+ISR 0x35
+ISR 0x36
+ISR 0x37
+ISR 0x38
+ISR 0x39
+ISR 0x3A
+ISR 0x3B
+ISR 0x3C
+ISR 0x3D
+ISR 0x3E
+ISR 0x3F

@@ -1,7 +1,12 @@
 #include <stddef.h>
+#include <stdint.h>
 
 #include <irq.h>
+#include <keyboard.h>
 #include <kprintf.h>
+#include <lapic.h>
+#include <pic.h>
+#include <pit.h>
 
 void irq_common(size_t n){
 	kprintf("IRQ %X\n", n);
@@ -9,4 +14,133 @@ void irq_common(size_t n){
 
 void irq_spurious(size_t n){
 	kprintf("Spurious IRQ %X\n", n);
+}
+
+void irq_dispatch(size_t n){
+	switch(n){
+	case 0x00:
+		irq_pit();
+		pic1_ack();
+		break;
+	case 0x01:
+		irq_keyboard();
+		pic1_ack();
+		break;
+	case 0x02:
+		irq_common(n);
+		pic1_ack();
+		break;
+	case 0x03:
+		irq_common(n);
+		pic1_ack();
+		break;
+	case 0x04:
+		irq_common(n);
+		pic1_ack();
+		break;
+	case 0x05:
+		irq_common(n);
+		pic1_ack();
+		break;
+	case 0x06:
+		irq_common(n);
+		pic1_ack();
+		break;
+	case 0x07:
+		irq_spurious_pic1(n);
+		break;
+	case 0x08:
+		irq_common(n);
+		pic2_ack();
+		break;
+	case 0x09:
+		irq_common(n);
+		pic2_ack();
+		break;
+	case 0x0A:
+		irq_common(n);
+		pic2_ack();
+		break;
+	case 0x0B:
+		irq_common(n);
+		pic2_ack();
+		break;
+	case 0x0C:
+		irq_common(n);
+		pic2_ack();
+		break;
+	case 0x0D:
+		irq_common(n);
+		pic2_ack();
+		break;
+	case 0x0E:
+		irq_common(n);
+		pic2_ack();
+		break;
+	case 0x0F:
+		irq_spurious_pic2(n);
+		break;
+	case 0x10:
+		irq_lapic_timer();
+		break;
+	case 0x11:
+		irq_common(n);
+		lapic_ack();
+		break;
+	case 0x12:
+		irq_common(n);
+		lapic_ack();
+		break;
+	case 0x13:
+		irq_common(n);
+		lapic_ack();
+		break;
+	case 0x14:
+		irq_common(n);
+		lapic_ack();
+		break;
+	case 0x15:
+		irq_common(n);
+		lapic_ack();
+		break;
+	case 0x16:
+		irq_common(n);
+		lapic_ack();
+		break;
+	case 0x17:
+		irq_common(n);
+		lapic_ack();
+		break;
+	case 0x18:
+		irq_common(n);
+		lapic_ack();
+		break;
+	case 0x19:
+		irq_common(n);
+		lapic_ack();
+		break;
+	case 0x1A:
+		irq_common(n);
+		lapic_ack();
+		break;
+	case 0x1B:
+		irq_common(n);
+		lapic_ack();
+		break;
+	case 0x1C:
+		irq_common(n);
+		lapic_ack();
+		break;
+	case 0x1D:
+		irq_common(n);
+		lapic_ack();
+		break;
+	case 0x1E:
+		irq_common(n);
+		lapic_ack();
+		break;
+	case 0x1F:
+		irq_spurious(n);
+		lapic_ack();
+	}
 }
