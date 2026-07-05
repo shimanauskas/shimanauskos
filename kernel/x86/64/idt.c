@@ -33,8 +33,6 @@ static void set_idt_entry(void *addr, uint8_t flags, unsigned int n){
 }
 
 void init_idt(void){
-	unsigned int i;
-
 	idt = map_kbreak(alloc_frame(), PRESENT);
 
 	set_idt_entry(isr_0x00, TRAP, 0);
@@ -53,6 +51,7 @@ void init_idt(void){
 	set_idt_entry(isr_0x0D, TRAP, 13);
 	set_idt_entry(isr_0x0E, TRAP, 14);
 	set_idt_entry(isr_0x0F, TRAP, 15);
+
 	set_idt_entry(isr_0x10, TRAP, 16);
 	set_idt_entry(isr_0x11, TRAP, 17);
 	set_idt_entry(isr_0x12, TRAP, 18);
@@ -69,6 +68,7 @@ void init_idt(void){
 	set_idt_entry(isr_0x1D, TRAP, 29);
 	set_idt_entry(isr_0x1E, TRAP, 30);
 	set_idt_entry(isr_0x1F, TRAP, 31);
+
 	set_idt_entry(isr_0x20, INTERRUPT, 32);
 	set_idt_entry(isr_0x21, INTERRUPT, 33);
 	set_idt_entry(isr_0x22, INTERRUPT, 34);
@@ -85,12 +85,21 @@ void init_idt(void){
 	set_idt_entry(isr_0x2D, INTERRUPT, 45);
 	set_idt_entry(isr_0x2E, INTERRUPT, 46);
 	set_idt_entry(isr_0x2F, INTERRUPT, 47);
+
 	set_idt_entry(isr_0x30, INTERRUPT, 48);
-
-	i = 49;
-
-	while(i < 64){
-		set_idt_entry(isr_0x3F, INTERRUPT, i);
-		i++;
-	}
+	set_idt_entry(isr_0x31, INTERRUPT, 49);
+	set_idt_entry(isr_0x32, INTERRUPT, 50);
+	set_idt_entry(isr_0x33, INTERRUPT, 51);
+	set_idt_entry(isr_0x34, INTERRUPT, 52);
+	set_idt_entry(isr_0x35, INTERRUPT, 53);
+	set_idt_entry(isr_0x36, INTERRUPT, 54);
+	set_idt_entry(isr_0x37, INTERRUPT, 55);
+	set_idt_entry(isr_0x38, INTERRUPT, 56);
+	set_idt_entry(isr_0x39, INTERRUPT, 57);
+	set_idt_entry(isr_0x3A, INTERRUPT, 58);
+	set_idt_entry(isr_0x3B, INTERRUPT, 59);
+	set_idt_entry(isr_0x3C, INTERRUPT, 60);
+	set_idt_entry(isr_0x3D, INTERRUPT, 61);
+	set_idt_entry(isr_0x3E, INTERRUPT, 62);
+	set_idt_entry(isr_0x3F, INTERRUPT, 63);
 }
