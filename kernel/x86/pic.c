@@ -5,12 +5,6 @@
 #include <pic.h>
 #include <portio.h>
 
-#define PIC1_CMD_PORT 0x20
-#define PIC1_DATA_PORT 0x21
-
-#define PIC2_CMD_PORT 0xA0
-#define PIC2_DATA_PORT 0xA1
-
 #define CASCADE_IRQ 2
 
 static void wait(void){
@@ -23,31 +17,6 @@ void pic1_ack(void){
 
 void pic2_ack(void){
 	outb(PIC2_CMD_PORT, 0x20);
-}
-
-void irq_spurious_pic1(size_t n){
-	outb(PIC1_CMD_PORT, 0xB);
-
-	if(inb(PIC1_CMD_PORT) & 0x80){
-		irq_common(n);
-		pic1_ack();
-	}else{
-		irq_spurious(n);
-	}
-}
-
-
-void irq_spurious_pic2(size_t n){
-	outb(PIC2_CMD_PORT, 0xB);
-
-	if(inb(PIC2_CMD_PORT) & 0x80){
-		irq_common(n);
-		pic2_ack();
-	}else{
-		irq_spurious(n);
-	}
-
-	pic1_ack();
 }
 
 void mask_pic(uint16_t mask){

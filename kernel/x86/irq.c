@@ -7,6 +7,7 @@
 #include <lapic.h>
 #include <pic.h>
 #include <pit.h>
+#include <portio.h>
 
 void irq_common(size_t n){
 	kprintf("IRQ %X\n", n);
@@ -47,7 +48,15 @@ void irq_dispatch(size_t n){
 		pic1_ack();
 		break;
 	case 0x07:
-		irq_spurious_pic1(n);
+		outb(PIC1_CMD_PORT, 0xB);
+
+		if(inb(PIC1_CMD_PORT) & 0x80){
+			irq_common(n);
+			pic1_ack();
+		}else{
+			irq_spurious(n);
+		}
+
 		break;
 	case 0x08:
 		irq_common(n);
@@ -78,10 +87,20 @@ void irq_dispatch(size_t n){
 		pic2_ack();
 		break;
 	case 0x0F:
-		irq_spurious_pic2(n);
+		outb(PIC2_CMD_PORT, 0xB);
+
+		if(inb(PIC2_CMD_PORT) & 0x80){
+			irq_common(n);
+			pic2_ack();
+		}else{
+			irq_spurious(n);
+		}
+
+		pic1_ack();
 		break;
 	case 0x10:
 		irq_lapic_timer();
+		lapic_ack();
 		break;
 	case 0x11:
 		irq_common(n);

@@ -116,7 +116,6 @@ void lapic_ack(void){
 
 void irq_lapic_timer(void){
 	ticks[lapic_id()] = 1;
-	lapic_ack();
 }
 
 void init_aps(void){
