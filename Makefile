@@ -5,6 +5,7 @@ KERNEL/x86/OBJ = \
 	kernel/x86/acpi.o \
 	kernel/x86/asm.o \
 	kernel/x86/exceptions.o \
+	kernel/x86/idt.o \
 	kernel/x86/irq.o \
 	kernel/x86/kernel.o \
 	kernel/x86/keyboard.o \
