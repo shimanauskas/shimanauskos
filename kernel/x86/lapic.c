@@ -40,12 +40,6 @@ static void wait_for_ipi_delivery(void){
 	}
 }
 
-static void send_init_ipi(uint8_t lapic_id){
-	lapic[CMD_HIGH] = (uint32_t)lapic_id << 24;
-	lapic[CMD_LOW] = INIT_IPI;
-	wait_for_ipi_delivery();
-}
-
 static void send_startup_ipi(uint8_t lapic_id){
 	lapic[CMD_HIGH] = (uint32_t)lapic_id << 24;
 	lapic[CMD_LOW] = 8 | STARTUP_IPI;
@@ -118,7 +112,9 @@ void init_aps(void){
 			map_kbreak(alloc_frame(), PRESENT | RW);
 			ap_ready = 0;
 
-			send_init_ipi(lapic_ids[i]);
+			lapic[CMD_HIGH] = (uint32_t)lapic_ids[i] << 24;
+			lapic[CMD_LOW] = INIT_IPI;
+			wait_for_ipi_delivery();
 			sleep(10000);
 
 			send_startup_ipi(lapic_ids[i]);
