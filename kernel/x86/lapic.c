@@ -94,6 +94,7 @@ void init_bsp_lapic(void){
 	lapic[TIMER_INIT_COUNT] = 0xFFFFFFFF;
 	wait();
 	freq = ~lapic[TIMER_CURR_COUNT] * 100;
+
 	lapic[TIMER_INIT_COUNT] = 0;
 
 	set_timer = &set_lapic_timer;
