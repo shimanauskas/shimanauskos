@@ -2,10 +2,10 @@
 
 #include <timer.h>
 
-void (*set_timer)(size_t us);
+void (*set_timer)(size_t useconds);
 void (*wait)(void);
 
-void sleep(size_t us){
-	set_timer(us);
+void sleep(size_t useconds){
+	set_timer(useconds);
 	wait();
 }

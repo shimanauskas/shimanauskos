@@ -18,8 +18,8 @@
 
 char pit_tick;
 
-static void set_pit(const size_t us){
-	uint64_t count = (uint64_t)FREQ * us / 1000000;
+static void set_pit(const size_t useconds){
+	uint64_t count = (uint64_t)FREQ * useconds / 1000000;
 
 	if(count & (uint64_t)-0x10000){
 		panic("PIT duration too long");
