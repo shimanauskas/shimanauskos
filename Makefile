@@ -103,7 +103,7 @@ target/pc/x86/64/kernel: $(KERNEL/OBJ) kernel/x86/64/kernel.ld lib/lib.a
 	-T kernel/x86/64/kernel.ld $(KERNEL/OBJ) lib/lib.a
 
 target/pc/x86/64/disk: target/pc/x86/mbr target/pc/x86/64/loader \
-	target/pc/x86/64/kernel
+target/pc/x86/64/kernel
 	dd if=/dev/zero of=target/pc/x86/64/disk count=68
 	dd if=target/pc/x86/mbr of=target/pc/x86/64/disk conv=notrunc
 	dd if=target/pc/x86/64/loader of=target/pc/x86/64/disk conv=notrunc \
