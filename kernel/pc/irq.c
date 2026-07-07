@@ -6,7 +6,7 @@
 #include <lapic.h>
 #include <pic.h>
 #include <pit.h>
-#include <portio.h>
+#include <port_io.h>
 #include <ps2.h>
 
 static void irq_common(size_t n){

@@ -4,7 +4,7 @@
 #include <asm.h>
 #include <panic.h>
 #include <pit.h>
-#include <portio.h>
+#include <port_io.h>
 #include <timer.h>
 
 #define FREQ 1193182

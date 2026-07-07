@@ -13,7 +13,7 @@ KERNEL/x86/64/OBJ = \
 	kernel/x86/64/cpu.o \
 	kernel/x86/64/idt.o \
 	kernel/x86/64/isr.o \
-	kernel/x86/64/portio.o \
+	kernel/x86/64/port_io.o \
 	kernel/x86/64/spinlock.o \
 	kernel/x86/64/vmm.o \
 	$(KERNEL/x86/OBJ)
