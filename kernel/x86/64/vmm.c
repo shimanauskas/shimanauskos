@@ -3,16 +3,13 @@
 
 #include <align.h>
 #include <cpu.h>
-#include <mm.h>
+#include <layout.h>
 #include <paging.h>
 #include <panic.h>
-#include <string.h>
+#include <pmm.h>
+#include <vmm.h>
 
-#define ZERO_PAGE (0xFFFFFFFF80000000 + 0x8000)
 #define VADDR_MASK 0xFFFFFFFFFFFF
-
-static uint64_t *frame_stack = (uint64_t *)0xFFFFFFFF80000000;
-static uint64_t frame_stack_page = (uint64_t)0xFFFFFFFF80000000;
 
 static uint64_t *pml1 = (uint64_t *)0xFFFF800000000000;
 static uint64_t *pml2 = (uint64_t *)0xFFFF804000000000;
@@ -51,38 +48,6 @@ static int table_empty(uint64_t *vaddr){
 	}
 
 	return 1;
-}
-
-uint64_t alloc_frame(void){
-	uint64_t frame;
-
-	if(frame_stack == (uint64_t *)0xFFFFFFFF80000000){
-		panic("Out of memory");
-	}
-
-	if((uint64_t)frame_stack > frame_stack_page + PAGE){
-		frame = unmap_page(frame_stack_page);
-		frame_stack_page += PAGE;
-	}else{
-		frame = *frame_stack;
-		frame_stack++;
-	}
-
-	pml1[pml1_index(ZERO_PAGE)] = frame | PRESENT | RW;
-	invlpg((void *)ZERO_PAGE);
-	memset((void *)ZERO_PAGE, 0, PAGE);
-
-	return frame;
-}
-
-void free_frame(uint64_t frame){
-	if((uint64_t)frame_stack == frame_stack_page){
-		frame_stack_page -= PAGE;
-		map_page(frame_stack_page, frame, PRESENT | RW);
-	}else{
-		frame_stack--;
-		*frame_stack = frame;
-	}
 }
 
 void *map_page(uint64_t vaddr, uint64_t paddr, uint64_t flags){

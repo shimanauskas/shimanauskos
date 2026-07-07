@@ -3,10 +3,11 @@
 
 #include <asm.h>
 #include <lapic.h>
-#include <mm.h>
 #include <paging.h>
 #include <panic.h>
+#include <pmm.h>
 #include <timer.h>
+#include <vmm.h>
 
 #define ID (0x20 / 4)
 #define SPURIOUS (0xF0 / 4)

@@ -5,16 +5,17 @@ KERNEL/x86/OBJ = \
 	kernel/x86/asm.o \
 	kernel/x86/exceptions.o \
 	kernel/x86/idt.o \
-	kernel/x86/lapic.o
+	kernel/x86/lapic.o \
+	kernel/x86/pmm.o
 
 KERNEL/x86/64/OBJ = \
 	kernel/x86/64/entry.o \
 	kernel/x86/64/cpu.o \
 	kernel/x86/64/idt.o \
 	kernel/x86/64/isr.o \
-	kernel/x86/64/mm.o \
 	kernel/x86/64/portio.o \
 	kernel/x86/64/spinlock.o \
+	kernel/x86/64/vmm.o \
 	$(KERNEL/x86/OBJ)
 
 KERNEL/pc/OBJ = \

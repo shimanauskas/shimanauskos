@@ -2,10 +2,10 @@
 #include <stdint.h>
 
 #include <checksum.h>
-#include <mm.h>
 #include <paging.h>
 #include <panic.h>
 #include <string.h>
+#include <vmm.h>
 
 #include "acpi.h"
 #include "madt.h"

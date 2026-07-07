@@ -3,8 +3,8 @@
 
 #include <E820.h>
 #include <align.h>
-#include <mm.h>
 #include <paging.h>
+#include <pmm.h>
 
 typedef struct {
 	uint64_t start;

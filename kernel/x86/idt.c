@@ -3,8 +3,9 @@
 
 #include <idt.h>
 #include <isr.h>
-#include <mm.h>
 #include <paging.h>
+#include <pmm.h>
+#include <vmm.h>
 
 #define TRAP 0x8F
 #define INTERRUPT 0x8E
