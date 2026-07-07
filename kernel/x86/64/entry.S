@@ -7,11 +7,11 @@
 _start:
 	call singlecore
 
-	jmp ap
+	jmp 0f
 
 . = 8
 
-ap:
+0:
 	movq kbreak, %rsp
 
 	call multicore
