@@ -1,37 +1,37 @@
 ARCH = x86/64
 PLATFORM = pc
 
-KERNEL/x86/OBJ = \
-	kernel/x86/asm.o \
-	kernel/x86/exceptions.o \
-	kernel/x86/idt.o \
-	kernel/x86/lapic.o \
-	kernel/x86/pmm.o
+KERNEL/arch/x86/64/OBJ = \
+	kernel/arch/x86/64/entry.o \
+	kernel/arch/x86/64/cpu.o \
+	kernel/arch/x86/64/idt.o \
+	kernel/arch/x86/64/isr.o \
+	kernel/arch/x86/64/port_io.o \
+	kernel/arch/x86/64/spinlock.o \
+	kernel/arch/x86/64/vmm.o
 
-KERNEL/x86/64/OBJ = \
-	kernel/x86/64/entry.o \
-	kernel/x86/64/cpu.o \
-	kernel/x86/64/idt.o \
-	kernel/x86/64/isr.o \
-	kernel/x86/64/port_io.o \
-	kernel/x86/64/spinlock.o \
-	kernel/x86/64/vmm.o
+KERNEL/arch/x86/OBJ = \
+	kernel/arch/x86/asm.o \
+	kernel/arch/x86/exceptions.o \
+	kernel/arch/x86/idt.o \
+	kernel/arch/x86/lapic.o \
+	kernel/arch/x86/pmm.o
 
-KERNEL/pc/OBJ = \
-	kernel/pc/acpi/acpi.o \
-	kernel/pc/acpi/madt.o \
-	kernel/pc/E820.o \
-	kernel/pc/irq.o \
-	kernel/pc/kernel.o \
-	kernel/pc/kprintf.o \
-	kernel/pc/pic.o \
-	kernel/pc/pit.o \
-	kernel/pc/vga.o
+KERNEL/platform/pc/OBJ = \
+	kernel/platform/pc/acpi/acpi.o \
+	kernel/platform/pc/acpi/madt.o \
+	kernel/platform/pc/E820.o \
+	kernel/platform/pc/irq.o \
+	kernel/platform/pc/kernel.o \
+	kernel/platform/pc/kprintf.o \
+	kernel/platform/pc/pic.o \
+	kernel/platform/pc/pit.o \
+	kernel/platform/pc/vga.o
 
 KERNEL/pc/x86/64/OBJ = \
-	$(KERNEL/x86/64/OBJ) \
-	$(KERNEL/x86/OBJ) \
-	$(KERNEL/pc/OBJ)
+	$(KERNEL/arch/x86/64/OBJ) \
+	$(KERNEL/arch/x86/OBJ) \
+	$(KERNEL/platform/pc/OBJ)
 
 KERNEL/OBJ = \
 	kernel/panic.o \
@@ -66,9 +66,9 @@ WARNINGS = \
 	-Wstrict-prototypes \
 	-Wwrite-strings
 
-CFLAGS/x86/64 = -Ikernel/x86/64 -Ikernel/x86
+CFLAGS/x86/64 = -Ikernel/arch/x86/64 -Ikernel/arch/x86
 
-CFLAGS/pc = -Ikernel/pc -Iloader/pc/x86
+CFLAGS/pc = -Ikernel/platform/pc -Iloader/pc/x86
 
 CFLAGS = $(WARNINGS) $(CFLAGS/$(ARCH)) $(CFLAGS/$(PLATFORM)) -Ikernel -Ilib \
 	-std=c99 -fno-pic -O3 -ffreestanding -mcmodel=kernel -mno-red-zone \
@@ -97,10 +97,10 @@ target/pc/x86/64/loader: loader/pc/x86/64/loader.o
 	-Ttext 0x7E00 loader/pc/x86/64/loader.o
 
 target/pc/x86/64/kernel: $(KERNEL/pc/x86/64/OBJ) $(KERNEL/OBJ) lib/lib.a \
-kernel/x86/64/kernel.ld
+kernel/arch/x86/64/kernel.ld
 	$(LD) -o target/pc/x86/64/kernel --fatal-warnings --oformat binary \
-	-T kernel/x86/64/kernel.ld $(KERNEL/pc/x86/64/OBJ) $(KERNEL/OBJ) \
-	lib/lib.a
+	-T kernel/arch/x86/64/kernel.ld $(KERNEL/pc/x86/64/OBJ) \
+	$(KERNEL/OBJ) lib/lib.a
 
 target/pc/x86/64/disk: target/pc/x86/mbr target/pc/x86/64/loader \
 target/pc/x86/64/kernel
