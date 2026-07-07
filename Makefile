@@ -15,8 +15,7 @@ KERNEL/x86/64/OBJ = \
 	kernel/x86/64/isr.o \
 	kernel/x86/64/port_io.o \
 	kernel/x86/64/spinlock.o \
-	kernel/x86/64/vmm.o \
-	$(KERNEL/x86/OBJ)
+	kernel/x86/64/vmm.o
 
 KERNEL/pc/OBJ = \
 	kernel/pc/acpi/acpi.o \
@@ -31,6 +30,7 @@ KERNEL/pc/OBJ = \
 
 KERNEL/pc/x86/64/OBJ = \
 	$(KERNEL/x86/64/OBJ) \
+	$(KERNEL/x86/OBJ) \
 	$(KERNEL/pc/OBJ)
 
 KERNEL/OBJ = \
