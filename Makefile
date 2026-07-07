@@ -28,9 +28,11 @@ KERNEL/pc/OBJ = \
 	kernel/pc/pit.o \
 	kernel/pc/vga.o
 
+KERNEL/pc/x86/64/OBJ = \
+	$(KERNEL/x86/64/OBJ) \
+	$(KERNEL/pc/OBJ)
+
 KERNEL/OBJ = \
-	$(KERNEL/$(ARCH)/OBJ) \
-	$(KERNEL/$(PLATFORM)/OBJ) \
 	kernel/panic.o \
 	kernel/timer.o
 
@@ -44,11 +46,6 @@ LIB/OBJ = \
 LOADER/pc/x86/64/OBJ = \
 	loader/pc/x86/64/loader.o \
 	loader/pc/x86/mbr.o
-
-OBJ = \
-	$(KERNEL/OBJ) \
-	$(LIB/OBJ) \
-	$(LOADER/$(PLATFORM)/$(ARCH)/OBJ)
 
 WARNINGS = \
 	-Wall \
@@ -98,9 +95,11 @@ target/pc/x86/64/loader: loader/pc/x86/64/loader.o
 	$(LD) -o target/pc/x86/64/loader --fatal-warnings --oformat binary \
 	-Ttext 0x7E00 loader/pc/x86/64/loader.o
 
-target/pc/x86/64/kernel: $(KERNEL/OBJ) kernel/x86/64/kernel.ld lib/lib.a
+target/pc/x86/64/kernel: $(KERNEL/pc/x86/64/OBJ) $(KERNEL/OBJ) lib/lib.a \
+kernel/x86/64/kernel.ld
 	$(LD) -o target/pc/x86/64/kernel --fatal-warnings --oformat binary \
-	-T kernel/x86/64/kernel.ld $(KERNEL/OBJ) lib/lib.a
+	-T kernel/x86/64/kernel.ld $(KERNEL/pc/x86/64/OBJ) $(KERNEL/OBJ) \
+	lib/lib.a
 
 target/pc/x86/64/disk: target/pc/x86/mbr target/pc/x86/64/loader \
 target/pc/x86/64/kernel
@@ -118,4 +117,5 @@ run/pc/x86/64:
 run: all run/$(PLATFORM)/$(ARCH)
 
 clean:
-	rm -rf target lib/lib.a $(OBJ)
+	rm -rf target lib/lib.a $(KERNEL/$(PLATFORM)/$(ARCH)/OBJ) \
+	$(KERNEL/OBJ) $(LIB/OBJ) $(LOADER/$(PLATFORM)/$(ARCH)/OBJ)
