@@ -2,11 +2,12 @@
 #include <stdint.h>
 
 #include <checksum.h>
-#include <lapic.h>
 #include <string.h>
 
-#include "acpi.h"
-#include "madt.h"
+#include <arch/x86/lapic.h>
+
+#include <platform/pc/acpi/acpi.h>
+#include <platform/pc/acpi/madt.h>
 
 #define ENABLED 1
 #define ONLINE_CAPABLE (1 << 1)

@@ -1,21 +1,22 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <cpu.h>
-#include <layout.h>
-#include <paging.h>
 #include <panic.h>
-#include <pmm.h>
 #include <string.h>
-#include <vmm.h>
 
-static uint64_t *frame_stack = (uint64_t *)FRAME_STACK_START;
-static uint64_t frame_stack_page = (uint64_t)FRAME_STACK_START;
+#include <arch/x86/cpu.h>
+#include <arch/x86/layout.h>
+#include <arch/x86/paging.h>
+#include <arch/x86/pmm.h>
+#include <arch/x86/vmm.h>
+
+static uint64_t *frame_stack = (uint64_t *)frame_stack_start;
+static uint64_t frame_stack_page = (uint64_t)frame_stack_start;
 
 uint64_t alloc_frame(void){
 	uint64_t frame;
 
-	if(frame_stack == (uint64_t *)FRAME_STACK_START){
+	if(frame_stack == (uint64_t *)frame_stack_start){
 		panic("Out of memory");
 	}
 
@@ -27,9 +28,9 @@ uint64_t alloc_frame(void){
 		frame_stack++;
 	}
 
-	map_page(ZERO_PAGE, frame, PRESENT | RW);
-	invlpg((void *)ZERO_PAGE);
-	memset((void *)ZERO_PAGE, 0, PAGE);
+	map_page((uint64_t)zero_page, frame, PRESENT | RW);
+	invlpg(zero_page);
+	memset(zero_page, 0, PAGE);
 
 	return frame;
 }

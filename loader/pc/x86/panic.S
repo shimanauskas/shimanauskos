@@ -3,4 +3,4 @@
 panic:
 	call print
 
-.include "hang.S"
+#include "hang.S"

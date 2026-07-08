@@ -1,6 +1,6 @@
-#include <paging.h>
+#include <arch/x86/paging.h>
 
-.include "dap.S"
+#include "../dap.S"
 
 .set PAE, (1 << 5) # Physical Address Extension.
 
@@ -119,8 +119,8 @@ _start:
 
 	ljmp $8, $trampoline
 
-.include "print.S"
-.include "hang.S"
+#include "../print.S"
+#include "../hang.S"
 
 # In: eax - starting page frame;
 #     cx - number of page frames;

@@ -1,6 +1,6 @@
 #include <stdint.h>
 
-#include <idt.h>
+#include <arch/x86/idt.h>
 
 typedef struct {
 	uint16_t offset_low;

@@ -2,12 +2,13 @@
 #include <stdint.h>
 
 #include <align.h>
-#include <cpu.h>
-#include <layout.h>
-#include <paging.h>
 #include <panic.h>
-#include <pmm.h>
-#include <vmm.h>
+
+#include <arch/x86/cpu.h>
+#include <arch/x86/layout.h>
+#include <arch/x86/paging.h>
+#include <arch/x86/pmm.h>
+#include <arch/x86/vmm.h>
 
 #define VADDR_MASK 0xFFFFFFFFFFFF
 
@@ -16,7 +17,7 @@ static uint64_t *pml2 = (uint64_t *)0xFFFF804000000000;
 static uint64_t *pml3 = (uint64_t *)0xFFFF804020000000;
 static uint64_t *pml4 = (uint64_t *)0xFFFF804020100000;
 
-uint64_t kbreak = (uint64_t)ZERO_PAGE + PAGE;
+uint64_t kbreak = (uint64_t)zero_page + PAGE;
 
 static uint64_t pml1_index(uint64_t vaddr){
 	return (vaddr & VADDR_MASK) >> 12;

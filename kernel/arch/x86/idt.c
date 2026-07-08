@@ -1,11 +1,11 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <idt.h>
-#include <isr.h>
-#include <paging.h>
-#include <pmm.h>
-#include <vmm.h>
+#include <arch/x86/idt.h>
+#include <arch/x86/isr.h>
+#include <arch/x86/paging.h>
+#include <arch/x86/pmm.h>
+#include <arch/x86/vmm.h>
 
 #define TRAP 0x8F
 #define INTERRUPT 0x8E

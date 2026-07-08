@@ -1,7 +1,8 @@
 #include <stdint.h>
 
-#include <pic.h>
-#include <port_io.h>
+#include <arch/x86/port_io.h>
+
+#include <platform/pc/pic.h>
 
 #define CASCADE_IRQ 2
 

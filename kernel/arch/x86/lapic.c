@@ -2,12 +2,13 @@
 #include <stdint.h>
 
 #include <asm.h>
-#include <lapic.h>
-#include <paging.h>
 #include <panic.h>
-#include <pmm.h>
 #include <timer.h>
-#include <vmm.h>
+
+#include <arch/x86/lapic.h>
+#include <arch/x86/paging.h>
+#include <arch/x86/pmm.h>
+#include <arch/x86/vmm.h>
 
 #define ID (0x20 / 4)
 #define SPURIOUS (0xF0 / 4)

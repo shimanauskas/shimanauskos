@@ -1,7 +1,8 @@
 #include <stddef.h>
 
-#include <exceptions.h>
 #include <kprintf.h>
+
+#include <arch/x86/exceptions.h>
 
 void exception_no_error_code(size_t n){
 	kprintf("Exception %X\n", n);

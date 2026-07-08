@@ -3,9 +3,11 @@
 
 #include <asm.h>
 #include <panic.h>
-#include <pit.h>
-#include <port_io.h>
 #include <timer.h>
+
+#include <arch/x86/port_io.h>
+
+#include <platform/pc/pit.h>
 
 #define FREQ 1193182
 

@@ -3,7 +3,8 @@
 
 #include <kprintf.h>
 #include <spinlock.h>
-#include <vga.h>
+
+#include <platform/pc/vga.h>
 
 static size_t lock;
 

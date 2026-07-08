@@ -1,13 +1,15 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <irq.h>
 #include <kprintf.h>
-#include <lapic.h>
-#include <pic.h>
-#include <pit.h>
-#include <port_io.h>
-#include <ps2.h>
+
+#include <arch/x86/lapic.h>
+#include <arch/x86/port_io.h>
+
+#include <platform/pc/irq.h>
+#include <platform/pc/pic.h>
+#include <platform/pc/pit.h>
+#include <platform/pc/ps2.h>
 
 static void irq_common(size_t n){
 	kprintf("IRQ %X\n", n);

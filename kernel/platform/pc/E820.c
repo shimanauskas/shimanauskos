@@ -1,10 +1,12 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <E820.h>
 #include <align.h>
-#include <paging.h>
-#include <pmm.h>
+
+#include <arch/x86/paging.h>
+#include <arch/x86/pmm.h>
+
+#include <platform/pc/E820.h>
 
 typedef struct {
 	uint64_t start;

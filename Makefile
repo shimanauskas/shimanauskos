@@ -66,13 +66,8 @@ WARNINGS = \
 	-Wstrict-prototypes \
 	-Wwrite-strings
 
-CFLAGS/x86/64 = -Ikernel/arch/x86/64 -Ikernel/arch/x86
-
-CFLAGS/pc = -Ikernel/platform/pc -Iloader/pc/x86
-
-CFLAGS = $(WARNINGS) $(CFLAGS/$(ARCH)) $(CFLAGS/$(PLATFORM)) -Ikernel -Ilib \
-	-std=c99 -fno-pic -O3 -ffreestanding -mcmodel=kernel -mno-red-zone \
-	-mno-sse -mno-sse2
+CFLAGS = $(WARNINGS) -Ikernel -Ilib -std=c99 -O3 -fno-pic -ffreestanding  \
+	-mcmodel=kernel -mno-red-zone -mno-sse -mno-sse2
 
 all: target target/$(PLATFORM)/$(ARCH)/disk
 

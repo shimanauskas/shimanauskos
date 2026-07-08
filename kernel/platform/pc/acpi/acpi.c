@@ -2,13 +2,14 @@
 #include <stdint.h>
 
 #include <checksum.h>
-#include <paging.h>
 #include <panic.h>
 #include <string.h>
-#include <vmm.h>
 
-#include "acpi.h"
-#include "madt.h"
+#include <arch/x86/paging.h>
+#include <arch/x86/vmm.h>
+
+#include <platform/pc/acpi/acpi.h>
+#include <platform/pc/acpi/madt.h>
 
 typedef struct {
 	char sig[8];
