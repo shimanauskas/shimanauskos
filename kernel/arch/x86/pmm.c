@@ -28,8 +28,7 @@ uint64_t alloc_frame(void){
 		frame_stack++;
 	}
 
-	map_page((uint64_t)zero_page, frame, PRESENT | RW);
-	invlpg(zero_page);
+	invlpg(map_page((uint64_t)zero_page, frame, PRESENT | RW));
 	memset(zero_page, 0, PAGE);
 
 	return frame;
