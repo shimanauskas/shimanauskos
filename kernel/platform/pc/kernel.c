@@ -10,14 +10,13 @@
 #include <arch/x86/cpu.h>
 #include <arch/x86/idt.h>
 #include <arch/x86/lapic.h>
+#include <arch/x86/layout.h>
 
 #include <platform/pc/E820.h>
 #include <platform/pc/acpi/acpi.h>
 #include <platform/pc/pic.h>
 #include <platform/pc/pit.h>
 #include <platform/pc/vga.h>
-
-extern char bss[], kernel_end[];
 
 void singlecore(void){
 	memset(bss, 0, (size_t)(kernel_end - bss));
