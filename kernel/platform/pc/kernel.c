@@ -19,7 +19,7 @@
 #include <platform/pc/vga.h>
 
 void singlecore(void){
-	memset(bss, 0, (size_t)(kernel_end - bss));
+	memset(bss_start, 0, (size_t)(bss_end - bss_start));
 	clear_screen();
 	kprintf("shimanauskOS\n");
 	init_mm();

@@ -10,23 +10,23 @@
 #include <arch/x86/pmm.h>
 #include <arch/x86/vmm.h>
 
-#define ID (0x20 / 4)
-#define SPURIOUS (0xF0 / 4)
-#define CMD_LOW (0x300 / 4)
-#define CMD_HIGH (0x310 / 4)
-#define LVT_TIMER (0x320 / 4)
-#define TIMER_INIT_COUNT (0x380 / 4)
-#define TIMER_CURR_COUNT (0x390 / 4)
-#define TIMER_DIV_CONF (0x3E0 / 4)
+#define LAPIC_ID (0x20 / 4)
+#define LAPIC_SPURIOUS (0xF0 / 4)
+#define LAPIC_ICR_LOW (0x300 / 4)
+#define LAPIC_ICR_HIGH (0x310 / 4)
+#define LAPIC_LVT_TIMER (0x320 / 4)
+#define LAPIC_TIMER_INIT_COUNT (0x380 / 4)
+#define LAPIC_TIMER_CURR_COUNT (0x390 / 4)
+#define LAPIC_TIMER_DIV_CONF (0x3E0 / 4)
 
-#define DELIVERY_PENDING (1 << 12)
-
-#define APIC_SW_ENABLE (1 << 8)
-#define TIMER_DIV_BY_16 3
-#define TIMER_MODE_ONE_SHOT (0 << 17)
+#define LAPIC_SW_ENABLE (1 << 8)
+#define LAPIC_TIMER_DIV_BY_16 3
+#define LAPIC_TIMER_MODE_ONE_SHOT (0 << 17)
 
 #define INIT_IPI (5 << 8)
 #define STARTUP_IPI (6 << 8)
+
+#define IPI_DELIVERY_PENDING (1 << 12)
 
 static uint64_t freq;
 static unsigned int lapics;
@@ -37,14 +37,14 @@ uint64_t lapic_frame = 0xFEE00000;
 uint8_t ticks[256], ap_ready, bsp_done;
 
 static void wait_for_ipi_delivery(void){
-	while(lapic[CMD_LOW] & DELIVERY_PENDING){
+	while(lapic[LAPIC_ICR_LOW] & IPI_DELIVERY_PENDING){
 		spin_hint();
 	}
 }
 
 static void send_startup_ipi(uint8_t lapic_id){
-	lapic[CMD_HIGH] = (uint32_t)lapic_id << 24;
-	lapic[CMD_LOW] = 8 | STARTUP_IPI;
+	lapic[LAPIC_ICR_HIGH] = (uint32_t)lapic_id << 24;
+	lapic[LAPIC_ICR_LOW] = 8 | STARTUP_IPI;
 	wait_for_ipi_delivery();
 }
 
@@ -56,7 +56,7 @@ static void set_lapic_timer(size_t useconds){
 	}
 
 	ticks[lapic_id()] = 0;
-	lapic[TIMER_INIT_COUNT] = (uint32_t)count;
+	lapic[LAPIC_TIMER_INIT_COUNT] = (uint32_t)count;
 }
 
 static void lapic_timer_wait(void){
@@ -72,7 +72,7 @@ static void wait_for_ap(size_t useconds){
 		spin_hint();
 	}
 
-	lapic[TIMER_INIT_COUNT] = 0;
+	lapic[LAPIC_TIMER_INIT_COUNT] = 0;
 }
 
 void register_lapic_id(uint8_t lapic_id){
@@ -83,9 +83,9 @@ void register_lapic_id(uint8_t lapic_id){
 }
 
 void init_ap_lapic(void){
-	lapic[SPURIOUS] = 0x3F | APIC_SW_ENABLE;
-	lapic[TIMER_DIV_CONF] = TIMER_DIV_BY_16;
-	lapic[LVT_TIMER] = 0x30 | TIMER_MODE_ONE_SHOT;
+	lapic[LAPIC_SPURIOUS] = 0x3F | LAPIC_SW_ENABLE;
+	lapic[LAPIC_TIMER_DIV_CONF] = LAPIC_TIMER_DIV_BY_16;
+	lapic[LAPIC_LVT_TIMER] = 0x30 | LAPIC_TIMER_MODE_ONE_SHOT;
 }
 
 void init_bsp_lapic(void){
@@ -93,18 +93,18 @@ void init_bsp_lapic(void){
 	init_ap_lapic();
 
 	set_timer(10000);
-	lapic[TIMER_INIT_COUNT] = 0xFFFFFFFF;
+	lapic[LAPIC_TIMER_INIT_COUNT] = 0xFFFFFFFF;
 	wait();
-	freq = ~lapic[TIMER_CURR_COUNT] * 100;
+	freq = ~lapic[LAPIC_TIMER_CURR_COUNT] * 100;
 
-	lapic[TIMER_INIT_COUNT] = 0;
+	lapic[LAPIC_TIMER_INIT_COUNT] = 0;
 
 	set_timer = &set_lapic_timer;
 	wait = &lapic_timer_wait;
 }
 
 uint8_t lapic_id(void){
-	return (uint8_t)(lapic[ID] >> 24);
+	return (uint8_t)(lapic[LAPIC_ID] >> 24);
 }
 
 void init_aps(void){
@@ -115,8 +115,8 @@ void init_aps(void){
 			map_kbreak(alloc_frame(), PRESENT | RW);
 			ap_ready = 0;
 
-			lapic[CMD_HIGH] = (uint32_t)lapic_ids[i] << 24;
-			lapic[CMD_LOW] = INIT_IPI;
+			lapic[LAPIC_ICR_HIGH] = (uint32_t)lapic_ids[i] << 24;
+			lapic[LAPIC_ICR_LOW] = INIT_IPI;
 			wait_for_ipi_delivery();
 			sleep(10000);
 

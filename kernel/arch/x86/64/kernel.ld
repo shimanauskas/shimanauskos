@@ -14,11 +14,11 @@ SECTIONS{
 		*(.data*)
 	}
 
-	bss = .;
+	bss_start = .;
 
 	.bss : {
 		*(.bss*)
 	}
 
-	kernel_end = .;
+	bss_end = .;
 }

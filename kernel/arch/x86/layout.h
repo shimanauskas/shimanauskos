@@ -1,3 +1,3 @@
 extern char frame_stack_start[];
-extern char bss[], kernel_end[];
+extern char bss_start[], bss_end[];
 extern char zero_page[];

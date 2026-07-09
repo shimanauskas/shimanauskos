@@ -10,15 +10,15 @@ typedef struct {
 	uint16_t offset_mid;
 	uint32_t offset_high;
 	uint32_t reserved;
-} IDTEntry;
+} IDTGate;
 
-void set_idt_entry(void *addr, uint8_t flags, unsigned int n){
-	IDTEntry *idt_entry = (IDTEntry *)(idt + sizeof(IDTEntry) * n);
+void set_idt_gate(void *isr, uint8_t flags, unsigned int n){
+	IDTGate *idt_gate = (IDTGate *)(idt + sizeof(IDTGate) * n);
 
-	idt_entry->offset_low = (uint16_t)((uint64_t)addr & 0xFFFF);
-	idt_entry->segment = 8;
-	idt_entry->interrupt_stack_table = 0;
-	idt_entry->flags = flags;
-	idt_entry->offset_mid = (uint16_t)((uint64_t)addr >> 16 & 0xFFFF);
-	idt_entry->offset_high = (uint32_t)((uint64_t)addr >> 32);
+	idt_gate->offset_low = (uint16_t)((uint64_t)isr & 0xFFFF);
+	idt_gate->segment = 8;
+	idt_gate->interrupt_stack_table = 0;
+	idt_gate->flags = flags;
+	idt_gate->offset_mid = (uint16_t)((uint64_t)isr >> 16 & 0xFFFF);
+	idt_gate->offset_high = (uint32_t)((uint64_t)isr >> 32);
 }

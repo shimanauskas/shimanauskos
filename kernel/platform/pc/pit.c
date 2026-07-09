@@ -9,19 +9,19 @@
 
 #include <platform/pc/pit.h>
 
-#define FREQ 1193182
+#define PIT_FREQ 1193182
 
 #define PIT_CMD_PORT 0x43
 #define PIT_DATA_PORT 0x40
 
-#define MODE 0 // 16-bit binary mode, interrupt on terminal count.
-#define ACCESS (3 << 4) // Low-byte, high-byte.
-#define CHANNEL (0 << 6)
+#define PIT_MODE 0 // 16-bit binary mode, interrupt on terminal count.
+#define PIT_ACCESS_MODE (3 << 4) // Low-byte, high-byte.
+#define PIT_CHANNEL (0 << 6)
 
 char pit_tick;
 
 static void set_pit(const size_t useconds){
-	uint64_t count = (uint64_t)FREQ * useconds / 1000000;
+	uint64_t count = (uint64_t)PIT_FREQ * useconds / 1000000;
 
 	if(count & (uint64_t)-0x10000){
 		panic("PIT duration too long");
@@ -31,7 +31,7 @@ static void set_pit(const size_t useconds){
 
 	pit_tick = 0;
 
-	outb(PIT_CMD_PORT, MODE | ACCESS | CHANNEL);
+	outb(PIT_CMD_PORT, PIT_MODE | PIT_ACCESS_MODE | PIT_CHANNEL);
 	outb(PIT_DATA_PORT, (uint8_t)count);
 	outb(PIT_DATA_PORT, (uint8_t)(count >> 8));
 
