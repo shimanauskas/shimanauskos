@@ -107,8 +107,7 @@ target/pc/x86/64/kernel
 	seek=3
 
 run/pc/x86/64:
-	qemu-system-x86_64 -drive format=raw,file=target/pc/x86/64/disk \
-	-smp cores=2
+	qemu-system-x86_64 -drive format=raw,file=target/pc/x86/64/disk -smp 2
 
 run: all run/$(PLATFORM)/$(ARCH)
 
