@@ -7,8 +7,8 @@
 #include <arch/x86/pmm.h>
 #include <arch/x86/vmm.h>
 
-#define TRAP 0x8F
-#define INTERRUPT 0x8E
+#define TRAP 0xF
+#define INTERRUPT 0xE
 
 char *idt;
 
