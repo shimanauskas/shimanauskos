@@ -10,7 +10,7 @@ print:
 	lodsb
 	orb %al, %al
 
-	jz 0f
+	jz 1f
 
 	movb $0xE, %ah
 	xorb %bh, %bh
@@ -18,7 +18,7 @@ print:
 
 	jmp 0b
 
-0:
+1:
 	popw %si
 	popw %bx
 	popw %ax
