@@ -67,7 +67,7 @@ WARNINGS = \
 	-Wwrite-strings
 
 CFLAGS = $(WARNINGS) -Ikernel -Ilib -std=c99 -O3 -fno-pic -ffreestanding \
-	-mcmodel=kernel -mno-red-zone -mno-sse -mno-sse2
+	-fpack-struct -mcmodel=kernel -mno-red-zone -mno-sse -mno-sse2
 
 all: target target/$(PLATFORM)/$(ARCH)/disk
 
