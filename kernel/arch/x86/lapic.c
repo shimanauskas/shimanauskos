@@ -55,8 +55,12 @@ static void set_lapic_timer(size_t useconds){
 		panic("Local APIC timer duration too long");
 	}
 
+	interrupts_off();
+
 	ticks[lapic_id()] = 0;
 	lapic[LAPIC_TIMER_INIT_COUNT] = (uint32_t)count;
+
+	interrupts_on();
 }
 
 static void lapic_timer_wait(void){
@@ -71,8 +75,6 @@ static void wait_for_ap(size_t useconds){
 	while(!(ticks[lapic_id()] | ap_ready)){
 		spin_hint();
 	}
-
-	lapic[LAPIC_TIMER_INIT_COUNT] = 0;
 }
 
 void register_lapic_id(uint8_t lapic_id){
@@ -96,8 +98,6 @@ void init_bsp_lapic(void){
 	lapic[LAPIC_TIMER_INIT_COUNT] = 0xFFFFFFFF;
 	wait();
 	freq = ~lapic[LAPIC_TIMER_CURR_COUNT] * 100;
-
-	lapic[LAPIC_TIMER_INIT_COUNT] = 0;
 
 	set_timer = &set_lapic_timer;
 	wait = &lapic_timer_wait;
