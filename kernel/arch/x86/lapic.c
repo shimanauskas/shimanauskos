@@ -34,7 +34,7 @@ static uint8_t lapic_ids[256];
 
 volatile uint32_t *lapic;
 uint64_t lapic_frame = 0xFEE00000;
-uint8_t ticks[256], ap_ready, bsp_done;
+uint8_t ticks[256], ap_ready[256], bsp_done;
 
 static void wait_for_ipi_delivery(void){
 	while(lapic[LAPIC_ICR_LOW] & IPI_DELIVERY_PENDING){
@@ -69,10 +69,10 @@ static void lapic_timer_wait(void){
 	}
 }
 
-static void wait_for_ap(size_t useconds){
+static void wait_for_ap(uint8_t id, size_t useconds){
 	set_timer(useconds);
 
-	while(!(ticks[lapic_id()] | ap_ready)){
+	while(!(ticks[lapic_id()] | ap_ready[id])){
 		spin_hint();
 	}
 }
@@ -109,28 +109,30 @@ uint8_t lapic_id(void){
 
 void init_aps(void){
 	unsigned int i = 0;
+	uint8_t id;
 
 	while(i < lapics){
-		if(lapic_ids[i] != lapic_id()){
-			map_kbreak(alloc_frame(), PRESENT | RW);
-			ap_ready = 0;
+		id = lapic_ids[i];
 
-			lapic[LAPIC_ICR_HIGH] = (uint32_t)lapic_ids[i] << 24;
+		if(id != lapic_id()){
+			map_kbreak(alloc_frame(), PRESENT | RW);
+
+			lapic[LAPIC_ICR_HIGH] = (uint32_t)id << 24;
 			lapic[LAPIC_ICR_LOW] = INIT_IPI;
 			wait_for_ipi_delivery();
 			sleep(10000);
 
-			send_startup_ipi(lapic_ids[i]);
-			wait_for_ap(1000);
+			send_startup_ipi(id);
+			wait_for_ap(id, 1000);
 
-			if(ap_ready){
-				ticks[lapic_ids[i]] = 1;
+			if(ap_ready[id]){
+				ticks[id] = 1;
 			}else{
-				send_startup_ipi(lapic_ids[i]);
-				wait_for_ap(200000);
+				send_startup_ipi(id);
+				wait_for_ap(id, 200000);
 
-				if(ap_ready){
-					ticks[lapic_ids[i]] = 1;
+				if(ap_ready[id]){
+					ticks[id] = 1;
 				}
 			}
 		}
