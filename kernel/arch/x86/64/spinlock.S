@@ -5,15 +5,13 @@
 
 .code64
 
-0:
-	pause
-
 acquire:
+	pause
 	movq $-1, %rax
 	xchgq %rax, (%rdi)
 	testq %rax, %rax
 
-	jnz 0b
+	jnz acquire
 
 	ret
 
