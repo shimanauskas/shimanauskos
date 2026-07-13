@@ -30,7 +30,6 @@ static void set_pit(const size_t useconds){
 	interrupts_off();
 
 	pit_tick = 0;
-
 	outb(PIT_CMD_PORT, PIT_MODE | PIT_ACCESS_MODE | PIT_CHANNEL);
 	outb(PIT_DATA_PORT, (uint8_t)count);
 	outb(PIT_DATA_PORT, (uint8_t)(count >> 8));

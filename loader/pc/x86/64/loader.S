@@ -24,7 +24,6 @@ _start:
 	movb $0x42, %ah
 	movw $dap, %si
 	int $0x13
-	movw $msg_load, %si
 
 	jc hang
 
