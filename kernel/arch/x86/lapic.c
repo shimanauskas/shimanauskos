@@ -20,8 +20,8 @@
 #define LAPIC_TIMER_DIV_CONF (0x3E0 / 4)
 
 #define LAPIC_SW_ENABLE (1 << 8)
+
 #define LAPIC_TIMER_DIV_BY_16 3
-#define LAPIC_TIMER_MODE_ONE_SHOT (0 << 17)
 
 #define INIT_IPI (5 << 8)
 #define STARTUP_IPI (6 << 8)
@@ -87,7 +87,7 @@ void register_lapic_id(uint8_t lapic_id){
 void init_ap_lapic(void){
 	lapic[LAPIC_SPURIOUS] = 0x3F | LAPIC_SW_ENABLE;
 	lapic[LAPIC_TIMER_DIV_CONF] = LAPIC_TIMER_DIV_BY_16;
-	lapic[LAPIC_LVT_TIMER] = 0x30 | LAPIC_TIMER_MODE_ONE_SHOT;
+	lapic[LAPIC_LVT_TIMER] = 0x30;
 }
 
 void init_bsp_lapic(void){

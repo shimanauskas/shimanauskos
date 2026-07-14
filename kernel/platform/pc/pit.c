@@ -14,9 +14,7 @@
 #define PIT_CMD_PORT 0x43
 #define PIT_DATA_PORT 0x40
 
-#define PIT_MODE 0 // 16-bit binary mode, interrupt on terminal count.
-#define PIT_ACCESS_MODE (3 << 4) // Low-byte, high-byte.
-#define PIT_CHANNEL (0 << 6)
+#define PIT_ACCESS_MODE (3 << 4)
 
 char pit_tick;
 
@@ -30,7 +28,7 @@ static void set_pit(const size_t useconds){
 	interrupts_off();
 
 	pit_tick = 0;
-	outb(PIT_CMD_PORT, PIT_MODE | PIT_ACCESS_MODE | PIT_CHANNEL);
+	outb(PIT_CMD_PORT, PIT_ACCESS_MODE);
 	outb(PIT_DATA_PORT, (uint8_t)count);
 	outb(PIT_DATA_PORT, (uint8_t)(count >> 8));
 
