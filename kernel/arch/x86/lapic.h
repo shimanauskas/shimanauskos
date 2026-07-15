@@ -4,7 +4,7 @@ extern volatile uint32_t *lapic;
 extern uint64_t lapic_frame;
 extern uint8_t ticks[256], ap_ready[256], bsp_done;
 
-void register_lapic_id(uint8_t lapicid);
+void register_lapic_id(uint8_t id);
 void init_ap_lapic(void);
 void init_bsp_lapic(void);
 uint8_t lapic_id(void);

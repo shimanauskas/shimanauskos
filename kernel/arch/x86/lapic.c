@@ -42,8 +42,8 @@ static void wait_for_ipi_delivery(void){
 	}
 }
 
-static void send_startup_ipi(uint8_t lapic_id){
-	lapic[LAPIC_ICR_HIGH] = (uint32_t)lapic_id << 24;
+static void send_startup_ipi(uint8_t id){
+	lapic[LAPIC_ICR_HIGH] = (uint32_t)id << 24;
 	lapic[LAPIC_ICR_LOW] = 8 | STARTUP_IPI;
 	wait_for_ipi_delivery();
 }
@@ -77,9 +77,9 @@ static void wait_for_ap(uint8_t id, size_t useconds){
 	}
 }
 
-void register_lapic_id(uint8_t lapic_id){
+void register_lapic_id(uint8_t id){
 	if(lapics != 256){
-		lapic_ids[lapics] = lapic_id;
+		lapic_ids[lapics] = id;
 		lapics++;
 	}
 }
