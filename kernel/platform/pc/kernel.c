@@ -49,8 +49,11 @@ void multicore(void){
 
 	while(1){
 		interrupts_off();
+
 		kprintf("%u\n", lapic_id());
+
 		interrupts_on();
+
 		sleep(1000000);
 	}
 }

@@ -30,6 +30,7 @@ void kprintf(const char *fmt, ...){
 	va_list args;
 
 	va_start(args, fmt);
+
 	acquire(&lock);
 
 	while(*fmt){
@@ -57,5 +58,6 @@ void kprintf(const char *fmt, ...){
 	}
 
 	release(&lock);
+
 	va_end(args);
 }

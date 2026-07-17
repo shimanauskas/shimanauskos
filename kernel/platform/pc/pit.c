@@ -44,5 +44,6 @@ static void pit_wait(void){
 void init_pit(void){
 	set_timer = &set_pit;
 	wait = &pit_wait;
+
 	sleep(1);
 }
