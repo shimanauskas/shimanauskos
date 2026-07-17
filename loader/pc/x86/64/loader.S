@@ -143,10 +143,12 @@ map:
 
 	ret
 
-.align 16
+.align 0x10
 
 dap:
 	DISK_ADDR_PACKET 3, 0x10000, 64
+
+.align 0x40
 
 gdt:
 	.quad 0

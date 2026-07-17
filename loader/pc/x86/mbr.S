@@ -218,7 +218,7 @@ boot:
 
 	jmp 0x7E00
 
-.align 16
+.align 0x10
 
 dap:
 	DISK_ADDR_PACKET 1, 0x7E00, 2
