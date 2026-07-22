@@ -34,7 +34,7 @@ static uint8_t lapic_ids[256];
 
 volatile uint32_t *lapic;
 uint64_t lapic_frame = 0xFEE00000;
-uint8_t ticks[256], ap_ready[256], bsp_done;
+volatile uint8_t ticks[256], ap_ready[256], bsp_done;
 
 static void send_ipi(uint8_t id, uint32_t interrupt_cmd){
 	lapic[LAPIC_ICR_HIGH] = (uint32_t)id << 24;

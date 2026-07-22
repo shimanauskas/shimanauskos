@@ -16,7 +16,7 @@
 
 #define PIT_ACCESS_MODE (3 << 4)
 
-char pit_tick;
+volatile char pit_tick;
 
 static void set_pit(const size_t useconds){
 	uint64_t count = (uint64_t)PIT_FREQ * useconds / 1000000;
