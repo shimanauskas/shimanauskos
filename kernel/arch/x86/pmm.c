@@ -10,13 +10,13 @@
 #include <arch/x86/pmm.h>
 #include <arch/x86/vmm.h>
 
-static uint64_t *frame_stack = (uint64_t *)frame_stack_start;
+static uint64_t *frame_stack = frame_stack_start;
 static uint64_t frame_stack_page = (uint64_t)frame_stack_start;
 
 uint64_t alloc_frame(void){
 	uint64_t frame;
 
-	if(frame_stack == (uint64_t *)frame_stack_start){
+	if(frame_stack == frame_stack_start){
 		panic("Out of memory");
 	}
 
