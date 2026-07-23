@@ -75,7 +75,7 @@ static void wait_for_ap(uint8_t id, size_t useconds){
 }
 
 void register_lapic_id(uint8_t id){
-	if(lapics != 256){
+	if(lapics < 256){
 		lapic_ids[lapics] = id;
 		lapics++;
 	}
