@@ -38,9 +38,9 @@ static void *find_rsdp(size_t addr, const size_t end){
 		if(memcmp(rsdp->sig, "RSD PTR ", 8) == 0){
 			sum = checksum(rsdp, sizeof(RSDP));
 
-			if(rsdp->revision >= 2){
+			if(sum == 0 && rsdp->revision >= 2){
 				xsdp = (XSDP *)rsdp;
-				sum = checksum(xsdp, sizeof(XSDP));
+				sum = checksum(xsdp, xsdp->size);
 			}
 
 			if(sum == 0){
