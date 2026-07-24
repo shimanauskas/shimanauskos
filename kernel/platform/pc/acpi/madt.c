@@ -9,6 +9,8 @@
 #include <platform/pc/acpi/acpi.h>
 #include <platform/pc/acpi/madt.h>
 
+#define SIG_APIC 0x43495041
+
 #define ENABLED 1
 #define ONLINE_CAPABLE (1 << 1)
 
@@ -43,7 +45,7 @@ void handle_madt(const SDTHeader *sdt){
 	MADTEntry5 *madt_entry5;
 	size_t addr = (size_t)madt_header + sizeof(MADTHeader);
 
-	if(memcmp(sdt->sig, "APIC", 4) != 0){
+	if(sdt->sig != SIG_APIC){
 		return;
 	}
 

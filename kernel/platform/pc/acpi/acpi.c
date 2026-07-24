@@ -11,8 +11,12 @@
 #include <platform/pc/acpi/acpi.h>
 #include <platform/pc/acpi/madt.h>
 
+#define SIG_RSD_PTR_ 0x2052545020445352
+#define SIG_RSDT 0x54445352
+#define SIG_XSDT 0x54445358
+
 typedef struct {
-	char sig[8];
+	uint64_t sig;
 	uint8_t sum;
 	char oem_id[6];
 	uint8_t revision;
@@ -35,7 +39,7 @@ static void *find_rsdp(size_t addr, const size_t end){
 	while(addr < end){
 		rsdp = (RSDP *)addr;
 
-		if(memcmp(rsdp->sig, "RSD PTR ", 8) == 0){
+		if(rsdp->sig == SIG_RSD_PTR_){
 			sum = checksum(rsdp, sizeof(RSDP));
 
 			if(sum == 0 && rsdp->revision >= 2){
@@ -81,7 +85,7 @@ static void handle_rsdt(const SDTHeader *sdt){
 	size_t n = (sdt->size - sizeof(SDTHeader)) / 4;
 	uint32_t *sdts = (uint32_t *)((size_t)sdt + sizeof(SDTHeader));
 
-	if(memcmp(sdt->sig, "RSDT", 4) != 0){
+	if(sdt->sig != SIG_RSDT){
 		panic("RSDT signature not valid");
 	}
 
@@ -100,7 +104,7 @@ static void handle_xsdt(const SDTHeader *sdt){
 	size_t n = (sdt->size - sizeof(SDTHeader)) / 8;
 	uint64_t *sdts = (uint64_t *)((size_t)sdt + sizeof(SDTHeader));
 
-	if(memcmp(sdt->sig, "XSDT", 4) != 0){
+	if(sdt->sig != SIG_XSDT){
 		panic("XSDT signature not valid");
 	}
 

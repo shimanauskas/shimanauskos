@@ -1,5 +1,5 @@
 typedef struct {
-	char sig[4];
+	uint32_t sig;
 	uint32_t size;
 	uint8_t revision;
 	uint8_t sum;
