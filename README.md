@@ -30,6 +30,10 @@ The first 1MiB is identity mapped.
 
 Physical memory management using a frame stack.
 
-As the frame stack shrinks, virtual memory required by it gets unmapped (and
-pushed back to the frame stack). This way, when the operating system uses a lot
-of memory, the frame stack requires very little.
+As the frames are being freed, they are used to map more memory for the stack.
+
+As the frames are being allocated, memory no longer required by the stack gets
+unmapped and handed out.
+
+This way, when the operating system uses a lot of memory, the frame stack
+requires very little.
