@@ -38,9 +38,9 @@ void singlecore(void){
 }
 
 void multicore(void){
-	ap_ready[lapic_id()] = 1;
+	ap_started[lapic_id()] = 1;
 
-	while(!(ticks[lapic_id()] & bsp_done)){
+	while(!(ticks[lapic_id()] & ap_init_done)){
 		spin_hint();
 	}
 

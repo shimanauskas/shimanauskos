@@ -60,17 +60,17 @@ static void *find_rsdp(size_t addr, const size_t end){
 	return 0;
 }
 
-static void *map_sdt(uint64_t paddr){
-	SDTHeader *sdt = (SDTHeader *)(kbreak + (paddr & PAGE_MASK));
+static void *map_sdt(uint64_t sdt_paddr){
+	SDTHeader *sdt = (SDTHeader *)(kbreak + (sdt_paddr & PAGE_MASK));
 
 	while(kbreak < (size_t)sdt + sizeof(SDTHeader)){
-		map_kbreak(paddr, PRESENT);
-		paddr += PAGE;
+		map_kbreak(sdt_paddr, PRESENT);
+		sdt_paddr += PAGE;
 	}
 
 	while(kbreak < (size_t)sdt + sdt->size){
-		map_kbreak(paddr, PRESENT);
-		paddr += PAGE;
+		map_kbreak(sdt_paddr, PRESENT);
+		sdt_paddr += PAGE;
 	}
 
 	return (void *)sdt;
@@ -92,15 +92,15 @@ static void handle_sdts(const uint64_t sdt_paddr){
 	}
 }
 
-static void handle_rsdt(const SDTHeader *sdt){
-	size_t n = (sdt->size - sizeof(SDTHeader)) / 4;
-	uint32_t *sdts = (uint32_t *)((size_t)sdt + sizeof(SDTHeader));
+static void handle_rsdt(const SDTHeader *rsdt){
+	size_t n = (rsdt->size - sizeof(SDTHeader)) / 4;
+	uint32_t *sdts = (uint32_t *)((size_t)rsdt + sizeof(SDTHeader));
 
-	if(sdt->sig != SIG_RSDT){
+	if(rsdt->sig != SIG_RSDT){
 		panic("RSDT signature not valid");
 	}
 
-	if(checksum(sdt, sdt->size) != 0){
+	if(checksum(rsdt, rsdt->size) != 0){
 		panic("RSDT checksum not valid");
 	}
 
@@ -111,15 +111,15 @@ static void handle_rsdt(const SDTHeader *sdt){
 	}
 }
 
-static void handle_xsdt(const SDTHeader *sdt){
-	size_t n = (sdt->size - sizeof(SDTHeader)) / 8;
-	uint64_t *sdts = (uint64_t *)((size_t)sdt + sizeof(SDTHeader));
+static void handle_xsdt(const SDTHeader *xsdt){
+	size_t n = (xsdt->size - sizeof(SDTHeader)) / 8;
+	uint64_t *sdts = (uint64_t *)((size_t)xsdt + sizeof(SDTHeader));
 
-	if(sdt->sig != SIG_XSDT){
+	if(xsdt->sig != SIG_XSDT){
 		panic("XSDT signature not valid");
 	}
 
-	if(checksum(sdt, sdt->size) != 0){
+	if(checksum(xsdt, xsdt->size) != 0){
 		panic("XSDT checksum not valid");
 	}
 
