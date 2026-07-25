@@ -1,9 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <checksum.h>
-#include <string.h>
-
 #include <arch/x86/lapic.h>
 
 #include <platform/pc/acpi/acpi.h>
