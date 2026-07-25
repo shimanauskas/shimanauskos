@@ -14,6 +14,8 @@
 #define SIG_RSD_PTR_ 0x2052545020445352
 #define SIG_RSDT 0x54445352
 #define SIG_XSDT 0x54445358
+#define SIG_APIC 0x43495041
+
 
 typedef struct {
 	uint64_t sig;
@@ -74,11 +76,20 @@ static void *map_sdt(uint64_t paddr){
 	return (void *)sdt;
 }
 
-static void handle_sdts(uint64_t sdt){
-	sdt = (uint64_t)map_sdt(sdt);
-	handle_madt((void *)sdt);
+static void handle_sdts(const uint64_t sdt_paddr){
+	SDTHeader *sdt = (SDTHeader *)map_sdt(sdt_paddr);
 
-	// Here we could handle other SDTs as well.
+	if(checksum(sdt, sdt->size) == 0){
+		switch(sdt->sig){
+		case SIG_APIC:
+			handle_madt((void *)sdt);
+
+			break;
+
+		// Here we could handle other SDTs as well.
+
+		}
+	}
 }
 
 static void handle_rsdt(const SDTHeader *sdt){
