@@ -1,6 +1,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <panic.h>
+
 #include <arch/x86/lapic.h>
 
 #include <platform/pc/acpi/acpi.h>
@@ -44,8 +46,16 @@ void handle_madt(const SDTHeader *sdt){
 	while(addr < (size_t)sdt + sdt->size){
 		madt_entry = (MADTEntry *)addr;
 
+		if(madt_entry->size < sizeof(MADTEntry)){
+			panic("MADT entry size incorrect");
+		}
+
 		switch(madt_entry->type){
 		case 0:
+			if(madt_entry->size != sizeof(MADTEntry0)){
+				panic("MADT entry type 0 size incorrect");
+			}
+
 			madt_entry0 = (MADTEntry0 *)madt_entry;
 
 			if(madt_entry0->flags & ENABLED){
@@ -54,6 +64,10 @@ void handle_madt(const SDTHeader *sdt){
 
 			break;
 		case 5:
+			if(madt_entry->size != sizeof(MADTEntry5)){
+				panic("MADT entry type 5 size incorrect");
+			}
+
 			madt_entry5 = (MADTEntry5 *)madt_entry;
 			lapic_frame = madt_entry5->addr_override;
 		}
