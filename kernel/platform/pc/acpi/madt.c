@@ -7,7 +7,6 @@
 #include <platform/pc/acpi/madt.h>
 
 #define ENABLED 1
-#define ONLINE_CAPABLE (1 << 1)
 
 typedef struct {
 	SDTHeader header;
@@ -50,12 +49,6 @@ void handle_madt(const SDTHeader *sdt){
 			madt_entry0 = (MADTEntry0 *)madt_entry;
 
 			if(madt_entry0->flags & ENABLED){
-				register_lapic_id(madt_entry0->lapic_id);
-
-				break;
-			}
-
-			if(madt_entry0->flags & ONLINE_CAPABLE){
 				register_lapic_id(madt_entry0->lapic_id);
 			}
 
