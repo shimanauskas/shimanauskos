@@ -3,7 +3,6 @@
 
 #include <checksum.h>
 #include <panic.h>
-#include <string.h>
 
 #include <arch/x86/paging.h>
 #include <arch/x86/vmm.h>
