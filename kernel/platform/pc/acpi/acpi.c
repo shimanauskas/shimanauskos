@@ -44,7 +44,7 @@ static void *find_rsdp(size_t addr, const size_t end){
 
 			if(sum == 0 && rsdp->revision >= 2){
 				xsdp = (XSDP *)rsdp;
-				sum = ~sum;
+				sum = (uint8_t)~sum;
 
 				if(xsdp->size >= sizeof(XSDP)){
 					sum = checksum(xsdp, xsdp->size);
