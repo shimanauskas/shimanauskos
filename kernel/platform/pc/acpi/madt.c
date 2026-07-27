@@ -43,7 +43,7 @@ void handle_madt(const SDTHeader *sdt){
 
 	lapic_frame = madt_header->addr;
 
-	while(addr < (size_t)sdt + sdt->size){
+	while(addr + sizeof(MADTEntry) < (size_t)sdt + sdt->size){
 		madt_entry = (MADTEntry *)addr;
 
 		if(madt_entry->size < sizeof(MADTEntry)){

@@ -45,7 +45,11 @@ static void *find_rsdp(size_t addr, const size_t end){
 
 			if(sum == 0 && rsdp->revision >= 2){
 				xsdp = (XSDP *)rsdp;
-				sum = checksum(xsdp, xsdp->size);
+				sum = ~sum;
+
+				if(xsdp->size >= sizeof(XSDP)){
+					sum = checksum(xsdp, xsdp->size);
+				}
 			}
 
 			if(sum == 0){
@@ -65,6 +69,10 @@ static void *map_sdt(uint64_t sdt_paddr){
 	while(kbreak < (size_t)sdt + sizeof(SDTHeader)){
 		map_kbreak(sdt_paddr, PRESENT);
 		sdt_paddr += PAGE;
+	}
+
+	if(sdt->size < sizeof(SDTHeader)){
+		panic("SDT size incorrect");
 	}
 
 	while(kbreak < (size_t)sdt + sdt->size){
