@@ -15,7 +15,6 @@
 #define SIG_XSDT 0x54445358
 #define SIG_APIC 0x43495041
 
-
 typedef struct {
 	uint64_t sig;
 	uint8_t sum;
@@ -80,22 +79,24 @@ static void *map_sdt(uint64_t sdt_paddr){
 		sdt_paddr += PAGE;
 	}
 
+	if(checksum(sdt, sdt->size) != 0){
+		panic("SDT checksum not valid");
+	}
+
 	return (void *)sdt;
 }
 
 static void handle_sdts(const uint64_t sdt_paddr){
 	SDTHeader *sdt = (SDTHeader *)map_sdt(sdt_paddr);
 
-	if(checksum(sdt, sdt->size) == 0){
-		switch(sdt->sig){
-		case SIG_APIC:
-			handle_madt((void *)sdt);
+	switch(sdt->sig){
+	case SIG_APIC:
+		handle_madt((void *)sdt);
 
-			break;
+		break;
 
-		// Here we could handle other SDTs as well.
+	// Here we could handle other SDTs as well.
 
-		}
 	}
 }
 
@@ -105,10 +106,6 @@ static void handle_rsdt(const SDTHeader *rsdt){
 
 	if(rsdt->sig != SIG_RSDT){
 		panic("RSDT signature not valid");
-	}
-
-	if(checksum(rsdt, rsdt->size) != 0){
-		panic("RSDT checksum not valid");
 	}
 
 	while(n){
@@ -124,10 +121,6 @@ static void handle_xsdt(const SDTHeader *xsdt){
 
 	if(xsdt->sig != SIG_XSDT){
 		panic("XSDT signature not valid");
-	}
-
-	if(checksum(xsdt, xsdt->size) != 0){
-		panic("XSDT checksum not valid");
 	}
 
 	while(n){
