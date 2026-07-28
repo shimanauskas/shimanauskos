@@ -65,8 +65,10 @@ WARNINGS = \
 	-Wstrict-prototypes \
 	-Wwrite-strings
 
+x86/64/CFLAGS = -mcmodel=kernel
+
 CFLAGS = $(WARNINGS) -Ikernel -Ilib -std=c99 -O3 -fno-pic -ffreestanding \
-	-fpack-struct -mcmodel=kernel -mno-red-zone -mno-sse -mno-sse2
+	-fpack-struct -mno-red-zone -mno-sse -mno-sse2 $($(ARCH)/CFLAGS)
 
 all: target target/$(PLATFORM)/$(ARCH)/disk
 
