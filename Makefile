@@ -67,8 +67,19 @@ WARNINGS = \
 
 x86/64/CFLAGS = -mcmodel=kernel
 
-CFLAGS = $(WARNINGS) -Ikernel -Ilib -std=c99 -O3 -fno-pic -ffreestanding \
-	-fpack-struct -mno-red-zone -mno-sse -mno-sse2 $($(ARCH)/CFLAGS)
+CFLAGS = \
+	$($(ARCH)/CFLAGS) \
+	$(WARNINGS) \
+	-Ikernel \
+	-Ilib \
+	-O3 \
+	-ffreestanding \
+	-fno-pic \
+	-fpack-struct \
+	-mno-red-zone \
+	-mno-sse \
+	-mno-sse2 \
+	-std=c99
 
 all: target target/$(PLATFORM)/$(ARCH)/disk
 
