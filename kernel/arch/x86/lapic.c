@@ -72,6 +72,8 @@ static void wait_for_ap(uint8_t id, size_t useconds){
 	while(!(ticks[lapic_id()] | ap_started[id])){
 		spin_hint();
 	}
+
+	lapic[LAPIC_TIMER_INIT_COUNT] = 0;
 }
 
 void register_lapic_id(uint8_t id){
