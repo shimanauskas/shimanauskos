@@ -29,9 +29,9 @@
 #define IPI_DELIVERY_PENDING (1 << 12)
 
 static uint64_t freq;
-static unsigned int lapics;
-static uint8_t lapic_ids[256];
 
+unsigned int lapics;
+uint8_t lapic_ids[256];
 volatile uint32_t *lapic;
 uint64_t lapic_frame = 0xFEE00000;
 volatile uint8_t ticks[256], ap_started[256], ap_init_done;
@@ -74,13 +74,6 @@ static void wait_for_ap(uint8_t id, size_t useconds){
 	}
 
 	lapic[LAPIC_TIMER_INIT_COUNT] = 0;
-}
-
-void register_lapic_id(uint8_t id){
-	if(lapics < 256){
-		lapic_ids[lapics] = id;
-		lapics++;
-	}
 }
 
 void init_ap_lapic(void){
