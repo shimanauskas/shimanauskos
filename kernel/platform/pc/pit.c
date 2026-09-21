@@ -21,6 +21,10 @@ volatile char pit_tick;
 static void set_pit(const size_t useconds){
 	uint64_t count = (uint64_t)PIT_FREQ * useconds / 1000000;
 
+	if(count == 0){
+		panic("PIT duration 0 may represent 65536");
+	}
+
 	if(count > 0xFFFF){
 		panic("PIT duration too long");
 	}
