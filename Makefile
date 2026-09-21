@@ -76,6 +76,7 @@ CFLAGS = \
 	-ffreestanding \
 	-fno-pic \
 	-fpack-struct \
+	-m64 \
 	-mgeneral-regs-only \
 	-mno-red-zone \
 	-mno-sse \
