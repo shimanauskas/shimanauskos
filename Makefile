@@ -20,7 +20,7 @@ KERNEL/arch/x86/OBJ = \
 KERNEL/platform/pc/OBJ = \
 	kernel/platform/pc/acpi/acpi.o \
 	kernel/platform/pc/acpi/madt.o \
-	kernel/platform/pc/E820.o \
+	kernel/platform/pc/e820.o \
 	kernel/platform/pc/irq.o \
 	kernel/platform/pc/kernel.o \
 	kernel/platform/pc/kprintf.o \

@@ -7,7 +7,7 @@
 #include <arch/x86/paging.h>
 #include <arch/x86/pmm.h>
 
-#include <platform/pc/E820.h>
+#include <platform/pc/e820.h>
 
 typedef struct {
 	uint64_t start;
