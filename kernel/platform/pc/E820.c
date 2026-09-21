@@ -15,9 +15,34 @@ typedef struct {
 	uint32_t acpi;
 } E820Entry;
 
+static void sort_e820(void){
+	E820Entry *entry, entry_a, entry_b;
+	int swapped = 1;
+
+	while(swapped){
+		swapped = 0;
+		entry = (E820Entry *)(0x500 + sizeof(*entry));
+
+		while(entry->type){
+			entry_a = *(entry - 1);
+			entry_b = *entry;
+
+			if(entry_a.start > entry_b.start){
+				*(entry - 1) = entry_b;
+				*entry = entry_a;
+				swapped = 1;
+			}
+
+			entry++;
+		}
+	}
+}
+
 void init_mm(void){
 	E820Entry *entry = (E820Entry *)0x500;
 	uint64_t frame, entry_end;
+
+	sort_e820();
 
 	while(entry->type){
 		if(entry->type == 1 && entry->acpi == 1){
