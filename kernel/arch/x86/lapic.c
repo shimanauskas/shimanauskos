@@ -48,7 +48,7 @@ static void send_ipi(uint8_t id, uint32_t interrupt_cmd){
 static void set_lapic_timer(size_t useconds){
 	uint64_t count = freq * useconds / 1000000;
 
-	if(count & (uint64_t)-0x100000000){
+	if(count > 0xFFFFFFFF){
 		panic("Local APIC timer duration too long");
 	}
 
