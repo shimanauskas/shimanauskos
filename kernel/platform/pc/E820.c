@@ -2,6 +2,7 @@
 #include <stdint.h>
 
 #include <align.h>
+#include <panic.h>
 
 #include <arch/x86/paging.h>
 #include <arch/x86/pmm.h>
@@ -38,11 +39,27 @@ static void sort_e820(void){
 	}
 }
 
+static void check_e820_entry_overlap(void){
+	E820Entry *entry_a = (E820Entry *)0x500;
+	E820Entry *entry_b = entry_a + 1;
+
+	sort_e820();
+
+	while(entry_b->type){
+		if(entry_a->start + entry_a->size > entry_b->start){
+			panic("Overlapping E820 memory map entries detected");
+		}
+
+		entry_a++;
+		entry_b++;
+	}
+}
+
 void init_mm(void){
 	E820Entry *entry = (E820Entry *)0x500;
 	uint64_t frame, entry_end;
 
-	sort_e820();
+	check_e820_entry_overlap();
 
 	while(entry->type){
 		if(entry->type == 1 && entry->acpi == 1){
