@@ -1,2 +1,2 @@
-void acquire(size_t *lock);
-void release(size_t *lock);
+void acquire(char *lock);
+void release(char *lock);

@@ -6,7 +6,7 @@
 
 #include <platform/pc/vga.h>
 
-static size_t lock;
+static char lock;
 
 static void print_str(const char *str){
 	while(*str){

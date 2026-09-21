@@ -7,16 +7,16 @@
 
 acquire:
 	pause
-	movq $-1, %rax
-	xchgq %rax, (%rdi)
-	testq %rax, %rax
+	movb $-1, %al
+	xchgb %al, (%rdi)
+	testb %al, %al
 
 	jnz acquire
 
 	ret
 
 release:
-	xorl %eax, %eax
-	xchgq %rax, (%rdi)
+	xorb %al, %al
+	xchgb %al, (%rdi)
 
 	ret
