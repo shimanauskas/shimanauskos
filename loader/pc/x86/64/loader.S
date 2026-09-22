@@ -116,7 +116,7 @@ _start:
 	cli
 	lgdt gdtr
 
-	ljmp $8, $trampoline
+	ljmp $8, $bsp_trampoline
 
 #include "../print.S"
 #include "../hang.S"
@@ -192,7 +192,7 @@ msg_ok:
 
 .code64
 
-trampoline:
+bsp_trampoline:
 	movw $16, %ax
 	movw %ax, %ds
 	movw %ax, %es

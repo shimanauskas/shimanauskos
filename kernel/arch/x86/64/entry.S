@@ -5,15 +5,25 @@
 .code64
 
 _start:
-	call singlecore
-
-	jmp 0f
+	jmp bsp
 
 . = 8
 
-0:
+# AP.
+
 	movq kbreak, %rsp
 
-	call multicore
+	call init_ap
+
+	jmp kmain
+
+	jmp hang
+
+bsp:
+	call init_bsp
+
+	movq kbreak, %rsp
+
+	call kmain
 
 	jmp hang

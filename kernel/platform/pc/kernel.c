@@ -11,14 +11,18 @@
 #include <arch/x86/idt.h>
 #include <arch/x86/lapic.h>
 #include <arch/x86/layout.h>
+#include <arch/x86/paging.h>
+#include <arch/x86/pmm.h>
+#include <arch/x86/vmm.h>
 
 #include <platform/pc/acpi/acpi.h>
 #include <platform/pc/e820.h>
+#include <platform/pc/kernel.h>
 #include <platform/pc/pic.h>
 #include <platform/pc/pit.h>
 #include <platform/pc/vga.h>
 
-void singlecore(void){
+void init_bsp(void){
 	memset(bss_start, 0, (size_t)(bss_end - bss_start));
 	clear_screen();
 	kprintf("shimanauskOS\n");
@@ -33,27 +37,30 @@ void singlecore(void){
 	parse_acpi();
 	init_bsp_lapic();
 	init_aps();
+	map_kbreak(alloc_frame(), PRESENT | RW);
 
 	interrupts_off();
 }
 
-void multicore(void){
+void init_ap(void){
 	ap_started[lapic_id()] = 1;
-
-	while(!(ticks[lapic_id()] & ap_init_done)){
-		spin_hint();
-	}
 
 	lidt();
 	init_ap_lapic();
 
-	while(1){
-		interrupts_off();
+	while(!(ticks[lapic_id()] & ap_init_done)){
+		spin_hint();
+	}
+}
 
+void kmain(void){
+	while(1){
 		kprintf("%u\n", lapic_id());
 
 		interrupts_on();
 
 		sleep(1000000);
+
+		interrupts_off();
 	}
 }

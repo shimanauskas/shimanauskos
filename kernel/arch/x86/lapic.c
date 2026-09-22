@@ -131,7 +131,5 @@ void init_aps(void){
 		i++;
 	}
 
-	map_kbreak(alloc_frame(), PRESENT | RW);
-	ticks[lapic_id()] = 1;
 	ap_init_done = 1;
 }

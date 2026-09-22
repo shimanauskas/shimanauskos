@@ -1,2 +1,1 @@
-void singlecore(void);
-void multicore(void);
+void kmain(void);
