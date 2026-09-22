@@ -51,7 +51,7 @@ static void validate_e820(void){
 		}
 
 		if(entry_a->start + entry_a->size > entry_b->start){
-			panic("Overlapping E820 memory map entries detected");
+			panic("E820 entry overlap");
 		}
 
 		entry_a++;
