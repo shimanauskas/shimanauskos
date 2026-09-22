@@ -15,7 +15,7 @@ _start:
 
 	call init_ap
 
-	jmp kmain
+	call kmain
 
 	jmp hang
 
