@@ -151,13 +151,14 @@ dap:
 .align 0x40
 
 gdt:
-	.quad 0
-	.quad 0x00AF9A000000FFFF
-	.quad 0x00CF92000000FFFF
+	.skip 2
 
 gdtr:
-	.word gdtr - gdt - 1
-	.quad gdt
+	.word 8 * 3 - 1
+	.long gdt
+
+	.quad 0x00209A0000000000
+	.quad 0x0000920000000000
 
 msg_load:
 	.asciz "Loader: Loading kernel..."
