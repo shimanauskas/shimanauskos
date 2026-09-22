@@ -39,13 +39,17 @@ static void sort_e820(void){
 	}
 }
 
-static void check_e820_entry_overlap(void){
+static void validate_e820(void){
 	E820Entry *entry_a = (E820Entry *)0x500;
 	E820Entry *entry_b = entry_a + 1;
 
 	sort_e820();
 
 	while(entry_b->type){
+		if(entry_a->start + entry_a->size < entry_a->start){
+			panic("E820 entry size overflow");
+		}
+
 		if(entry_a->start + entry_a->size > entry_b->start){
 			panic("Overlapping E820 memory map entries detected");
 		}
@@ -59,7 +63,7 @@ void init_mm(void){
 	E820Entry *entry = (E820Entry *)0x500;
 	uint64_t frame, entry_end;
 
-	check_e820_entry_overlap();
+	validate_e820();
 
 	while(entry->type){
 		if(entry->type == 1 && entry->acpi == 1){
