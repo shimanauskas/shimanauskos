@@ -199,6 +199,5 @@ void irq_dispatch(size_t n){
 		break;
 	case 0x1F:
 		irq_spurious(n);
-		lapic[LAPIC_EOI] = 0;
 	}
 }
