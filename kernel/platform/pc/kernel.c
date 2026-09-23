@@ -43,12 +43,12 @@ void init_bsp(void){
 }
 
 void init_ap(void){
-	ap_started[lapic_id()] = 1;
+	ticks[lapic_id()] = 1;
 
 	lidt();
 	init_ap_lapic();
 
-	while(!(ticks[lapic_id()] & ap_init_done)){
+	while(ticks[lapic_id()] | !ap_init_done){
 		spin_hint();
 	}
 }
