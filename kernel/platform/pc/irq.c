@@ -23,37 +23,37 @@ void irq_dispatch(size_t n){
 	switch(n){
 	case 0x00:
 		pit_tick = 1;
-		outb(PIC1_CMD_PORT, 0x20);
+		outb(PIC1_CMD_PORT, PIC_EOI);
 
 		break;
 	case 0x01:
 		kprintf("Scancode %X\n", inb(PS2_DATA_PORT));
-		outb(PIC1_CMD_PORT, 0x20);
+		outb(PIC1_CMD_PORT, PIC_EOI);
 
 		break;
 	case 0x02:
 		irq_common(n);
-		outb(PIC1_CMD_PORT, 0x20);
+		outb(PIC1_CMD_PORT, PIC_EOI);
 
 		break;
 	case 0x03:
 		irq_common(n);
-		outb(PIC1_CMD_PORT, 0x20);
+		outb(PIC1_CMD_PORT, PIC_EOI);
 
 		break;
 	case 0x04:
 		irq_common(n);
-		outb(PIC1_CMD_PORT, 0x20);
+		outb(PIC1_CMD_PORT, PIC_EOI);
 
 		break;
 	case 0x05:
 		irq_common(n);
-		outb(PIC1_CMD_PORT, 0x20);
+		outb(PIC1_CMD_PORT, PIC_EOI);
 
 		break;
 	case 0x06:
 		irq_common(n);
-		outb(PIC1_CMD_PORT, 0x20);
+		outb(PIC1_CMD_PORT, PIC_EOI);
 
 		break;
 	case 0x07:
@@ -61,7 +61,7 @@ void irq_dispatch(size_t n){
 
 		if(inb(PIC1_CMD_PORT) & 0x80){
 			irq_common(n);
-			outb(PIC1_CMD_PORT, 0x20);
+			outb(PIC1_CMD_PORT, PIC_EOI);
 		}else{
 			irq_spurious(n);
 		}
@@ -69,44 +69,44 @@ void irq_dispatch(size_t n){
 		break;
 	case 0x08:
 		irq_common(n);
-		outb(PIC2_CMD_PORT, 0x20);
-		outb(PIC1_CMD_PORT, 0x20);
+		outb(PIC2_CMD_PORT, PIC_EOI);
+		outb(PIC1_CMD_PORT, PIC_EOI);
 
 		break;
 	case 0x09:
 		irq_common(n);
-		outb(PIC2_CMD_PORT, 0x20);
-		outb(PIC1_CMD_PORT, 0x20);
+		outb(PIC2_CMD_PORT, PIC_EOI);
+		outb(PIC1_CMD_PORT, PIC_EOI);
 
 		break;
 	case 0x0A:
 		irq_common(n);
-		outb(PIC2_CMD_PORT, 0x20);
-		outb(PIC1_CMD_PORT, 0x20);
+		outb(PIC2_CMD_PORT, PIC_EOI);
+		outb(PIC1_CMD_PORT, PIC_EOI);
 
 		break;
 	case 0x0B:
 		irq_common(n);
-		outb(PIC2_CMD_PORT, 0x20);
-		outb(PIC1_CMD_PORT, 0x20);
+		outb(PIC2_CMD_PORT, PIC_EOI);
+		outb(PIC1_CMD_PORT, PIC_EOI);
 
 		break;
 	case 0x0C:
 		irq_common(n);
-		outb(PIC2_CMD_PORT, 0x20);
-		outb(PIC1_CMD_PORT, 0x20);
+		outb(PIC2_CMD_PORT, PIC_EOI);
+		outb(PIC1_CMD_PORT, PIC_EOI);
 
 		break;
 	case 0x0D:
 		irq_common(n);
-		outb(PIC2_CMD_PORT, 0x20);
-		outb(PIC1_CMD_PORT, 0x20);
+		outb(PIC2_CMD_PORT, PIC_EOI);
+		outb(PIC1_CMD_PORT, PIC_EOI);
 
 		break;
 	case 0x0E:
 		irq_common(n);
-		outb(PIC2_CMD_PORT, 0x20);
-		outb(PIC1_CMD_PORT, 0x20);
+		outb(PIC2_CMD_PORT, PIC_EOI);
+		outb(PIC1_CMD_PORT, PIC_EOI);
 
 		break;
 	case 0x0F:
@@ -114,12 +114,12 @@ void irq_dispatch(size_t n){
 
 		if(inb(PIC2_CMD_PORT) & 0x80){
 			irq_common(n);
-			outb(PIC2_CMD_PORT, 0x20);
+			outb(PIC2_CMD_PORT, PIC_EOI);
 		}else{
 			irq_spurious(n);
 		}
 
-		outb(PIC1_CMD_PORT, 0x20);
+		outb(PIC1_CMD_PORT, PIC_EOI);
 
 		break;
 	case 0x10:
