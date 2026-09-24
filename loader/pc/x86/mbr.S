@@ -234,8 +234,7 @@ msg_a20:
 
 . = 440
 
-.skip 4 # Unique disk ID.
-.skip 2 # Reserved.
+.skip 6 # Space for disk signature.
 
 PARTITION BOOTABLE, 0x7F, 3, 64
 PARTITION 0, 0, 0, 0
