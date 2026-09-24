@@ -133,7 +133,7 @@ static void handle_xsdt(const SDTHeader *xsdt){
 void parse_acpi(void){
 	RSDP *rsdp;
 	XSDP *xsdp;
-	uint32_t ebda = (uint32_t) *(uint16_t *)0x40E << 4;
+	unsigned int ebda = (unsigned int) *(uint16_t *)0x40E << 4;
 	size_t old_kbreak = kbreak;
 
 	if(!(rsdp = find_rsdp(ebda, ebda + 1024))){
