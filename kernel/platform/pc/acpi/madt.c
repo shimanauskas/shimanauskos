@@ -23,8 +23,8 @@ typedef struct {
 
 typedef struct {
 	MADTEntry header;
-	uint8_t processor_id;
-	uint8_t lapic_id;
+	uint8_t acpi_processor_id;
+	uint8_t apic_id;
 	uint32_t flags;
 } MADTEntry0;
 
@@ -60,7 +60,7 @@ void handle_madt(const SDTHeader *sdt){
 			madt_entry0 = (MADTEntry0 *)madt_entry;
 
 			if(madt_entry0->flags & ENABLED && lapics < 256){
-				lapic_ids[lapics] = madt_entry0->processor_id;
+				lapic_ids[lapics] = madt_entry0->apic_id;
 				lapics++;
 			}
 
