@@ -30,10 +30,11 @@
 
 static uint64_t freq;
 
+uint64_t lapic_frame = 0xFEE00000;
 unsigned int lapics;
 uint8_t lapic_ids[256];
+
 volatile uint32_t *lapic;
-uint64_t lapic_frame = 0xFEE00000;
 volatile uint8_t ticks[256], ap_init_done;
 
 static void send_ipi(uint8_t id, uint32_t interrupt_cmd){
