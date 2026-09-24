@@ -101,7 +101,7 @@ static void handle_sdts(const uint64_t sdt_paddr){
 }
 
 static void handle_rsdt(const SDTHeader *rsdt){
-	size_t n = (rsdt->size - sizeof(SDTHeader)) / 4;
+	unsigned int n = (rsdt->size - (unsigned int)sizeof(SDTHeader)) / 4;
 	uint32_t *sdts = (uint32_t *)((size_t)rsdt + sizeof(SDTHeader));
 
 	if(rsdt->sig != SIG_RSDT){
@@ -116,7 +116,7 @@ static void handle_rsdt(const SDTHeader *rsdt){
 }
 
 static void handle_xsdt(const SDTHeader *xsdt){
-	size_t n = (xsdt->size - sizeof(SDTHeader)) / 8;
+	unsigned int n = (xsdt->size - (unsigned int)sizeof(SDTHeader)) / 8;
 	uint64_t *sdts = (uint64_t *)((size_t)xsdt + sizeof(SDTHeader));
 
 	if(xsdt->sig != SIG_XSDT){
@@ -133,7 +133,7 @@ static void handle_xsdt(const SDTHeader *xsdt){
 void parse_acpi(void){
 	RSDP *rsdp;
 	XSDP *xsdp;
-	size_t ebda = (size_t) *(uint16_t *)0x40E << 4;
+	uint32_t ebda = (uint32_t) *(uint16_t *)0x40E << 4;
 	size_t old_kbreak = kbreak;
 
 	if(!(rsdp = find_rsdp(ebda, ebda + 1024))){

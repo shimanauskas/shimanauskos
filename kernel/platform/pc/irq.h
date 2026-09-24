@@ -1,1 +1,1 @@
-void irq_dispatch(size_t n);
+void irq_dispatch(unsigned int n);

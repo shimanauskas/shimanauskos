@@ -11,15 +11,15 @@
 #include <platform/pc/pit.h>
 #include <platform/pc/ps2.h>
 
-static void irq_common(size_t n){
+static void irq_common(unsigned int n){
 	kprintf("IRQ %X\n", n);
 }
 
-static void irq_spurious(size_t n){
+static void irq_spurious(unsigned int n){
 	kprintf("Spurious IRQ %X\n", n);
 }
 
-void irq_dispatch(size_t n){
+void irq_dispatch(unsigned int n){
 	switch(n){
 	case 0x00:
 		pit_tick = 1;

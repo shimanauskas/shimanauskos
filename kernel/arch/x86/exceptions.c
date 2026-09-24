@@ -4,11 +4,11 @@
 
 #include <arch/x86/exceptions.h>
 
-void exception_no_error_code(size_t n){
+void exception_no_error_code(unsigned int n){
 	kprintf("Exception %X\n", n);
 }
 
-void exception_error_code(size_t n, size_t error_code){
+void exception_error_code(unsigned int n, size_t error_code){
 	kprintf("Exception %X\nError code %X\n", n, error_code);
 }
 
