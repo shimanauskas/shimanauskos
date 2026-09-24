@@ -28,7 +28,7 @@ uint64_t alloc_frame(void){
 		frame_stack++;
 	}
 
-	invlpg(map_page((uint64_t)zero_page, frame, PRESENT | RW));
+	invalidate_page(map_page((uint64_t)zero_page, frame, PRESENT | RW));
 	memset(zero_page, 0, PAGE);
 
 	return frame;

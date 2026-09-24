@@ -1,11 +1,11 @@
-.global lidt
-.global invlpg
+.global load_idt
+.global invalidate_page
 
 .section .text
 
 .code64
 
-lidt:
+load_idt:
 	pushq idt
 	pushw $64 * 16 - 1
 
@@ -15,7 +15,7 @@ lidt:
 
 	ret
 
-invlpg:
+invalidate_page:
 	invlpg (%rdi)
 
 	ret

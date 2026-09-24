@@ -29,7 +29,7 @@ void init_bsp(void){
 	init_mm();
 	remap_pic();
 	init_idt();
-	lidt();
+	load_idt();
 
 	interrupts_on();
 
@@ -45,7 +45,7 @@ void init_bsp(void){
 void init_ap(void){
 	ticks[lapic_id()] = 1;
 
-	lidt();
+	load_idt();
 	init_ap_lapic();
 
 	while(ticks[lapic_id()] | !ap_init_done){

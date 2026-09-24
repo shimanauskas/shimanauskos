@@ -89,7 +89,7 @@ uint64_t unmap_page(uint64_t vaddr){
 		}
 	}
 
-	invlpg((void *)vaddr);
+	invalidate_page((void *)vaddr);
 
 	return frame;
 }
