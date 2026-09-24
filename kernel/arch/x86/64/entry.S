@@ -12,18 +12,14 @@ _start:
 # AP.
 
 	movq kbreak, %rsp
-
 	call init_ap
-
 	call kmain
 
 	jmp hang
 
 bsp:
 	call init_bsp
-
 	movq kbreak, %rsp
-
 	call kmain
 
 	jmp hang
