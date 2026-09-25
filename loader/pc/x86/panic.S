@@ -3,4 +3,6 @@
 panic:
 	call print
 
+# Fallthrough.
+
 #include "hang.S"
