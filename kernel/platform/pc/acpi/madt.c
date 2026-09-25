@@ -3,7 +3,7 @@
 
 #include <panic.h>
 
-#include <arch/x86/lapic.h>
+#include <arch/x86/apic.h>
 
 #include <platform/pc/acpi/acpi.h>
 #include <platform/pc/acpi/madt.h>

@@ -3,7 +3,7 @@
 
 #include <kprintf.h>
 
-#include <arch/x86/lapic.h>
+#include <arch/x86/apic.h>
 #include <arch/x86/port_io.h>
 
 #include <platform/pc/irq.h>

@@ -5,7 +5,7 @@
 #include <panic.h>
 #include <timer.h>
 
-#include <arch/x86/lapic.h>
+#include <arch/x86/apic.h>
 #include <arch/x86/paging.h>
 #include <arch/x86/pmm.h>
 #include <arch/x86/vmm.h>

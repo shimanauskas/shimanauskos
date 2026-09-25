@@ -7,9 +7,9 @@
 #include <string.h>
 #include <timer.h>
 
+#include <arch/x86/apic.h>
 #include <arch/x86/cpu.h>
 #include <arch/x86/idt.h>
-#include <arch/x86/lapic.h>
 #include <arch/x86/layout.h>
 #include <arch/x86/paging.h>
 #include <arch/x86/pmm.h>

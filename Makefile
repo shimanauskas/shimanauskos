@@ -11,10 +11,10 @@ KERNEL/arch/x86/64/OBJ = \
 	kernel/arch/x86/64/vmm.o
 
 KERNEL/arch/x86/OBJ = \
+	kernel/arch/x86/apic.o \
 	kernel/arch/x86/asm.o \
 	kernel/arch/x86/exceptions.o \
 	kernel/arch/x86/idt.o \
-	kernel/arch/x86/lapic.o \
 	kernel/arch/x86/pmm.o
 
 KERNEL/platform/pc/OBJ = \
