@@ -31,8 +31,8 @@
 static uint64_t freq;
 
 uint64_t lapic_frame = 0xFEE00000;
-unsigned int lapics;
-uint8_t lapic_ids[256];
+unsigned int apics;
+uint8_t apic_ids[256];
 
 volatile uint32_t *lapic;
 volatile uint8_t ticks[256], ap_init_done;
@@ -105,8 +105,8 @@ void init_aps(void){
 	unsigned int i = 0;
 	uint8_t id;
 
-	while(i < lapics){
-		id = lapic_ids[i];
+	while(i < apics){
+		id = apic_ids[i];
 
 		if(id != lapic_id()){
 			map_kbreak(alloc_frame(), PRESENT | RW);

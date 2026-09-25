@@ -42,7 +42,7 @@ void handle_madt(const SDTHeader *sdt){
 	size_t addr = (size_t)madt_header + sizeof(MADTHeader);
 
 	lapic_frame = madt_header->addr;
-	lapics = 0;
+	apics = 0;
 
 	while(addr + sizeof(MADTEntry) < (size_t)sdt + sdt->size){
 		madt_entry = (MADTEntry *)addr;
@@ -59,9 +59,9 @@ void handle_madt(const SDTHeader *sdt){
 
 			madt_entry0 = (MADTEntry0 *)madt_entry;
 
-			if(madt_entry0->flags & ENABLED && lapics < 256){
-				lapic_ids[lapics] = madt_entry0->apic_id;
-				lapics++;
+			if(madt_entry0->flags & ENABLED && apics < 256){
+				apic_ids[apics] = madt_entry0->apic_id;
+				apics++;
 			}
 
 			break;
