@@ -64,7 +64,7 @@ check_a20:
 	popw %si
 	popw %dx
 
-	ret
+	retw
 
 # Out: ax - A20 status flag.
 
@@ -74,14 +74,14 @@ poll_a20:
 	xorw %cx, %cx
 
 0:
-	call check_a20
+	callw check_a20
 	testb $1, %al
 
 	loopz 0b
 
 	popw %cx
 
-	ret
+	retw
 
 flush_ps2_input:
 	pushw %ax
@@ -94,7 +94,7 @@ flush_ps2_input:
 
 	popw %ax
 
-	ret
+	retw
 
 wait_for_ps2_output:
 	pushw %ax
@@ -107,7 +107,7 @@ wait_for_ps2_output:
 
 	popw %ax
 
-	ret
+	retw
 
 boot:
 	xorw %ax, %ax
@@ -121,7 +121,7 @@ boot:
 # Load loader.
 
 	movw $msg_load, %si
-	call print
+	callw print
 
 	movb $0x42, %ah
 	movw $dap, %si
@@ -130,11 +130,11 @@ boot:
 	jc hang
 
 	movw $msg_ok, %si
-	call print
+	callw print
 
 # Enable A20.
 
-	call check_a20
+	callw check_a20
 	testb $1, %al
 
 	jnz 0f
@@ -142,41 +142,41 @@ boot:
 	movw $0x2401, %ax
 	int $0x15
 
-	call poll_a20
+	callw poll_a20
 	testb $1, %al
 
 	jnz 0f
 
-	call flush_ps2_input
+	callw flush_ps2_input
 	movb $PS2_KEYBOARD_DISABLE, %al
 	outb %al, $PS2_CMD_PORT
 
-	call flush_ps2_input
+	callw flush_ps2_input
 	movb $PS2_OUTPUT_PORT_READ, %al
 	outb %al, $PS2_CMD_PORT
 
-	call wait_for_ps2_output
+	callw wait_for_ps2_output
 	inb $PS2_DATA_PORT, %al
 
 	pushw %ax
 
-	call flush_ps2_input
+	callw flush_ps2_input
 	movb $PS2_OUTPUT_PORT_WRITE, %al
 	outb %al, $PS2_CMD_PORT
 
 	popw %ax
 
-	call flush_ps2_input
+	callw flush_ps2_input
 	orb $PS2_A20_ENABLE, %al
 	outb %al, $PS2_DATA_PORT
 
-	call flush_ps2_input
+	callw flush_ps2_input
 	movb $PS2_KEYBOARD_ENABLE, %al
 	outb %al, $PS2_CMD_PORT
 
-	call flush_ps2_input
+	callw flush_ps2_input
 
-	call poll_a20
+	callw poll_a20
 	testb $1, %al
 	movw $msg_a20, %si
 

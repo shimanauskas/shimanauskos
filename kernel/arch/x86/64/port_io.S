@@ -9,11 +9,11 @@ inb:
 	movw %di, %dx
 	inb %dx, %al
 
-	ret
+	retq
 
 outb:
 	movb %sil, %al
 	movw %di, %dx
 	outb %al, %dx
 
-	ret
+	retq

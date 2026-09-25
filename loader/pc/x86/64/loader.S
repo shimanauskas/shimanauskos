@@ -19,7 +19,7 @@ _start:
 # Load kernel.
 
 	movw $msg_load, %si
-	call print
+	callw print
 
 	movb $0x42, %ah
 	movw $dap, %si
@@ -28,7 +28,7 @@ _start:
 	jc hang
 
 	movw $msg_ok, %si
-	call print
+	callw print
 
 # Set up paging.
 
@@ -64,7 +64,7 @@ _start:
 	movl $0 | PRESENT | RW, %eax
 	movw $0x100, %cx
 	movw $0xC000, %di
-	call map
+	callw map
 
 	# Set up recursive paging.
 
@@ -93,7 +93,7 @@ _start:
 	movl $0x10000 | PRESENT | RW, %eax
 	movw $8, %cx
 	movw $0x7000, %di
-	call map
+	callw map
 
 	popw %ds
 
@@ -114,7 +114,7 @@ _start:
 	movl %eax, %cr0
 
 	cli
-	lgdt gdtr
+	lgdtl gdtr
 
 	ljmp $8, $bsp_trampoline
 
@@ -141,7 +141,7 @@ map:
 	popw %cx
 	popl %eax
 
-	ret
+	retw
 
 .align 0x10
 
@@ -187,7 +187,7 @@ msg_ok:
 	movl $PE | PG, %eax
 	movl %eax, %cr0
 
-	lgdt gdtr
+	lgdtl gdtr
 
 	ljmp $8, $ap_trampoline
 

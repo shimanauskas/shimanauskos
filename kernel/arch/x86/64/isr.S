@@ -11,7 +11,7 @@ isr\n:
 	pushq %r11
 
 	movl $\n - 0x20, %edi
-	call irq_dispatch
+	callq irq_dispatch
 
 	popq %r11
 	popq %r10
@@ -52,49 +52,49 @@ isr\n:
 
 isr0x00:
 	xorl %edi, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
 isr0x01:
 	movl $1, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
 isr0x02:
 	movl $2, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
 isr0x03:
 	movl $3, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
 isr0x04:
 	movl $4, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
 isr0x05:
 	movl $5, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
 isr0x06:
 	movl $6, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
 isr0x07:
 	movl $7, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
@@ -102,13 +102,13 @@ isr0x08:
 	popq %rsi
 
 	movl $8, %edi
-	call exception_error_code
+	callq exception_error_code
 
 	jmp hang
 
 isr0x09:
 	movl $9, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
@@ -116,7 +116,7 @@ isr0x0A:
 	popq %rsi
 
 	movl $0xA, %edi
-	call exception_error_code
+	callq exception_error_code
 
 	jmp hang
 
@@ -124,7 +124,7 @@ isr0x0B:
 	popq %rsi
 
 	movl $0xB, %edi
-	call exception_error_code
+	callq exception_error_code
 
 	jmp hang
 
@@ -132,7 +132,7 @@ isr0x0C:
 	popq %rsi
 
 	movl $0xC, %edi
-	call exception_error_code
+	callq exception_error_code
 
 	jmp hang
 
@@ -140,7 +140,7 @@ isr0x0D:
 	popq %rsi
 
 	movl $0xD, %edi
-	call exception_error_code
+	callq exception_error_code
 
 	jmp hang
 
@@ -148,19 +148,19 @@ isr0x0E:
 	popq %rdi
 
 	movq %cr2, %rsi
-	call exception_page_fault
+	callq exception_page_fault
 
 	jmp hang
 
 isr0x0F:
 	movl $0xF, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
 isr0x10:
 	movl $0x10, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
@@ -168,25 +168,25 @@ isr0x11:
 	popq %rsi
 
 	movl $0x11, %edi
-	call exception_error_code
+	callq exception_error_code
 
 	jmp hang
 
 isr0x12:
 	movl $0x12, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
 isr0x13:
 	movl $0x13, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
 isr0x14:
 	movl $0x14, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
@@ -194,49 +194,49 @@ isr0x15:
 	popq %rsi
 
 	movl $0x15, %edi
-	call exception_error_code
+	callq exception_error_code
 
 	jmp hang
 
 isr0x16:
 	movl $0x16, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
 isr0x17:
 	movl $0x17, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
 isr0x18:
 	movl $0x18, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
 isr0x19:
 	movl $0x19, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
 isr0x1A:
 	movl $0x1A, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
 isr0x1B:
 	movl $0x1B, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
 isr0x1C:
 	movl $0x1C, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 
@@ -244,7 +244,7 @@ isr0x1D:
 	popq %rsi
 
 	movl $0x1D, %edi
-	call exception_error_code
+	callq exception_error_code
 
 	jmp hang
 
@@ -252,13 +252,13 @@ isr0x1E:
 	popq %rsi
 
 	movl $0x1E, %edi
-	call exception_error_code
+	callq exception_error_code
 
 	jmp hang
 
 isr0x1F:
 	movl $0x1F, %edi
-	call exception_no_error_code
+	callq exception_no_error_code
 
 	jmp hang
 

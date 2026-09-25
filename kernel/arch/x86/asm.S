@@ -15,14 +15,14 @@ hang:
 spin_hint:
 	pause
 
-	ret
+	retq
 
 interrupts_on:
 	sti
 
-	ret
+	retq
 
 interrupts_off:
 	cli
 
-	ret
+	retq

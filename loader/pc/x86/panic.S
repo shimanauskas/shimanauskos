@@ -1,7 +1,7 @@
 # In: si - message address.
 
 panic:
-	call print
+	callw print
 
 # Fallthrough.
 

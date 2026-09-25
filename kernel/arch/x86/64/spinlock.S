@@ -13,10 +13,10 @@ acquire:
 
 	jnz acquire
 
-	ret
+	retq
 
 release:
 	xorb %al, %al
 	xchgb %al, (%rdi)
 
-	ret
+	retq

@@ -9,13 +9,13 @@ load_idt:
 	pushq idt
 	pushw $64 * 16 - 1
 
-	lidt (%rsp)
+	lidtq (%rsp)
 
 	addq $10, %rsp
 
-	ret
+	retq
 
 invalidate_page:
 	invlpg (%rdi)
 
-	ret
+	retq

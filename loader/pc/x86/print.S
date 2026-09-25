@@ -23,4 +23,4 @@ print:
 	popw %bx
 	popw %ax
 
-	ret
+	retw
