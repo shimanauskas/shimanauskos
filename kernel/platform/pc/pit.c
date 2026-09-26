@@ -46,8 +46,12 @@ static void pit_wait(void){
 }
 
 void init_pit(void){
+	// Set the PIT to interrupt-on-terminal-count mode and let it fire (if
+	// the PIT exists) in order to avoid unnecessary/unintentional periodic
+	// interrupts afterwards.
+
+	set_pit(1);
+
 	set_timer = &set_pit;
 	wait = &pit_wait;
-
-	sleep(1);
 }
