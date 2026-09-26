@@ -17,7 +17,7 @@ void set_idt_gate(void *isr, unsigned int n, uint8_t type_attr){
 
 	idt_gate->offset_low = (uint16_t)((uint64_t)isr & 0xFFFF);
 	idt_gate->segment = 8;
-	idt_gate->type_attr = type_attr | 0x80;
+	idt_gate->type_attr = type_attr;
 	idt_gate->offset_mid = (uint16_t)((uint64_t)isr >> 16 & 0xFFFF);
 	idt_gate->offset_high = (uint32_t)((uint64_t)isr >> 32);
 }
