@@ -17,7 +17,7 @@ static uint64_t *pml2 = (uint64_t *)0xFFFF804000000000;
 static uint64_t *pml3 = (uint64_t *)0xFFFF804020000000;
 static uint64_t *pml4 = (uint64_t *)0xFFFF804020100000;
 
-uint64_t kbreak = (uint64_t)zero_page + PAGE;
+uint64_t kbreak = (uint64_t)zero_page + PAGE_SIZE;
 
 static uint64_t pml1_index(uint64_t vaddr){
 	return (vaddr & VADDR_MASK) >> 12;
@@ -36,8 +36,8 @@ static uint64_t pml4_index(uint64_t vaddr){
 }
 
 static int table_empty(uint64_t *vaddr){
-	uint64_t *entry = (uint64_t *)align_down((size_t)vaddr, PAGE);
-	unsigned int n = PAGE / sizeof(*entry);
+	uint64_t *entry = (uint64_t *)align_down((size_t)vaddr, PAGE_SIZE);
+	unsigned int n = PAGE_SIZE / sizeof(*entry);
 
 	while(n){
 		if(*entry & PAGE_PRESENT){
@@ -64,7 +64,7 @@ void *map_page(uint64_t vaddr, uint64_t paddr, uint64_t flags){
 		pml2[pml2_index(vaddr)] = alloc_frame() | PAGE_RW;
 	}
 
-	pml1[pml1_index(vaddr)] = align_down(paddr, PAGE) | flags;
+	pml1[pml1_index(vaddr)] = align_down(paddr, PAGE_SIZE) | flags;
 
 	return (void *)vaddr;
 }
@@ -102,13 +102,13 @@ void *map_kbreak(uint64_t frame, uint64_t flags){
 	}
 
 	map_page(kbreak, frame, flags);
-	kbreak += PAGE;
+	kbreak += PAGE_SIZE;
 
 	return (void *)ret;
 }
 
 uint64_t unmap_kbreak(void){
-	kbreak -= PAGE;
+	kbreak -= PAGE_SIZE;
 
 	return unmap_page(kbreak);
 }

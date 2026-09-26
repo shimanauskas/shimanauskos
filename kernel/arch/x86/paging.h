@@ -3,6 +3,6 @@
 #define PAGE_WT (1 << 3)
 #define PAGE_CD (1 << 4)
 
-#define PAGE 0x1000
+#define PAGE_SIZE 0x1000
 
-#define PAGE_MASK (PAGE - 1)
+#define PAGE_MASK (PAGE_SIZE - 1)

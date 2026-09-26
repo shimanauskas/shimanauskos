@@ -44,7 +44,7 @@ _start:
 	# Clear page tables.
 
 	xorl %eax, %eax
-	movw $PAGE * 9 / 4, %cx
+	movw $PAGE_SIZE * 9 / 4, %cx
 	movw $0x7000, %di
 	rep stosl
 
@@ -132,7 +132,7 @@ map:
 
 0:
 	movl %eax, (%di)
-	addl $PAGE, %eax
+	addl $PAGE_SIZE, %eax
 	addw $8, %di
 
 	loop 0b

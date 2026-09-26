@@ -20,23 +20,23 @@ uint64_t alloc_frame(void){
 		panic("Out of memory");
 	}
 
-	if((uint64_t)frame_stack > frame_stack_page + PAGE){
+	if((uint64_t)frame_stack > frame_stack_page + PAGE_SIZE){
 		frame = unmap_page(frame_stack_page);
-		frame_stack_page += PAGE;
+		frame_stack_page += PAGE_SIZE;
 	}else{
 		frame = *frame_stack;
 		frame_stack++;
 	}
 
 	invalidate_page(map_page((uint64_t)zero_page, frame, PAGE_RW));
-	memset(zero_page, 0, PAGE);
+	memset(zero_page, 0, PAGE_SIZE);
 
 	return frame;
 }
 
 void free_frame(uint64_t frame){
 	if((uint64_t)frame_stack == frame_stack_page){
-		frame_stack_page -= PAGE;
+		frame_stack_page -= PAGE_SIZE;
 		map_page(frame_stack_page, frame, PAGE_RW);
 	}else{
 		frame_stack--;
