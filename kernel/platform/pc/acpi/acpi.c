@@ -66,7 +66,7 @@ static void *map_sdt(uint64_t sdt_paddr){
 	SDTHeader *sdt = (SDTHeader *)(kbreak + (sdt_paddr & PAGE_MASK));
 
 	while(kbreak < (size_t)sdt + sizeof(SDTHeader)){
-		map_kbreak(sdt_paddr, PRESENT);
+		map_kbreak(sdt_paddr, PAGE_PRESENT);
 		sdt_paddr += PAGE;
 	}
 
@@ -75,7 +75,7 @@ static void *map_sdt(uint64_t sdt_paddr){
 	}
 
 	while(kbreak < (size_t)sdt + sdt->size){
-		map_kbreak(sdt_paddr, PRESENT);
+		map_kbreak(sdt_paddr, PAGE_PRESENT);
 		sdt_paddr += PAGE;
 	}
 

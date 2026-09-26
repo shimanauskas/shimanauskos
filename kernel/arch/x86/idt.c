@@ -15,7 +15,7 @@
 char *idt;
 
 void init_idt(void){
-	idt = map_kbreak(alloc_frame(), PRESENT);
+	idt = map_kbreak(alloc_frame(), PAGE_PRESENT);
 
 	set_idt_gate(isr0x00, 0, TRAP_GATE);
 	set_idt_gate(isr0x01, 1, TRAP_GATE);

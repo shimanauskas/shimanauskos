@@ -37,7 +37,7 @@ void init_bsp(void){
 	parse_acpi();
 	init_bsp_lapic();
 	init_aps();
-	map_kbreak(alloc_frame(), PRESENT | RW);
+	map_kbreak(alloc_frame(), PAGE_RW);
 
 	interrupts_off();
 }

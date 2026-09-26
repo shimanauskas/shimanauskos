@@ -28,7 +28,7 @@ uint64_t alloc_frame(void){
 		frame_stack++;
 	}
 
-	invalidate_page(map_page((uint64_t)zero_page, frame, PRESENT | RW));
+	invalidate_page(map_page((uint64_t)zero_page, frame, PAGE_RW));
 	memset(zero_page, 0, PAGE);
 
 	return frame;
@@ -37,7 +37,7 @@ uint64_t alloc_frame(void){
 void free_frame(uint64_t frame){
 	if((uint64_t)frame_stack == frame_stack_page){
 		frame_stack_page -= PAGE;
-		map_page(frame_stack_page, frame, PRESENT | RW);
+		map_page(frame_stack_page, frame, PAGE_RW);
 	}else{
 		frame_stack--;
 		*frame_stack = frame;
