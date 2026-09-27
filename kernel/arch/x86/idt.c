@@ -52,4 +52,6 @@ void init_idt(void){
 		set_idt_gate(isr[i], i, INTERRUPT_GATE);
 		i++;
 	}
+
+	change_page_permissions(idt, PAGE_PRESENT);
 }

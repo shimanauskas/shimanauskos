@@ -112,3 +112,11 @@ uint64_t unmap_kbreak(void){
 
 	return unmap_page(kbreak);
 }
+
+void change_page_permissions(void *vaddr, uint64_t flags){
+	uint64_t frame;
+
+	frame = align_down(pml1[pml1_index((uint64_t)vaddr)], PAGE_SIZE);
+	pml1[pml1_index((uint64_t)vaddr)] = frame | flags;
+	invalidate_page(vaddr);
+}
