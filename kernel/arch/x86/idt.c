@@ -46,8 +46,6 @@ void init_idt(void){
 		i++;
 	}
 
-	set_idt_gate(isr[2], 2, INTERRUPT_GATE);
-
 	while(i < 64){
 		set_idt_gate(isr[i], i, INTERRUPT_GATE);
 		i++;
