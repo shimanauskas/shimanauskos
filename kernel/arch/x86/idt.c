@@ -7,10 +7,10 @@
 #include <arch/x86/pmm.h>
 #include <arch/x86/vmm.h>
 
-#define GATE_PRESENT (1 << 7)
+#define TRAP_GATE 0xF
+#define INTERRUPT_GATE 0xE
 
-#define TRAP_GATE (0xF | GATE_PRESENT)
-#define INTERRUPT_GATE (0xE | GATE_PRESENT)
+#define GATE_PRESENT (1 << 7)
 
 static void *isr[] = {
 	&isr0x00, &isr0x01, &isr0x02, &isr0x03,
@@ -39,15 +39,15 @@ char *idt;
 void init_idt(void){
 	unsigned int i = 0;
 
-	idt = map_kbreak(alloc_frame(), PAGE_RW);
+	idt = map_kbreak(alloc_frame(), PAGE_PRESENT_RW);
 
 	while(i < 32){
-		set_idt_gate(isr[i], i, TRAP_GATE);
+		set_idt_gate(isr[i], i, TRAP_GATE | GATE_PRESENT);
 		i++;
 	}
 
 	while(i < 64){
-		set_idt_gate(isr[i], i, INTERRUPT_GATE);
+		set_idt_gate(isr[i], i, INTERRUPT_GATE | GATE_PRESENT);
 		i++;
 	}
 

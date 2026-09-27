@@ -85,7 +85,7 @@ void init_ap_lapic(void){
 
 void init_bsp_lapic(void){
 	if(apics){
-		lapic = map_kbreak(lapic_frame, PAGE_RW | PAGE_WT | PAGE_CD);
+		lapic = map_kbreak(lapic_frame, PAGE_PRESENT_RW | PAGE_UC);
 		init_ap_lapic();
 
 		set_timer(10000);
@@ -115,7 +115,7 @@ void init_aps(void){
 		apic_id = apic_ids[i];
 
 		if(apic_id != lapic_id()){
-			map_kbreak(alloc_frame(), PAGE_RW);
+			map_kbreak(alloc_frame(), PAGE_PRESENT_RW);
 
 			send_ipi(apic_id, INIT_IPI);
 			sleep(10000);

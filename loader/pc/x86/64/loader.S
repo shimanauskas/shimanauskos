@@ -54,15 +54,15 @@ _start:
 	# Identity-map the first 1MiB.
 
 	movw $0xF000, %di
-	movl $0x7E000 | PAGE_RW, (%di)
+	movl $0x7E000 | PAGE_PRESENT_RW, (%di)
 
 	movw $0xE000, %di
-	movl $0x7D000 | PAGE_RW, (%di)
+	movl $0x7D000 | PAGE_PRESENT_RW, (%di)
 
 	movw $0xD000, %di
-	movl $0x7C000 | PAGE_RW, (%di)
+	movl $0x7C000 | PAGE_PRESENT_RW, (%di)
 
-	movl $0 | PAGE_RW, %eax
+	movl $0 | PAGE_PRESENT_RW, %eax
 	movw $0x100, %cx
 	movw $0xC000, %di
 	callw map
@@ -70,28 +70,28 @@ _start:
 	# Set up recursive paging.
 
 	movw $0xF800, %di
-	movl $0x7F000 | PAGE_RW, (%di)
+	movl $0x7F000 | PAGE_PRESENT_RW, (%di)
 
 	# Map PML4 through PML2 for the frame stack.
 
 	movw $0xFFF8, %di
-	movl $0x7B000 | PAGE_RW, (%di)
+	movl $0x7B000 | PAGE_PRESENT_RW, (%di)
 
 	movw $0xBFE8, %di
-	movl $0x7A000 | PAGE_RW, (%di)
+	movl $0x7A000 | PAGE_PRESENT_RW, (%di)
 
 	movw $0xAFF8, %di
-	movl $0x79000 | PAGE_RW, (%di)
+	movl $0x79000 | PAGE_PRESENT_RW, (%di)
 
 	# Map higher-half kernel.
 
 	movw $0xBFF0, %di
-	movl $0x78000 | PAGE_RW, (%di)
+	movl $0x78000 | PAGE_PRESENT_RW, (%di)
 
 	movw $0x8000, %di
-	movl $0x77000 | PAGE_RW, (%di)
+	movl $0x77000 | PAGE_PRESENT_RW, (%di)
 
-	movl $0x10000 | PAGE_RW, %eax
+	movl $0x10000 | PAGE_PRESENT_RW, %eax
 	movw $8, %cx
 	movw $0x7000, %di
 	callw map

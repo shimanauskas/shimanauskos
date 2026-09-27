@@ -53,15 +53,15 @@ static int table_empty(uint64_t *vaddr){
 
 void *map_page(uint64_t vaddr, uint64_t paddr, uint64_t flags){
 	if(!(pml4[pml4_index(vaddr)] & PAGE_PRESENT)){
-		pml4[pml4_index(vaddr)] = alloc_frame() | PAGE_RW;
+		pml4[pml4_index(vaddr)] = alloc_frame() | PAGE_PRESENT_RW;
 	}
 
 	if(!(pml3[pml3_index(vaddr)] & PAGE_PRESENT)){
-		pml3[pml3_index(vaddr)] = alloc_frame() | PAGE_RW;
+		pml3[pml3_index(vaddr)] = alloc_frame() | PAGE_PRESENT_RW;
 	}
 
 	if(!(pml2[pml2_index(vaddr)] & PAGE_PRESENT)){
-		pml2[pml2_index(vaddr)] = alloc_frame() | PAGE_RW;
+		pml2[pml2_index(vaddr)] = alloc_frame() | PAGE_PRESENT_RW;
 	}
 
 	pml1[pml1_index(vaddr)] = align_down(paddr, PAGE_SIZE) | flags;
