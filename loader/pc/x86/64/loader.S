@@ -8,6 +8,7 @@
 .set LME, (1 << 8) # Long Mode Enable.
 
 .set PE, 1 # Protected Mode Enable.
+.set WP, (1 << 16) # Write Protect.
 .set PG, (1 << 31) # Paging.
 
 .global _start
@@ -110,7 +111,7 @@ _start:
 	orl $LME, %eax
 	wrmsr
 
-	movl $PE | PG, %eax
+	movl $PE | WP | PG, %eax
 	movl %eax, %cr0
 
 	cli
@@ -184,7 +185,7 @@ msg_ok:
 	orl $LME, %eax
 	wrmsr
 
-	movl $PE | PG, %eax
+	movl $PE | WP | PG, %eax
 	movl %eax, %cr0
 
 	lgdtl gdtr
