@@ -2,6 +2,8 @@
 
 #include "../dap.S"
 
+.set PAGING_STRUCTURE_BASE, 0x70000
+
 .set PAE, (1 << 5) # Physical Address Extension.
 
 .set EFER, 0xC0000080 # Extended Feature Enable Register.
@@ -38,7 +40,7 @@ _start:
 
 	# Set segments for working with paging.
 
-	movw $0x7000, %ax
+	movw $PAGING_STRUCTURE_BASE >> 4, %ax
 	movw %ax, %ds
 	movw %ax, %es
 
@@ -54,13 +56,13 @@ _start:
 	# Identity-map the first 1MiB.
 
 	movw $0xF000, %di
-	movl $0x7E000 | PAGE_PRESENT_RW, (%di)
+	movl $(PAGING_STRUCTURE_BASE + 0xE000) | PAGE_PRESENT_RW, (%di)
 
 	movw $0xE000, %di
-	movl $0x7D000 | PAGE_PRESENT_RW, (%di)
+	movl $(PAGING_STRUCTURE_BASE + 0xD000) | PAGE_PRESENT_RW, (%di)
 
 	movw $0xD000, %di
-	movl $0x7C000 | PAGE_PRESENT_RW, (%di)
+	movl $(PAGING_STRUCTURE_BASE + 0xC000) | PAGE_PRESENT_RW, (%di)
 
 	movl $0 | PAGE_PRESENT_RW, %eax
 	movw $0x100, %cx
@@ -70,26 +72,26 @@ _start:
 	# Set up recursive paging.
 
 	movw $0xF800, %di
-	movl $0x7F000 | PAGE_PRESENT_RW, (%di)
+	movl $(PAGING_STRUCTURE_BASE + 0xF000) | PAGE_PRESENT_RW, (%di)
 
 	# Map PML4 through PML2 for the frame stack.
 
 	movw $0xFFF8, %di
-	movl $0x7B000 | PAGE_PRESENT_RW, (%di)
+	movl $(PAGING_STRUCTURE_BASE + 0xB000) | PAGE_PRESENT_RW, (%di)
 
 	movw $0xBFE8, %di
-	movl $0x7A000 | PAGE_PRESENT_RW, (%di)
+	movl $(PAGING_STRUCTURE_BASE + 0xA000) | PAGE_PRESENT_RW, (%di)
 
 	movw $0xAFF8, %di
-	movl $0x79000 | PAGE_PRESENT_RW, (%di)
+	movl $(PAGING_STRUCTURE_BASE + 0x9000) | PAGE_PRESENT_RW, (%di)
 
 	# Map higher-half kernel.
 
 	movw $0xBFF0, %di
-	movl $0x78000 | PAGE_PRESENT_RW, (%di)
+	movl $(PAGING_STRUCTURE_BASE + 0x8000) | PAGE_PRESENT_RW, (%di)
 
 	movw $0x8000, %di
-	movl $0x77000 | PAGE_PRESENT_RW, (%di)
+	movl $(PAGING_STRUCTURE_BASE + 0x7000) | PAGE_PRESENT_RW, (%di)
 
 	movl $0x10000 | PAGE_PRESENT_RW, %eax
 	movw $8, %cx
@@ -103,7 +105,7 @@ _start:
 	movl $PAE, %eax
 	movl %eax, %cr4
 
-	movl $0x7F000, %eax
+	movl $PAGING_STRUCTURE_BASE + 0xF000, %eax
 	movl %eax, %cr3
 
 	movl $EFER, %ecx
@@ -177,7 +179,7 @@ msg_ok:
 	movl $PAE, %eax
 	movl %eax, %cr4
 
-	movl $0x7F000, %eax
+	movl $PAGING_STRUCTURE_BASE + 0xF000, %eax
 	movl %eax, %cr3
 
 	movl $EFER, %ecx
