@@ -84,17 +84,23 @@ void init_ap_lapic(void){
 }
 
 void init_bsp_lapic(void){
-	lapic = map_kbreak(lapic_frame, PAGE_RW | PAGE_WT | PAGE_CD);
-	init_ap_lapic();
+	if(apics){
+		lapic = map_kbreak(lapic_frame, PAGE_RW | PAGE_WT | PAGE_CD);
+		init_ap_lapic();
 
-	set_timer(10000);
-	lapic[LAPIC_TIMER_INIT_COUNT] = 0xFFFFFFFF;
-	wait();
-	freq = ~lapic[LAPIC_TIMER_CURR_COUNT] * 100;
-	lapic[LAPIC_TIMER_INIT_COUNT] = 0;
+		set_timer(10000);
+		lapic[LAPIC_TIMER_INIT_COUNT] = 0xFFFFFFFF;
+		wait();
+		freq = ~lapic[LAPIC_TIMER_CURR_COUNT] * 100;
+		lapic[LAPIC_TIMER_INIT_COUNT] = 0;
 
-	set_timer = &set_lapic_timer;
-	wait = &lapic_timer_wait;
+		set_timer = &set_lapic_timer;
+		wait = &lapic_timer_wait;
+	}else{
+		// Map dummy local APIC to read 0 as local APIC ID.
+
+		lapic = map_kbreak(alloc_frame(), PAGE_PRESENT);
+	}
 }
 
 uint8_t lapic_id(void){
