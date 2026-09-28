@@ -2,7 +2,22 @@
 
 #include "../dap.S"
 
-.set PAGING_STRUCTURE_BASE, 0x70000
+.set KERNEL_PADDR, 0x10000
+.set PAGING_BASE, 0x20000
+
+.set PML4, 0
+
+.set BOTTOM_PML3, PAGE_SIZE
+.set BOTTOM_PML2, (PAGE_SIZE * 2)
+.set BOTTOM_PML1, (PAGE_SIZE * 3)
+
+.set TOP_PML3, (PAGE_SIZE * 4)
+
+.set KERNEL_PML2, (PAGE_SIZE * 5)
+.set KERNEL_PML1, (PAGE_SIZE * 6)
+
+.set FRAME_STACK_PML2, (PAGE_SIZE * 7)
+.set FRAME_STACK_PML1, (PAGE_SIZE * 8)
 
 .set PAE, (1 << 5) # Physical Address Extension.
 
@@ -40,7 +55,7 @@ _start:
 
 	# Set segments for working with paging.
 
-	movw $PAGING_STRUCTURE_BASE >> 4, %ax
+	movw $PAGING_BASE >> 4, %ax
 	movw %ax, %ds
 	movw %ax, %es
 
@@ -48,55 +63,55 @@ _start:
 
 	xorl %eax, %eax
 	movw $PAGE_SIZE * 9 / 4, %cx
-	movw $0x7000, %di
+	xorw %di, %di
 	rep stosl
 
 	popw %es
 
 	# Identity-map the first 1MiB.
 
-	movw $0xF000, %di
-	movl $(PAGING_STRUCTURE_BASE + 0xE000) | PAGE_PRESENT_RW, (%di)
+	movw $PML4, %di
+	movl $PAGING_BASE + BOTTOM_PML3 | PAGE_PRESENT_RW, (%di)
 
-	movw $0xE000, %di
-	movl $(PAGING_STRUCTURE_BASE + 0xD000) | PAGE_PRESENT_RW, (%di)
+	movw $BOTTOM_PML3, %di
+	movl $PAGING_BASE + BOTTOM_PML2 | PAGE_PRESENT_RW, (%di)
 
-	movw $0xD000, %di
-	movl $(PAGING_STRUCTURE_BASE + 0xC000) | PAGE_PRESENT_RW, (%di)
+	movw $BOTTOM_PML2, %di
+	movl $PAGING_BASE + BOTTOM_PML1 | PAGE_PRESENT_RW, (%di)
 
 	movl $0 | PAGE_PRESENT_RW, %eax
-	movw $0x100, %cx
-	movw $0xC000, %di
+	movw $0x100000 / PAGE_SIZE, %cx
+	movw $BOTTOM_PML1, %di
 	callw map
 
 	# Set up recursive paging.
 
-	movw $0xF800, %di
-	movl $(PAGING_STRUCTURE_BASE + 0xF000) | PAGE_PRESENT_RW, (%di)
-
-	# Map PML4 through PML2 for the frame stack.
-
-	movw $0xFFF8, %di
-	movl $(PAGING_STRUCTURE_BASE + 0xB000) | PAGE_PRESENT_RW, (%di)
-
-	movw $0xBFE8, %di
-	movl $(PAGING_STRUCTURE_BASE + 0xA000) | PAGE_PRESENT_RW, (%di)
-
-	movw $0xAFF8, %di
-	movl $(PAGING_STRUCTURE_BASE + 0x9000) | PAGE_PRESENT_RW, (%di)
+	movw $PML4 + 256 * 8, %di
+	movl $PAGING_BASE + PML4 | PAGE_PRESENT_RW, (%di)
 
 	# Map higher-half kernel.
 
-	movw $0xBFF0, %di
-	movl $(PAGING_STRUCTURE_BASE + 0x8000) | PAGE_PRESENT_RW, (%di)
+	movw $PML4 + 511 * 8, %di
+	movl $PAGING_BASE + TOP_PML3 | PAGE_PRESENT_RW, (%di)
 
-	movw $0x8000, %di
-	movl $(PAGING_STRUCTURE_BASE + 0x7000) | PAGE_PRESENT_RW, (%di)
+	movw $TOP_PML3 + 510 * 8, %di
+	movl $PAGING_BASE + KERNEL_PML2 | PAGE_PRESENT_RW, (%di)
 
-	movl $0x10000 | PAGE_PRESENT_RW, %eax
-	movw $8, %cx
-	movw $0x7000, %di
+	movw $KERNEL_PML2, %di
+	movl $PAGING_BASE + KERNEL_PML1 | PAGE_PRESENT_RW, (%di)
+
+	movl $KERNEL_PADDR | PAGE_PRESENT_RW, %eax
+	movw $0x8000 / PAGE_SIZE, %cx
+	movw $KERNEL_PML1, %di
 	callw map
+
+	# Map paging structures for the frame stack.
+
+	movw $TOP_PML3 + 509 * 8, %di
+	movl $PAGING_BASE + FRAME_STACK_PML2 | PAGE_PRESENT_RW, (%di)
+
+	movw $FRAME_STACK_PML2 + 511 * 8, %di
+	movl $PAGING_BASE + FRAME_STACK_PML1 | PAGE_PRESENT_RW, (%di)
 
 	popw %ds
 
@@ -105,7 +120,7 @@ _start:
 	movl $PAE, %eax
 	movl %eax, %cr4
 
-	movl $PAGING_STRUCTURE_BASE + 0xF000, %eax
+	movl $PAGING_BASE + PML4, %eax
 	movl %eax, %cr3
 
 	movl $EFER, %ecx
@@ -149,7 +164,7 @@ map:
 .align 0x10
 
 dap:
-	DISK_ADDR_PACKET 3, 0x10000, 64
+	DISK_ADDR_PACKET 3, KERNEL_PADDR, 64
 
 .align 0x40
 
@@ -179,7 +194,7 @@ msg_ok:
 	movl $PAE, %eax
 	movl %eax, %cr4
 
-	movl $PAGING_STRUCTURE_BASE + 0xF000, %eax
+	movl $PAGING_BASE + PML4, %eax
 	movl %eax, %cr3
 
 	movl $EFER, %ecx
