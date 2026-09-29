@@ -35,6 +35,7 @@ KERNEL/pc/x86/64/OBJ = \
 	$(KERNEL/platform/pc/OBJ)
 
 KERNEL/OBJ = \
+	kernel/fb.o \
 	kernel/panic.o \
 	kernel/timer.o
 

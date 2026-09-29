@@ -1,6 +1,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
+#include <fb.h>
 #include <string.h>
 
 #include <arch/x86/paging.h>
@@ -46,7 +47,10 @@ void init_fb(void){
 	VBE *vbe = (VBE *)0x1200;
 	unsigned int i = 0, fb_size = vbe->pitch * vbe->height;
 	uint32_t fb_paddr = vbe->fb_paddr;
-	char *fb = (char *)kbreak;
+
+	fb.fb = (void *)kbreak;
+	fb.pitch = vbe->pitch;
+	fb.bytes_per_pixel = vbe->bits_per_pixel / 8;
 
 	while(i < fb_size){
 		map_kbreak(fb_paddr, PAGE_PRESENT_RW);
@@ -54,5 +58,5 @@ void init_fb(void){
 		i += PAGE_SIZE;
 	}
 
-	memset(fb, 0xFF, fb_size);
+	memset(fb.fb, 0, fb_size);
 }
