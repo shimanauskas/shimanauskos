@@ -4,6 +4,8 @@
 
 .set KERNEL_PADDR, 0x10000
 
+.set SIG_VESA, 0x41534556
+
 .set LFB_SUPPORTED, (1 << 7)
 
 .set PAGING_BASE, 0x20000
@@ -58,6 +60,10 @@ _start:
 	int $0x10
 
 	cmpw $0x004F, %ax
+
+	jne 2f
+
+	cmpl $SIG_VESA, (%di)
 
 	jne 2f
 
