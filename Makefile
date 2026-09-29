@@ -26,6 +26,7 @@ KERNEL/platform/pc/OBJ = \
 	kernel/platform/pc/kprintf.o \
 	kernel/platform/pc/pic.o \
 	kernel/platform/pc/pit.o \
+	kernel/platform/pc/vbe.o \
 	kernel/platform/pc/vga.o
 
 KERNEL/pc/x86/64/OBJ = \

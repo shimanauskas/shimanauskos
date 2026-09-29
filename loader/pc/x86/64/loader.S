@@ -3,6 +3,9 @@
 #include "../dap.S"
 
 .set KERNEL_PADDR, 0x10000
+
+.set LFB_SUPPORTED, (1 << 7)
+
 .set PAGING_BASE, 0x20000
 
 .set PML4, 0
@@ -47,6 +50,73 @@ _start:
 
 	movw $msg_ok, %si
 	callw print
+
+# Set video mode.
+
+	movw $0x4F00, %ax
+	movw $0x1000, %di
+	int $0x10
+
+	cmpw $0x004F, %ax
+
+	jne 2f
+
+	movw 14(%di), %si
+	movw 16(%di), %gs
+
+0:
+	movw %gs:(%si), %cx
+	cmpw $0xFFFF, %cx
+
+	je 2f
+
+	movw $0x1200, %di
+	movw $0x4F01, %ax
+	int $0x10
+
+	cmpw $0x004F, %ax
+
+	jne 2f
+
+	testb $LFB_SUPPORTED, (%di)
+
+	jz 1f
+
+	cmpw $640, 18(%di) # Width.
+
+	jne 1f
+
+	cmpw $480, 20(%di) # Height.
+
+	jne 1f
+
+	cmpb $32, 25(%di) # Bits per pixel.
+
+	je 3f
+
+	cmpb $24, 25(%di) # Bits per pixel.
+
+	je 3f
+
+1:
+	addw $2, %si
+
+	jmp 0b
+
+2:
+	movw $msg_video_mode, %si
+
+	jmp panic
+
+3:
+	movw $0x4F02, %ax
+	movw %cx, %bx
+	orw $0x4000, %bx
+	int $0x10
+
+	cmpw $0x004F, %ax
+
+	jne 2b
 
 # Set up paging.
 
@@ -137,7 +207,7 @@ _start:
 	ljmp $8, $bsp_trampoline
 
 #include "../print.S"
-#include "../hang.S"
+#include "../panic.S"
 
 # In: eax - starting page frame;
 #     cx - number of page frames;
@@ -183,6 +253,9 @@ msg_load:
 
 msg_ok:
 	.asciz " OK\r\n"
+
+msg_video_mode:
+	.asciz "Loader: Can not set video mode\r\n"
 
 . = 0x200
 

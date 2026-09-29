@@ -20,6 +20,7 @@
 #include <platform/pc/kernel.h>
 #include <platform/pc/pic.h>
 #include <platform/pc/pit.h>
+#include <platform/pc/vbe.h>
 #include <platform/pc/vga.h>
 
 void init_bsp(void){
@@ -27,6 +28,7 @@ void init_bsp(void){
 	clear_screen();
 	kprintf("shimanauskOS\n");
 	init_mm();
+	init_fb();
 	remap_pic();
 	init_idt();
 	load_idt();
