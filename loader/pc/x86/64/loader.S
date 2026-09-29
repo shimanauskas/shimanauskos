@@ -234,7 +234,7 @@ map:
 .align 0x10
 
 dap:
-	DISK_ADDR_PACKET 3, KERNEL_PADDR, 64
+	DISK_ADDR_PACKET 11, KERNEL_PADDR, 64
 
 .align 0x40
 
@@ -257,7 +257,7 @@ msg_ok:
 msg_video_mode:
 	.asciz "Loader: Can not set video mode\r\n"
 
-. = 0x200
+. = 0x1200
 
 # AP start. Enter long mode.
 
@@ -307,4 +307,4 @@ ap_trampoline:
 
 	jmp *%rax
 
-. = 0x400
+. = 0x1400

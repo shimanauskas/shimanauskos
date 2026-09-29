@@ -120,7 +120,7 @@ void init_aps(void){
 			send_ipi(apic_id, INIT_IPI);
 			sleep(10000);
 
-			send_ipi(apic_id, 8 | STARTUP_IPI);
+			send_ipi(apic_id, 9 | STARTUP_IPI);
 			wait_for_ap(apic_id, 1000);
 
 			if(ticks[apic_id]){

@@ -221,7 +221,7 @@ boot:
 .align 0x10
 
 dap:
-	DISK_ADDR_PACKET 1, 0x7E00, 2
+	DISK_ADDR_PACKET 1, 0x7E00, 10
 
 msg_load:
 	.asciz "MBR: Loading loader..."
@@ -236,7 +236,7 @@ msg_a20:
 
 .skip 6 # Space for disk signature.
 
-PARTITION BOOTABLE, 0x7F, 3, 64
+PARTITION BOOTABLE, 0x7F, 11, 64
 PARTITION 0, 0, 0, 0
 PARTITION 0, 0, 0, 0
 PARTITION 0, 0, 0, 0
