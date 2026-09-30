@@ -50,6 +50,8 @@ void init_fb(void){
 
 	fb.fb = (void *)kbreak;
 	fb.pitch = vbe->pitch;
+	fb.width = vbe->width;
+	fb.height = vbe->height;
 	fb.pixel_width = vbe->bits_per_pixel / 8;
 
 	while(i < fb_size){

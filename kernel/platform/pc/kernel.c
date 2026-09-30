@@ -2,6 +2,7 @@
 #include <stdint.h>
 
 #include <asm.h>
+#include <console.h>
 #include <kernel.h>
 #include <kprintf.h>
 #include <string.h>
@@ -29,6 +30,7 @@ void init_bsp(void){
 	kprintf("shimanauskOS\n");
 	init_mm();
 	init_fb();
+	init_console();
 	remap_pic();
 	init_idt();
 	load_idt();

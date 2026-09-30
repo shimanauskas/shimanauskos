@@ -1,6 +1,8 @@
 typedef struct {
 	uint8_t *fb;
 	unsigned int pitch;
+	unsigned int width;
+	unsigned int height;
 	unsigned int pixel_width;
 } FB;
 
