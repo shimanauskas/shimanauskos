@@ -5,7 +5,7 @@
 FB fb;
 
 void put_pixel(unsigned int x, unsigned int y){
-	unsigned int position = fb.pitch * y + fb.bytes_per_pixel * x;
+	unsigned int position = fb.pitch * y + fb.pixel_width * x;
 
 	fb.fb[position] = 170;
 	fb.fb[position++] = 170;
