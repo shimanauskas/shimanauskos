@@ -21,6 +21,7 @@ KERNEL/platform/pc/OBJ = \
 	kernel/platform/pc/acpi/acpi.o \
 	kernel/platform/pc/acpi/madt.o \
 	kernel/platform/pc/e820.o \
+	kernel/platform/pc/fb.o \
 	kernel/platform/pc/irq.o \
 	kernel/platform/pc/kernel.o \
 	kernel/platform/pc/kprintf.o \
@@ -35,7 +36,6 @@ KERNEL/pc/x86/64/OBJ = \
 	$(KERNEL/platform/pc/OBJ)
 
 KERNEL/OBJ = \
-	kernel/fb.o \
 	kernel/panic.o \
 	kernel/timer.o
 
