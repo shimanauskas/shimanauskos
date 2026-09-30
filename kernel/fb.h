@@ -7,3 +7,4 @@ typedef struct {
 extern FB fb;
 
 void put_pixel(unsigned int x, unsigned int y);
+void draw_char(char c);
