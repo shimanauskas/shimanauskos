@@ -12,7 +12,7 @@ void put_pixel(unsigned int x, unsigned int y){
 	fb.fb[position++] = 170;
 }
 
-void draw_char(char c){
+void draw_char(char c, unsigned int x, unsigned int y){
 	char *font = (char *)0x2000;
 	unsigned int i = 0, j;
 
@@ -21,7 +21,7 @@ void draw_char(char c){
 
 		while(j < 8){
 			if(font[(unsigned char)c * 16 + i] & 1 << 7 >> j){
-				put_pixel(j, i);
+				put_pixel(x + j, y + i);
 			}
 
 			j++;
