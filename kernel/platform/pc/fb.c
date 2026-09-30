@@ -5,9 +5,11 @@
 FB fb;
 
 void put_pixel(unsigned int x, unsigned int y){
-	fb.fb[y * fb.pitch + x * fb.bytes_per_pixel] = 170;
-	fb.fb[y * fb.pitch + x * fb.bytes_per_pixel + 1] = 170;
-	fb.fb[y * fb.pitch + x * fb.bytes_per_pixel + 2] = 170;
+	unsigned int position = fb.pitch * y + fb.bytes_per_pixel * x;
+
+	fb.fb[position] = 170;
+	fb.fb[position++] = 170;
+	fb.fb[position++] = 170;
 }
 
 void draw_char(char c){
