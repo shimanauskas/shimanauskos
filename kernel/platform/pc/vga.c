@@ -47,7 +47,7 @@ void clear_screen(void){
 	cursor();
 }
 
-void print_char(char c){
+void vga_print_char(char c){
 	if(c == '\n'){
 		newline();
 	}else{

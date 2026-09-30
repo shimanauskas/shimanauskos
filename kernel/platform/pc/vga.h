@@ -1,2 +1,2 @@
 void clear_screen(void);
-void print_char(char c);
+void vga_print_char(char c);

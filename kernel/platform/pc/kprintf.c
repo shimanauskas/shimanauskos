@@ -10,7 +10,7 @@ static char lock;
 
 static void print_str(const char *str){
 	while(*str){
-		print_char(*str);
+		vga_print_char(*str);
 		str++;
 	}
 }
@@ -23,7 +23,7 @@ static void print_unsigned(size_t val, size_t radix){
 		print_unsigned(quotient, radix);
 	}
 
-	print_char(digits[val % radix]);
+	vga_print_char(digits[val % radix]);
 }
 
 void kprintf(const char *fmt, ...){
@@ -51,7 +51,7 @@ void kprintf(const char *fmt, ...){
 				print_unsigned(va_arg(args, size_t), 16);
 			}
 		}else{
-			print_char(*fmt);
+			vga_print_char(*fmt);
 		}
 
 		fmt++;
