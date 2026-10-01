@@ -1,13 +1,23 @@
 #include <stdint.h>
+#include <stddef.h>
 
 #include <console.h>
 #include <fb.h>
+#include <string.h>
 
 static unsigned int x, y, width, height;
 
 static void newline(void){
+	unsigned int size = fb.pitch * (fb.height - 16);
 	x = 0;
 	y++;
+
+	if(y >= height){
+		memcpy(fb.fb, fb.fb + fb.pitch * 16, size);
+		y = height - 1;
+	}
+
+	clear_rect(0, fb.height - 16, fb.width, 16);
 }
 
 void print_char(char c){

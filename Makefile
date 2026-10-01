@@ -24,12 +24,10 @@ KERNEL/platform/pc/OBJ = \
 	kernel/platform/pc/fb.o \
 	kernel/platform/pc/irq.o \
 	kernel/platform/pc/kernel.o \
-	kernel/platform/pc/kprintf.o \
 	kernel/platform/pc/pic.o \
 	kernel/platform/pc/pit.o \
 	kernel/platform/pc/vbe.o \
 	kernel/platform/pc/vga.o
-
 KERNEL/pc/x86/64/OBJ = \
 	$(KERNEL/arch/x86/64/OBJ) \
 	$(KERNEL/arch/x86/OBJ) \
@@ -37,6 +35,7 @@ KERNEL/pc/x86/64/OBJ = \
 
 KERNEL/OBJ = \
 	kernel/console.o \
+	kernel/kprintf.o \
 	kernel/panic.o \
 	kernel/timer.o
 

@@ -26,11 +26,10 @@
 
 void init_bsp(void){
 	memset(bss_start, 0, (size_t)(bss_end - bss_start));
-	clear_screen();
-	kprintf("shimanauskOS\n");
 	init_mm();
 	init_fb();
 	init_console();
+	kprintf("shimanauskOS\n");
 	remap_pic();
 	init_idt();
 	load_idt();
