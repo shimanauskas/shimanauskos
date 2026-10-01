@@ -60,5 +60,5 @@ void init_fb(void){
 		i += PAGE_SIZE;
 	}
 
-	memset(fb.fb, 0, fb_size);
+	clear_rect(0, 0, fb.width, fb.height);
 }
