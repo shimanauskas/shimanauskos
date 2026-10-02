@@ -4,14 +4,6 @@
 
 FB fb;
 
-void put_pixel(unsigned int x, unsigned int y){
-	unsigned int position = fb.pitch * y + fb.pixel_width * x;
-
-	fb.fb[position] = 170;
-	fb.fb[position++] = 170;
-	fb.fb[position++] = 170;
-}
-
 void clear_rect(unsigned int x, unsigned int y,
 unsigned int width, unsigned int height){
 	uint8_t *where = &fb.fb[fb.pitch * y + fb.pixel_width * x];
@@ -32,6 +24,14 @@ unsigned int width, unsigned int height){
 		where += fb.pitch;
 		height--;
 	}
+}
+
+void put_pixel(unsigned int x, unsigned int y){
+	unsigned int position = fb.pitch * y + fb.pixel_width * x;
+
+	fb.fb[position] = 170;
+	fb.fb[position++] = 170;
+	fb.fb[position++] = 170;
 }
 
 void draw_char(char c, unsigned int x, unsigned int y){
