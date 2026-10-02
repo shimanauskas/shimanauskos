@@ -9,6 +9,7 @@ static unsigned int x, y, width, height;
 
 static void newline(void){
 	unsigned int size = fb.pitch * (fb.height - 16);
+
 	x = 0;
 	y++;
 
