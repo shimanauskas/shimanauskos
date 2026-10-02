@@ -22,7 +22,6 @@
 #include <platform/pc/pic.h>
 #include <platform/pc/pit.h>
 #include <platform/pc/vbe.h>
-#include <platform/pc/vga.h>
 
 void init_bsp(void){
 	memset(bss_start, 0, (size_t)(bss_end - bss_start));
