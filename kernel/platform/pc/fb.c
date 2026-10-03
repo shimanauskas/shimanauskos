@@ -30,20 +30,18 @@ unsigned int width, unsigned int height){
 
 void clear_rect(unsigned int x, unsigned int y,
 unsigned int width, unsigned int height){
-	uint8_t *where = &fb.bb[fb.width * 4 * y + 4 * x];
+	uint32_t *where = (uint32_t *)&fb.bb[fb.width * 4 * y + 4 * x];
 	unsigned int i = 0, j;
 
 	while(i < height){
 		j = 0;
 
-		while(j < width * 4){
+		while(j < width){
 			where[j] = 0;
-			where[j + 1] = 0;
-			where[j + 2] = 0;
-			j += 4;
+			j++;
 		}
 
-		where += fb.width * 4;
+		where += fb.width;
 		i++;
 	}
 
@@ -51,11 +49,7 @@ unsigned int width, unsigned int height){
 }
 
 void put_pixel(unsigned int x, unsigned int y){
-	unsigned int position = fb.width * y * 4 + 4 * x;
-
-	fb.bb[position] = 170;
-	fb.bb[position++] = 170;
-	fb.bb[position++] = 170;
+	*(uint32_t *)&fb.bb[fb.width * y * 4 + 4 * x] = 0xAAAAAA;
 }
 
 void draw_char(char c, unsigned int x, unsigned int y){
