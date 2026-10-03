@@ -18,6 +18,11 @@ _start:
 	jmp hang
 
 bsp:
+	movl $0x277, %ecx
+	rdmsr
+	orl $0x1000000, %edx
+	wrmsr
+
 	callq init_bsp
 	movq kbreak, %rsp
 	callq kmain

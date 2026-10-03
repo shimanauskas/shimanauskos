@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include <arch/x86/paging.h>
+#include <arch/x86/pmm.h>
 #include <arch/x86/vmm.h>
 
 #include <platform/pc/vbe.h>
@@ -55,8 +56,16 @@ void init_fb(void){
 	fb.pixel_width = vbe->bits_per_pixel / 8;
 
 	while(i < fb_size){
-		map_kbreak(fb_paddr, PAGE_PRESENT_RW);
+		map_kbreak(fb_paddr, PAGE_PRESENT_RW | PAGE_WC);
 		fb_paddr += PAGE_SIZE;
+		i += PAGE_SIZE;
+	}
+
+	fb.bb = (void *)kbreak;
+	i = 0;
+
+	while(i < fb.width * 4 * fb.height){
+		map_kbreak(alloc_frame(), PAGE_PRESENT_RW);
 		i += PAGE_SIZE;
 	}
 

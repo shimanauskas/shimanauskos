@@ -1,5 +1,6 @@
 typedef struct {
 	uint8_t *fb;
+	uint8_t *bb;
 	unsigned int pitch;
 	unsigned int width;
 	unsigned int height;
@@ -8,7 +9,9 @@ typedef struct {
 
 extern FB fb;
 
-void put_pixel(unsigned int x, unsigned int y);
+void update_rect(unsigned int x, unsigned int y,
+unsigned int width, unsigned int height);
 void clear_rect(unsigned int x, unsigned int y,
 unsigned int width, unsigned int height);
+void put_pixel(unsigned int x, unsigned int y);
 void draw_char(char c, unsigned int x, unsigned int y);

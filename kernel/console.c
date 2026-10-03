@@ -8,13 +8,14 @@
 static unsigned int x, y, width, height;
 
 static void newline(void){
-	unsigned int size = fb.pitch * (fb.height - 16);
+	unsigned int size = fb.width * 4 * (fb.height - 16);
 
 	x = 0;
 	y++;
 
 	if(y >= height){
-		memcpy(fb.fb, fb.fb + fb.pitch * 16, size);
+		memcpy(fb.bb, fb.bb + fb.width * 4 * 16, size);
+		update_rect(0, 0, fb.width, fb.height - 16);
 		y = height - 1;
 	}
 

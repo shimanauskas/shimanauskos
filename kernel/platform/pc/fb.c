@@ -4,34 +4,58 @@
 
 FB fb;
 
-void clear_rect(unsigned int x, unsigned int y,
+void update_rect(unsigned int x, unsigned int y,
 unsigned int width, unsigned int height){
-	uint8_t *where = &fb.fb[fb.pitch * y + fb.pixel_width * x];
-	unsigned int n, position;
+	unsigned int fb_position, bb_position;
+	uint8_t *fb_where = &fb.fb[fb.pitch * y + fb.pixel_width * x];
+	uint8_t *bb_where = &fb.bb[fb.width * 4 * y + 4 * x];
 
 	while(height){
-		n = width;
-		position = 0;
+		fb_position = 0;
+		bb_position = 0;
 
-		while(n){
-			where[position] = 0;
-			where[position + 1] = 0;
-			where[position + 2] = 0;
-			position += fb.pixel_width;
-			n--;
+		while(bb_position < width * 4){
+			fb_where[fb_position] = bb_where[bb_position];
+			fb_where[fb_position + 1] = bb_where[bb_position + 1];
+			fb_where[fb_position + 2] = bb_where[bb_position + 2];
+			fb_position += fb.pixel_width;
+			bb_position += 4;
 		}
 
-		where += fb.pitch;
+		fb_where += fb.pitch;
+		bb_where += fb.width * 4;
 		height--;
 	}
 }
 
-void put_pixel(unsigned int x, unsigned int y){
-	unsigned int position = fb.pitch * y + fb.pixel_width * x;
+void clear_rect(unsigned int x, unsigned int y,
+unsigned int width, unsigned int height){
+	uint8_t *where = &fb.bb[fb.width * 4 * y + 4 * x];
+	unsigned int i = 0, j;
 
-	fb.fb[position] = 170;
-	fb.fb[position++] = 170;
-	fb.fb[position++] = 170;
+	while(i < height){
+		j = 0;
+
+		while(j < width * 4){
+			where[j] = 0;
+			where[j + 1] = 0;
+			where[j + 2] = 0;
+			j += 4;
+		}
+
+		where += fb.width * 4;
+		i++;
+	}
+
+	update_rect(x, y, width, height);
+}
+
+void put_pixel(unsigned int x, unsigned int y){
+	unsigned int position = fb.width * y * 4 + 4 * x;
+
+	fb.bb[position] = 170;
+	fb.bb[position++] = 170;
+	fb.bb[position++] = 170;
 }
 
 void draw_char(char c, unsigned int x, unsigned int y){
@@ -51,4 +75,6 @@ void draw_char(char c, unsigned int x, unsigned int y){
 
 		i++;
 	}
+
+	update_rect(x, y, 8, 16);
 }
