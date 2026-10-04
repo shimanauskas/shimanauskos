@@ -19,7 +19,7 @@ static void newline(void){
 		y = height - 1;
 	}
 
-	clear_rect(0, fb.height - 16, fb.width, 16);
+	clear_rect(0, y * 16, fb.width, 16);
 }
 
 void print_char(char c){
