@@ -43,7 +43,8 @@ LIB/OBJ = \
 	lib/align.o \
 	lib/checksum.o \
 	lib/memcpy.o \
-	lib/memset.o
+	lib/memset.o \
+	lib/strnlen.o
 
 LOADER/pc/x86/64/OBJ = \
 	loader/pc/x86/64/loader.o \
