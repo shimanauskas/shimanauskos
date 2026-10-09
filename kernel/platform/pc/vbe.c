@@ -61,13 +61,5 @@ void init_fb(void){
 		i += PAGE_SIZE;
 	}
 
-	fb.bb = (void *)kbreak;
-	i = 0;
-
-	while(i < fb.width * 4 * fb.height){
-		map_kbreak(alloc_frame(), PAGE_PRESENT_RW);
-		i += PAGE_SIZE;
-	}
-
 	clear_rect(0, 0, fb.width, fb.height);
 }

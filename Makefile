@@ -20,6 +20,7 @@ KERNEL/arch/x86/OBJ = \
 KERNEL/platform/pc/OBJ = \
 	kernel/platform/pc/acpi/acpi.o \
 	kernel/platform/pc/acpi/madt.o \
+	kernel/platform/pc/console.o \
 	kernel/platform/pc/e820.o \
 	kernel/platform/pc/fb.o \
 	kernel/platform/pc/irq.o \
@@ -28,13 +29,13 @@ KERNEL/platform/pc/OBJ = \
 	kernel/platform/pc/pit.o \
 	kernel/platform/pc/vbe.o \
 	kernel/platform/pc/vga.o
+
 KERNEL/pc/x86/64/OBJ = \
 	$(KERNEL/arch/x86/64/OBJ) \
 	$(KERNEL/arch/x86/OBJ) \
 	$(KERNEL/platform/pc/OBJ)
 
 KERNEL/OBJ = \
-	kernel/console.o \
 	kernel/kprintf.o \
 	kernel/panic.o \
 	kernel/timer.o
