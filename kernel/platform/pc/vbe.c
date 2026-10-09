@@ -46,7 +46,7 @@ typedef struct {
 
 void init_fb(void){
 	VBE *vbe = (VBE *)0x1200;
-	unsigned int i = 0, fb_size = vbe->pitch * vbe->height;
+	unsigned int i = 0;
 	uint32_t fb_paddr = vbe->fb_paddr;
 
 	fb.fb = (void *)kbreak;
@@ -55,7 +55,7 @@ void init_fb(void){
 	fb.height = vbe->height;
 	fb.pixel_width = vbe->bits_per_pixel / 8;
 
-	while(i < fb_size){
+	while(i < vbe->pitch * vbe->height){
 		map_kbreak(fb_paddr, PAGE_PRESENT_RW | PAGE_WC);
 		fb_paddr += PAGE_SIZE;
 		i += PAGE_SIZE;
