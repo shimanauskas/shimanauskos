@@ -10,5 +10,4 @@ extern FB fb;
 
 void clear_rect(unsigned int x, unsigned int y,
 unsigned int width, unsigned int height);
-void put_pixel(unsigned int x, unsigned int y);
 void draw_char(char c, unsigned int x, unsigned int y);
