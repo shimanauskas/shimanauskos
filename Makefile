@@ -22,7 +22,6 @@ KERNEL/platform/pc/OBJ = \
 	kernel/platform/pc/acpi/madt.o \
 	kernel/platform/pc/console.o \
 	kernel/platform/pc/e820.o \
-	kernel/platform/pc/fb.o \
 	kernel/platform/pc/irq.o \
 	kernel/platform/pc/kernel.o \
 	kernel/platform/pc/pic.o \
@@ -36,6 +35,8 @@ KERNEL/pc/x86/64/OBJ = \
 	$(KERNEL/platform/pc/OBJ)
 
 KERNEL/OBJ = \
+	kernel/fb.o \
+	kernel/font.o \
 	kernel/kprintf.o \
 	kernel/panic.o \
 	kernel/timer.o
@@ -85,7 +86,7 @@ CFLAGS = \
 	-mno-red-zone \
 	-mno-sse \
 	-mno-sse2 \
-	-std=c99
+	-std=c23
 
 all: target target/$(PLATFORM)/$(ARCH)/disk
 

@@ -1,6 +1,7 @@
 #include <stdint.h>
 
 #include <fb.h>
+#include <font.h>
 
 FB fb;
 
@@ -33,7 +34,6 @@ unsigned int width, unsigned int height){
 }
 
 void draw_char(char c, unsigned int x, unsigned int y){
-	char *font = (char *)0x2000;
 	unsigned int i = 0, j;
 
 	while(i < 16){

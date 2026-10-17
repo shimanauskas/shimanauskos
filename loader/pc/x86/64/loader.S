@@ -53,26 +53,6 @@ _start:
 	movw $msg_ok, %si
 	callw print
 
-# Get VGA font.
-
-	pushw %ds
-	pushw %es
-
-	movw $0x1130, %ax
-	movb $6, %bh
-	int $0x10
-
-	pushw %es
-	popw %ds
-	popw %es
-
-	movw %bp, %si
-	movw $0x2000, %di
-	movw $16 * 256 / 4, %cx
-	rep movsl
-
-	popw %ds
-
 # Set video mode.
 
 	movw $0x4F00, %ax
