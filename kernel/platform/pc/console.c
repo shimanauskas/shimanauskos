@@ -45,6 +45,8 @@ static void newline(void){
 }
 
 void print_char(char c){
+	clear_rect(x * 8, y * 16, 8, 16);
+
 	if(c == '\n'){
 		newline();
 	}else{
@@ -55,6 +57,8 @@ void print_char(char c){
 			newline();
 		}
 	}
+
+	draw_char((char)219, x * 8, y * 16);
 }
 
 void init_console(void){
