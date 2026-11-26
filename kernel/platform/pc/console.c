@@ -39,7 +39,7 @@ static void newline(void){
 
 			if(i < height){
 				while(j < line_len(i)){
-					c = buffer[i * width + j];
+					c = buffer[width * i + j];
 					draw_char(c, j, i - 1);
 					j++;
 				}
@@ -58,7 +58,7 @@ void print_char(char c){
 	if(c == '\n'){
 		newline();
 	}else{
-		draw_char(buffer[y * width + x] = c, x, y);
+		draw_char(buffer[width * y + x] = c, x, y);
 		x++;
 
 		if(x >= width){
