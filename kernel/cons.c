@@ -1,6 +1,6 @@
 #include <stddef.h>
 
-#include <console.h>
+#include <cons.h>
 #include <string.h>
 
 static unsigned int x, y;

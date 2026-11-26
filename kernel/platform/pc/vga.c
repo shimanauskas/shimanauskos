@@ -1,7 +1,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <console.h>
+#include <cons.h>
 #include <string.h>
 
 #include <platform/pc/vga.h>

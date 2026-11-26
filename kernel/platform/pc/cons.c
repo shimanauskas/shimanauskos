@@ -1,13 +1,13 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <console.h>
+#include <cons.h>
 
 #include <arch/x86/paging.h>
 #include <arch/x86/pmm.h>
 #include <arch/x86/vmm.h>
 
-void init_console(void){
+void init_cons(void){
 	unsigned int i = 0;
 
 	buffer = (void *)kbreak;

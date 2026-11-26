@@ -1,6 +1,6 @@
 #include <stdint.h>
 
-#include <console.h>
+#include <cons.h>
 #include <fb.h>
 
 void init_fb(void){

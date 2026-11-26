@@ -20,7 +20,7 @@ KERNEL/arch/x86/OBJ = \
 KERNEL/platform/pc/OBJ = \
 	kernel/platform/pc/acpi/acpi.o \
 	kernel/platform/pc/acpi/madt.o \
-	kernel/platform/pc/console.o \
+	kernel/platform/pc/cons.o \
 	kernel/platform/pc/e820.o \
 	kernel/platform/pc/fb.o \
 	kernel/platform/pc/irq.o \
@@ -36,7 +36,7 @@ KERNEL/pc/x86/64/OBJ = \
 	$(KERNEL/platform/pc/OBJ)
 
 KERNEL/OBJ = \
-	kernel/console.o \
+	kernel/cons.o \
 	kernel/fb.o \
 	kernel/font.o \
 	kernel/kprintf.o \

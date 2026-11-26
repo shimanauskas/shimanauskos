@@ -1,7 +1,7 @@
 #include <stdarg.h>
 #include <stddef.h>
 
-#include <console.h>
+#include <cons.h>
 #include <kprintf.h>
 #include <spinlock.h>
 
