@@ -1,5 +1,10 @@
-extern char *buffer;
-extern unsigned int width, height;
+typedef struct {
+	char *buffer;
+	unsigned int width;
+	unsigned int height;
+} CONS;
+
+extern CONS cons;
 
 extern void (*draw_char)(char c, unsigned int x, unsigned int y);
 

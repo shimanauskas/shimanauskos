@@ -3,15 +3,14 @@
 #include <cons.h>
 #include <string.h>
 
-static unsigned int x, y;
+CONS cons;
 
-char *buffer;
-unsigned int width, height;
+static unsigned int x, y;
 
 void (*draw_char)(char c, unsigned int x, unsigned int y);
 
 static unsigned int line_len(unsigned int n){
-	return (unsigned int)strnlen(&buffer[width * n], width);
+	return (unsigned int)strnlen(&cons.buffer[cons.width * n], cons.width);
 }
 
 static void newline(void){
@@ -21,8 +20,8 @@ static void newline(void){
 	x = 0;
 	y++;
 
-	if(y >= height){
-		while(i < height){
+	if(y >= cons.height){
+		while(i < cons.height){
 			j = line_len(i);
 
 			while(j){
@@ -32,18 +31,18 @@ static void newline(void){
 
 			i++;
 
-			if(i < height){
+			if(i < cons.height){
 				while(j < line_len(i)){
-					c = buffer[width * i + j];
+					c = cons.buffer[cons.width * i + j];
 					draw_char(c, j, i - 1);
 					j++;
 				}
 			}
 		}
 
-		y = height - 1;
-		memcpy(buffer, &buffer[width], width * y);
-		memset(&buffer[width * y], 0, line_len(y));
+		y = cons.height - 1;
+		memcpy(cons.buffer, &cons.buffer[cons.width], cons.width * y);
+		memset(&cons.buffer[cons.width * y], 0, line_len(y));
 	}
 }
 
@@ -53,10 +52,10 @@ void print_char(char c){
 	if(c == '\n'){
 		newline();
 	}else{
-		draw_char(buffer[width * y + x] = c, x, y);
+		draw_char(cons.buffer[cons.width * y + x] = c, x, y);
 		x++;
 
-		if(x >= width){
+		if(x >= cons.width){
 			newline();
 		}
 	}

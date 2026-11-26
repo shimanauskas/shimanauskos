@@ -10,9 +10,9 @@
 void init_cons(void){
 	unsigned int i = 0;
 
-	buffer = (void *)kbreak;
+	cons.buffer = (void *)kbreak;
 
-	while(i < width * height){
+	while(i < cons.width * cons.height){
 		map_kbreak(alloc_frame(), PAGE_PRESENT_RW);
 		i += PAGE_SIZE;
 	}

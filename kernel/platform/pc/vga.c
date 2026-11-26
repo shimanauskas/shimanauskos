@@ -19,8 +19,8 @@ void vga_draw_char(char c, unsigned int x, unsigned int y){
 void init_vga(void){
 	memset(vga, 0, WIDTH * HEIGHT * 2);
 
-	width = WIDTH;
-	height = HEIGHT;
+	cons.width = WIDTH;
+	cons.height = HEIGHT;
 
 	draw_char = &vga_draw_char;
 }
