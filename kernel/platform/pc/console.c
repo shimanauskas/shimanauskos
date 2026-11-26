@@ -2,7 +2,6 @@
 #include <stdint.h>
 
 #include <console.h>
-#include <fb.h>
 #include <string.h>
 
 #include <arch/x86/paging.h>
@@ -10,7 +9,11 @@
 #include <arch/x86/vmm.h>
 
 static char *buffer;
-static unsigned int x, y, width, height;
+static unsigned int x, y;
+
+unsigned int width, height;
+
+void (*draw_char)(char c, unsigned int x, unsigned int y);
 
 static unsigned int line_len(unsigned int n){
 	return (unsigned int)strnlen(&buffer[width * n], width);
@@ -25,14 +28,19 @@ static void newline(void){
 
 	if(y >= height){
 		while(i < height){
-			clear_rect(0, i * 16, line_len(i) * 8, 16);
+			j = line_len(i);
+
+			while(j){
+				draw_char(0, j, i);
+				j--;
+			}
+
 			i++;
-			j = 0;
 
 			if(i < height){
 				while(j < line_len(i)){
 					c = buffer[i * width + j];
-					draw_char(c, j * 8, i * 16 - 16);
+					draw_char(c, j, i - 1);
 					j++;
 				}
 			}
@@ -45,12 +53,12 @@ static void newline(void){
 }
 
 void print_char(char c){
-	clear_rect(x * 8, y * 16, 8, 16);
+	draw_char(0, x, y);
 
 	if(c == '\n'){
 		newline();
 	}else{
-		draw_char(buffer[y * width + x] = c, x * 8, y * 16);
+		draw_char(buffer[y * width + x] = c, x, y);
 		x++;
 
 		if(x >= width){
@@ -58,15 +66,13 @@ void print_char(char c){
 		}
 	}
 
-	draw_char((char)219, x * 8, y * 16);
+	draw_char((char)219, x, y);
 }
 
 void init_console(void){
 	unsigned int i = 0;
 
 	buffer = (void *)kbreak;
-	width = fb.width / 8;
-	height = fb.height / 16;
 
 	while(i < width * height){
 		map_kbreak(alloc_frame(), PAGE_PRESENT_RW);

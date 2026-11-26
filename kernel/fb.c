@@ -33,15 +33,17 @@ unsigned int width, unsigned int height){
 	}
 }
 
-void draw_char(char c, unsigned int x, unsigned int y){
+void fb_draw_char(char c, unsigned int x, unsigned int y){
 	unsigned int i = 0, j;
+
+	clear_rect(x * 8, y * 16, 8, 16);
 
 	while(i < 16){
 		j = 0;
 
 		while(j < 8){
 			if(font[(unsigned char)c * 16 + i] & 1 << 7 >> j){
-				put_pixel(x + j, y + i);
+				put_pixel(x * 8 + j, y * 16 + i);
 			}
 
 			j++;

@@ -1,6 +1,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
+#include <console.h>
 #include <fb.h>
 #include <string.h>
 
@@ -54,6 +55,11 @@ void init_fb(void){
 	fb.width = vbe->width;
 	fb.height = vbe->height;
 	fb.pixel_width = vbe->bits_per_pixel / 8;
+
+	width = fb.width / 8;
+	height = fb.height / 16;
+
+	draw_char = &fb_draw_char;
 
 	while(i < vbe->pitch * vbe->height){
 		map_kbreak(fb_paddr, PAGE_PRESENT_RW | PAGE_WC);

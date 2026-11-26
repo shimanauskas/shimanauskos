@@ -1,2 +1,2 @@
-void clear_screen(void);
-void vga_print_char(char c);
+void vga_draw_char(char c, unsigned int x, unsigned int y);
+void init_vga(void);
