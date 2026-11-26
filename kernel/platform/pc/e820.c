@@ -64,6 +64,12 @@ void init_mm(void){
 	uint64_t frame, entry_end;
 
 	validate_e820();
+	frame = 0x30000;
+
+	while(frame < 0x80000){
+		free_frame(frame);
+		frame += PAGE_SIZE;
+	}
 
 	while(entry->type){
 		if(entry->type == 1 && entry->acpi == 1){
