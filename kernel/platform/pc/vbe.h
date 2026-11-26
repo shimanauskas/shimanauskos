@@ -1,1 +1,1 @@
-void init_fb(void);
+void init_vbe(void);

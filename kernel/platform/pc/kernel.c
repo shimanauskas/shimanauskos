@@ -3,6 +3,7 @@
 
 #include <asm.h>
 #include <console.h>
+#include <fb.h>
 #include <kernel.h>
 #include <kprintf.h>
 #include <string.h>
@@ -26,6 +27,7 @@
 void init_bsp(void){
 	memset(bss_start, 0, (size_t)(bss_end - bss_start));
 	init_mm();
+	init_vbe();
 	init_fb();
 	init_console();
 	kprintf("shimanauskOS\n");

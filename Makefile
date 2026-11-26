@@ -22,6 +22,7 @@ KERNEL/platform/pc/OBJ = \
 	kernel/platform/pc/acpi/madt.o \
 	kernel/platform/pc/console.o \
 	kernel/platform/pc/e820.o \
+	kernel/platform/pc/fb.o \
 	kernel/platform/pc/irq.o \
 	kernel/platform/pc/kernel.o \
 	kernel/platform/pc/pic.o \
