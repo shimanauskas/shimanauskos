@@ -1,3 +1,4 @@
+extern char zero_page[];
 extern size_t kbreak;
 
 void *map_page(size_t vaddr, uint64_t paddr, uint64_t flags);

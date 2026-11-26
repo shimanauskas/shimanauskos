@@ -12,7 +12,6 @@
 #include <arch/x86/apic.h>
 #include <arch/x86/cpu.h>
 #include <arch/x86/idt.h>
-#include <arch/x86/layout.h>
 #include <arch/x86/paging.h>
 #include <arch/x86/pmm.h>
 #include <arch/x86/vmm.h>
@@ -23,6 +22,8 @@
 #include <platform/pc/pic.h>
 #include <platform/pc/pit.h>
 #include <platform/pc/vbe.h>
+
+extern char bss_start[], bss_end[];
 
 void init_bsp(void){
 	memset(bss_start, 0, (size_t)(bss_end - bss_start));
