@@ -3,10 +3,8 @@
 
 #include <console.h>
 #include <fb.h>
-#include <string.h>
 
 #include <arch/x86/paging.h>
-#include <arch/x86/pmm.h>
 #include <arch/x86/vmm.h>
 
 #include <platform/pc/vbe.h>
