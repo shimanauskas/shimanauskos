@@ -191,6 +191,15 @@ _start:
 
 	popw %ds
 
+# Disable VGA cursor.
+
+	movb $0xA, %al
+	movw $0x3D4, %dx
+	outb %al, %dx
+	movb $0x20, %al
+	incb %dl
+	outb %al, %dx
+
 # Enter long mode.
 
 	movl $PAE, %eax
