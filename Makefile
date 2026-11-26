@@ -36,6 +36,7 @@ KERNEL/pc/x86/64/OBJ = \
 	$(KERNEL/platform/pc/OBJ)
 
 KERNEL/OBJ = \
+	kernel/console.o \
 	kernel/fb.o \
 	kernel/font.o \
 	kernel/kprintf.o \

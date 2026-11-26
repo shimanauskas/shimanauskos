@@ -1,3 +1,4 @@
+extern char *buffer;
 extern unsigned int width, height;
 
 extern void (*draw_char)(char c, unsigned int x, unsigned int y);
