@@ -124,6 +124,15 @@ _start:
 
 	jne 2b
 
+# Disable VGA cursor.
+
+	movb $0xA, %al
+	movw $0x3D4, %dx
+	outb %al, %dx
+	movb $0x20, %al
+	incb %dl
+	outb %al, %dx
+
 # Set up paging.
 
 	pushw %ds
@@ -190,15 +199,6 @@ _start:
 	movl $PAGING_BASE + FRAME_STACK_PML1 | PAGE_PRESENT_RW, (%di)
 
 	popw %ds
-
-# Disable VGA cursor.
-
-	movb $0xA, %al
-	movw $0x3D4, %dx
-	outb %al, %dx
-	movb $0x20, %al
-	incb %dl
-	outb %al, %dx
 
 # Enter long mode.
 
