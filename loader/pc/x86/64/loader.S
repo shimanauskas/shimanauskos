@@ -6,32 +6,32 @@
 
 .set SIG_VESA, 0x41534556
 
-.set LFB_SUPPORTED, (1 << 7)
+.set LFB_SUPPORTED, 1 << 7
 
 .set PAGING_BASE, 0x20000
 
 .set PML4, 0
 
 .set BOTTOM_PML3, PAGE_SIZE
-.set BOTTOM_PML2, (PAGE_SIZE * 2)
-.set BOTTOM_PML1, (PAGE_SIZE * 3)
+.set BOTTOM_PML2, PAGE_SIZE * 2
+.set BOTTOM_PML1, PAGE_SIZE * 3
 
-.set TOP_PML3, (PAGE_SIZE * 4)
+.set TOP_PML3, PAGE_SIZE * 4
 
-.set KERNEL_PML2, (PAGE_SIZE * 5)
-.set KERNEL_PML1, (PAGE_SIZE * 6)
+.set KERNEL_PML2, PAGE_SIZE * 5
+.set KERNEL_PML1, PAGE_SIZE * 6
 
-.set FRAME_STACK_PML2, (PAGE_SIZE * 7)
-.set FRAME_STACK_PML1, (PAGE_SIZE * 8)
+.set FRAME_STACK_PML2, PAGE_SIZE * 7
+.set FRAME_STACK_PML1, PAGE_SIZE * 8
 
-.set PAE, (1 << 5) # Physical Address Extension.
+.set PAE, 1 << 5 # Physical Address Extension.
 
 .set EFER, 0xC0000080 # Extended Feature Enable Register.
-.set LME, (1 << 8) # Long Mode Enable.
+.set LME, 1 << 8 # Long Mode Enable.
 
 .set PE, 1 # Protected Mode Enable.
-.set WP, (1 << 16) # Write Protect.
-.set PG, (1 << 31) # Paging.
+.set WP, 1 << 16 # Write Protect.
+.set PG, 1 << 31 # Paging.
 
 .global _start
 
