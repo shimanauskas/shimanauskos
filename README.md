@@ -1,6 +1,6 @@
 # shimanauskOS
 
-A public-domain hobby operating system.
+A public-domain hobby operating system for BIOS-based x86-64 PCs.
 
 ## How to run
 
