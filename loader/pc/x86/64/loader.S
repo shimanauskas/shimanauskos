@@ -8,6 +8,8 @@
 
 .set LFB_SUPPORTED, 1 << 7
 
+.set PAT, 0x277 # Page Attribute Table.
+
 .set PAGING_BASE, 0x20000
 
 .set PML4, 0
@@ -132,6 +134,13 @@ _start:
 	movb $0x20, %al
 	incb %dl
 	outb %al, %dx
+
+# Set up write-combining caching.
+
+	movl $PAT, %ecx
+	rdmsr
+	orl $0x1000000, %edx
+	wrmsr
 
 # Set up paging.
 
