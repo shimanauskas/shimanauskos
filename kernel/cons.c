@@ -5,10 +5,10 @@
 #include <spinlock.h>
 #include <string.h>
 
-CONS cons;
-
-static char lock;
 static unsigned int x, y;
+static char lock;
+
+CONS cons;
 
 void (*draw_char)(char c, unsigned int x, unsigned int y);
 
