@@ -1,6 +1,6 @@
 #include <stddef.h>
 
-#include <kprintf.h>
+#include <cons.h>
 
 #include <arch/x86/exceptions.h>
 

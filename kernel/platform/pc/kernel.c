@@ -5,7 +5,6 @@
 #include <cons.h>
 #include <fb.h>
 #include <kernel.h>
-#include <kprintf.h>
 #include <string.h>
 #include <timer.h>
 

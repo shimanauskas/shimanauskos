@@ -38,7 +38,6 @@ KERNEL/OBJ = \
 	kernel/cons.o \
 	kernel/fb.o \
 	kernel/font.o \
-	kernel/kprintf.o \
 	kernel/panic.o \
 	kernel/timer.o
 

@@ -1,7 +1,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <kprintf.h>
+#include <cons.h>
 
 #include <arch/x86/apic.h>
 #include <arch/x86/port_io.h>

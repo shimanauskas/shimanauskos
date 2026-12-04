@@ -1,5 +1,5 @@
 #include <asm.h>
-#include <kprintf.h>
+#include <cons.h>
 #include <panic.h>
 
 void panic(const char *msg){

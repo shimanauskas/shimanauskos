@@ -1,10 +1,13 @@
+#include <stdarg.h>
 #include <stddef.h>
 
 #include <cons.h>
+#include <spinlock.h>
 #include <string.h>
 
 CONS cons;
 
+static char lock;
 static unsigned int x, y;
 
 void (*draw_char)(char c, unsigned int x, unsigned int y);
@@ -61,4 +64,58 @@ void print_char(char c){
 	}
 
 	draw_char((char)219, x, y);
+}
+
+static void print_str(const char *str){
+	while(*str){
+		print_char(*str);
+		str++;
+	}
+}
+
+static void print_unsigned(size_t val, size_t radix){
+	char digits[] = "0123456789ABCDEF";
+	size_t quotient = val / radix;
+
+	if(quotient){
+		print_unsigned(quotient, radix);
+	}
+
+	print_char(digits[val % radix]);
+}
+
+void kprintf(const char *fmt, ...){
+	va_list args;
+
+	va_start(args, fmt);
+
+	acquire(&lock);
+
+	while(*fmt){
+		if(*fmt == '%'){
+			fmt++;
+
+			switch(*fmt){
+			case 's':
+				print_str(va_arg(args, char *));
+
+				break;
+			case 'u':
+				print_unsigned(va_arg(args, size_t), 10);
+
+				break;
+			case 'X':
+				print_str("0x");
+				print_unsigned(va_arg(args, size_t), 16);
+			}
+		}else{
+			print_char(*fmt);
+		}
+
+		fmt++;
+	}
+
+	release(&lock);
+
+	va_end(args);
 }
