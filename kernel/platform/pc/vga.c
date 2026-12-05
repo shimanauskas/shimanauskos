@@ -12,7 +12,7 @@
 
 static uint16_t *vga = (uint16_t *)0xB8000;
 
-void vga_draw_char(char c, unsigned int x, unsigned int y){
+static void vga_draw_char(char c, unsigned int x, unsigned int y){
 	vga[WIDTH * y + x] = (unsigned char)c | COLOR;
 }
 

@@ -49,7 +49,7 @@ static void newline(void){
 	}
 }
 
-void print_char(char c){
+static void print_char(char c){
 	draw_char(0, x, y);
 
 	if(c == '\n'){

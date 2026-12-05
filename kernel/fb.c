@@ -14,7 +14,7 @@ static void put_pixel(unsigned int x, unsigned int y){
 	where[2] = 0xAA;
 }
 
-void clear_rect(unsigned int x, unsigned int y,
+static void clear_rect(unsigned int x, unsigned int y,
 unsigned int width, unsigned int height){
 	uint8_t *where = &fb.fb[fb.pitch * y + fb.pixel_width * x];
 	unsigned int i = 0, j;
@@ -34,7 +34,7 @@ unsigned int width, unsigned int height){
 	}
 }
 
-void fb_draw_char(char c, unsigned int x, unsigned int y){
+static void fb_draw_char(char c, unsigned int x, unsigned int y){
 	unsigned int i = 0, j;
 
 	clear_rect(x * 8, y * 16, 8, 16);
