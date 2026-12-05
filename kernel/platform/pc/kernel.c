@@ -4,7 +4,6 @@
 #include <asm.h>
 #include <cons.h>
 #include <fb.h>
-#include <kernel.h>
 #include <string.h>
 #include <timer.h>
 
@@ -17,10 +16,13 @@
 
 #include <platform/pc/acpi/acpi.h>
 #include <platform/pc/e820.h>
-#include <platform/pc/kernel.h>
 #include <platform/pc/pic.h>
 #include <platform/pc/pit.h>
 #include <platform/pc/vbe.h>
+
+void init_bsp(void);
+void init_ap(void);
+void kmain(void);
 
 extern char bss_start[], bss_end[];
 

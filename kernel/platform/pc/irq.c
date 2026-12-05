@@ -6,10 +6,11 @@
 #include <arch/x86/apic.h>
 #include <arch/x86/port_io.h>
 
-#include <platform/pc/irq.h>
 #include <platform/pc/pic.h>
 #include <platform/pc/pit.h>
 #include <platform/pc/ps2.h>
+
+void irq_dispatch(unsigned int n);
 
 static void irq_common(unsigned int n){
 	kprintf("IRQ %X\n", n);
