@@ -7,10 +7,7 @@
 
 .code64
 
-hang:
-	hlt
-
-	jmp hang
+#include <arch/x86/hang.S>
 
 spin_hint:
 	pause

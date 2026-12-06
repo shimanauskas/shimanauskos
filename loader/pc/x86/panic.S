@@ -5,4 +5,4 @@ panic:
 
 # Fallthrough.
 
-#include "hang.S"
+#include <arch/x86/hang.S>

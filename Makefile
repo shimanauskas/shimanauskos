@@ -94,7 +94,7 @@ all: target target/$(PLATFORM)/$(ARCH)/disk
 	$(CC) -c -o $*.o $(CFLAGS) $*.c
 
 %.o: %.S
-	$(CC) -c -o $*.o -Ikernel $*.S
+	$(CC) -c -o $*.o -Ilib $*.S
 
 lib/lib.a: $(LIB/OBJ)
 	$(AR) -rs lib/lib.a $(LIB/OBJ)
