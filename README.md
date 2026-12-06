@@ -2,6 +2,8 @@
 
 A public-domain hobby operating system for BIOS-based x86-64 PCs.
 
+It is intended to be able to be ported.
+
 ## How to run
 
 If you're on a Debian-based x86-64 Linux distribution, first install
