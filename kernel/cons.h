@@ -1,5 +1,5 @@
 typedef struct {
-	char *buffer;
+	char *buf;
 	unsigned int width;
 	unsigned int height;
 } CONS;

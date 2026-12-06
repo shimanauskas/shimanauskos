@@ -13,7 +13,7 @@ CONS cons;
 void (*draw_char)(char c, unsigned int x, unsigned int y);
 
 static unsigned int line_len(unsigned int n){
-	return (unsigned int)strnlen(&cons.buffer[cons.width * n], cons.width);
+	return (unsigned int)strnlen(&cons.buf[cons.width * n], cons.width);
 }
 
 static void newline(void){
@@ -36,7 +36,7 @@ static void newline(void){
 
 			if(i < cons.height){
 				while(j < line_len(i)){
-					c = cons.buffer[cons.width * i + j];
+					c = cons.buf[cons.width * i + j];
 					draw_char(c, j, i - 1);
 					j++;
 				}
@@ -44,8 +44,8 @@ static void newline(void){
 		}
 
 		y = cons.height - 1;
-		memcpy(cons.buffer, &cons.buffer[cons.width], cons.width * y);
-		memset(&cons.buffer[cons.width * y], 0, line_len(y));
+		memcpy(cons.buf, &cons.buf[cons.width], cons.width * y);
+		memset(&cons.buf[cons.width * y], 0, line_len(y));
 	}
 }
 
@@ -55,7 +55,7 @@ static void print_char(char c){
 	if(c == '\n'){
 		newline();
 	}else{
-		draw_char(cons.buffer[cons.width * y + x] = c, x, y);
+		draw_char(cons.buf[cons.width * y + x] = c, x, y);
 		x++;
 
 		if(x >= cons.width){

@@ -47,7 +47,7 @@ void init_vbe(void){
 	unsigned int i = 0;
 	uint32_t fb_paddr = vbe->fb_paddr;
 
-	fb.fb = (void *)kbreak;
+	fb.buf = (void *)kbreak;
 	fb.pitch = vbe->pitch;
 	fb.width = vbe->width;
 	fb.height = vbe->height;

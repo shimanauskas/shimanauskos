@@ -1,5 +1,5 @@
 typedef struct {
-	uint8_t *fb;
+	uint8_t *buf;
 	unsigned int pitch;
 	unsigned int width;
 	unsigned int height;
