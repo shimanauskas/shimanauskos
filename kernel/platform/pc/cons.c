@@ -8,7 +8,7 @@
 #include <arch/x86/vmm.h>
 
 void init_cons(void){
-	unsigned int i = 0;
+	uint32_t i = 0;
 
 	cons.buf = (void *)kbreak;
 

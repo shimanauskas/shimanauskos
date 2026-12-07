@@ -1,3 +1,5 @@
+#include <stdint.h>
+
 #include <asm.h>
 #include <cons.h>
 #include <panic.h>

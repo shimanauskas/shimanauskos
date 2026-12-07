@@ -1,9 +1,9 @@
 typedef struct {
 	uint8_t *buf;
-	unsigned int pitch;
-	unsigned int width;
-	unsigned int height;
-	unsigned int pixel_width;
+	uint32_t pitch;
+	uint32_t width;
+	uint32_t height;
+	uint32_t pixel_width;
 } FB;
 
 extern FB fb;

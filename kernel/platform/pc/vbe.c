@@ -44,8 +44,7 @@ typedef struct {
 
 void init_vbe(void){
 	VBE *vbe = (VBE *)0x1200;
-	unsigned int i = 0;
-	uint32_t fb_paddr = vbe->fb_paddr;
+	uint32_t i = 0, fb_paddr = vbe->fb_paddr;
 
 	fb.buf = (void *)kbreak;
 	fb.pitch = vbe->pitch;

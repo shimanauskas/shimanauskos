@@ -1,7 +1,7 @@
 typedef struct {
 	char *buf;
-	unsigned int width;
-	unsigned int height;
+	uint32_t width;
+	uint32_t height;
 } CONS;
 
 extern CONS cons;
