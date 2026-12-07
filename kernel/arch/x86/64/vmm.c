@@ -72,6 +72,7 @@ uint64_t unmap_page(uint64_t vaddr){
 	uint64_t frame = pml1[pml1_index(vaddr)];
 
 	pml1[pml1_index(vaddr)] = 0;
+	invalidate_page((void *)vaddr);
 
 	if(table_empty(&pml1[pml1_index(vaddr)])){
 		free_frame(pml2[pml2_index(vaddr)]);
@@ -90,8 +91,6 @@ uint64_t unmap_page(uint64_t vaddr){
 			}
 		}
 	}
-
-	invalidate_page((void *)vaddr);
 
 	return frame;
 }
