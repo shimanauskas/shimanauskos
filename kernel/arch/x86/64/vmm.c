@@ -76,14 +76,17 @@ uint64_t unmap_page(uint64_t vaddr){
 	if(table_empty(&pml1[pml1_index(vaddr)])){
 		free_frame(pml2[pml2_index(vaddr)]);
 		pml2[pml2_index(vaddr)] = 0;
+		invalidate_page(&pml1[pml1_index(vaddr)]);
 
 		if(table_empty(&pml2[pml2_index(vaddr)])){
 			free_frame(pml3[pml3_index(vaddr)]);
 			pml3[pml3_index(vaddr)] = 0;
+			invalidate_page(&pml2[pml2_index(vaddr)]);
 
 			if(table_empty(&pml3[pml3_index(vaddr)])){
 				free_frame(pml4[pml4_index(vaddr)]);
 				pml4[pml4_index(vaddr)] = 0;
+				invalidate_page(&pml3[pml3_index(vaddr)]);
 			}
 		}
 	}
