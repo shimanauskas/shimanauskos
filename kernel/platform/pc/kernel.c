@@ -43,6 +43,9 @@ void init_bsp(void){
 	parse_acpi();
 	init_bsp_lapic();
 	init_aps();
+
+	// Allocate BSP stack.
+
 	map_kbreak(alloc_frame(), PAGE_PRESENT_RW);
 
 	interrupts_off();

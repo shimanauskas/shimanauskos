@@ -9,6 +9,8 @@
 
 #include <platform/pc/e820.h>
 
+// We assume a terminating null entry.
+
 typedef struct {
 	uint64_t start;
 	uint64_t size;

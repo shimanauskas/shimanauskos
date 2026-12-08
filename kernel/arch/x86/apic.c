@@ -97,7 +97,7 @@ void init_bsp_lapic(void){
 		set_timer = &set_lapic_timer;
 		wait = &lapic_timer_wait;
 	}else{
-		// Map dummy local APIC to read 0 as local APIC ID.
+		// Map dummy local APIC to read zero as local APIC ID.
 
 		lapic = map_kbreak(alloc_frame(), PAGE_PRESENT);
 	}
@@ -115,6 +115,8 @@ void init_aps(void){
 		apic_id = apic_ids[i];
 
 		if(apic_id != lapic_id()){
+			// Allocate AP stack.
+
 			map_kbreak(alloc_frame(), PAGE_PRESENT_RW);
 
 			send_ipi(apic_id, INIT_IPI);

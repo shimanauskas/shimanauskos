@@ -210,6 +210,8 @@ boot:
 2:
 	cld
 
+	# Add a terminating null entry.
+
 	xorl %eax, %eax
 	movw $24 / 4, %cx
 	rep stosl
