@@ -4,7 +4,8 @@
 #include <checksum.h>
 
 uint8_t checksum(const void *src, size_t n){
-	uint8_t sum = 0, *s = (uint8_t *)src;
+	const uint8_t *s = (uint8_t *)src;
+	uint8_t sum = 0;
 
 	while(n){
 		sum = (uint8_t)(sum + *s);

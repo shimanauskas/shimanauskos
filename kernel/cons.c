@@ -75,8 +75,8 @@ static void print_str(const char *str){
 }
 
 static void print_unsigned(size_t val, size_t radix){
-	char digits[] = "0123456789ABCDEF";
-	size_t quotient = val / radix;
+	const char digits[] = "0123456789ABCDEF";
+	const size_t quotient = val / radix;
 
 	if(quotient){
 		print_unsigned(quotient, radix);
