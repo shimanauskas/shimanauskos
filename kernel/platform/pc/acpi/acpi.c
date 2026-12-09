@@ -31,9 +31,9 @@ typedef struct {
 	uint8_t reserved[3];
 } XSDP;
 
-static void *find_rsdp(size_t addr, size_t end){
-	RSDP *rsdp;
-	XSDP *xsdp;
+static size_t find_rsdp(size_t addr, size_t end){
+	const RSDP *rsdp;
+	const XSDP *xsdp;
 	uint8_t sum;
 
 	while(addr < end){
@@ -52,7 +52,7 @@ static void *find_rsdp(size_t addr, size_t end){
 			}
 
 			if(sum == 0){
-				return rsdp;
+				return (size_t)rsdp;
 			}
 		}
 
@@ -136,8 +136,8 @@ void parse_acpi(void){
 	const unsigned int ebda = (unsigned int) *(uint16_t *)0x40E << 4;
 	const size_t old_kbreak = kbreak;
 
-	if(!(rsdp = find_rsdp(ebda, ebda + 1024))){
-		rsdp = find_rsdp(0xE0000, 0x100000);
+	if(!(rsdp = (RSDP *)find_rsdp(ebda, ebda + 1024))){
+		rsdp = (RSDP *)find_rsdp(0xE0000, 0x100000);
 	}
 
 	if(!rsdp){
