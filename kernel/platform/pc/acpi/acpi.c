@@ -101,8 +101,8 @@ static void handle_sdts(uint64_t sdt_paddr){
 }
 
 static void handle_rsdt(const SDTHeader *rsdt){
-	unsigned int n = (rsdt->size - (unsigned int)sizeof(SDTHeader)) / 4;
 	const uint32_t *sdts = (uint32_t *)((size_t)rsdt + sizeof(SDTHeader));
+	unsigned int n = (rsdt->size - (unsigned int)sizeof(SDTHeader)) / 4;
 
 	if(rsdt->sig != SIG_RSDT){
 		panic("RSDT signature not valid");
@@ -116,8 +116,8 @@ static void handle_rsdt(const SDTHeader *rsdt){
 }
 
 static void handle_xsdt(const SDTHeader *xsdt){
-	unsigned int n = (xsdt->size - (unsigned int)sizeof(SDTHeader)) / 8;
 	const uint64_t *sdts = (uint64_t *)((size_t)xsdt + sizeof(SDTHeader));
+	unsigned int n = (xsdt->size - (unsigned int)sizeof(SDTHeader)) / 8;
 
 	if(xsdt->sig != SIG_XSDT){
 		panic("XSDT signature not valid");
