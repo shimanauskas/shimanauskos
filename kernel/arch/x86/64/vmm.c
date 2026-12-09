@@ -117,9 +117,8 @@ uint64_t unmap_kbreak(void){
 }
 
 void change_page_permissions(const void *vaddr, uint64_t flags){
-	const uint64_t entry = pml1[pml1_index((uint64_t)vaddr)];
+	uint64_t *entry = &pml1[pml1_index((uint64_t)vaddr)];
 
-	pml1[pml1_index((uint64_t)vaddr)] = align_down(entry, PAGE_SIZE);
-	pml1[pml1_index((uint64_t)vaddr)] |= flags;
+	*entry = align_down(*entry, PAGE_SIZE) | flags;
 	invalidate_page(vaddr);
 }
