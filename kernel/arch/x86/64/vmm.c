@@ -34,9 +34,11 @@ static uint64_t pml4_index(uint64_t vaddr){
 	return (vaddr & VADDR_MASK) >> 39;
 }
 
-static int table_empty(uint64_t *vaddr){
-	uint64_t *entry = (uint64_t *)align_down((size_t)vaddr, PAGE_SIZE);
+static int table_empty(const uint64_t *vaddr){
+	const uint64_t *entry;
 	unsigned int n = PAGE_SIZE / sizeof(*entry);
+
+	entry = (uint64_t *)align_down((size_t)vaddr, PAGE_SIZE);
 
 	while(n){
 		if(*entry & PAGE_PRESENT){
@@ -69,7 +71,7 @@ void *map_page(uint64_t vaddr, uint64_t paddr, uint64_t flags){
 }
 
 uint64_t unmap_page(uint64_t vaddr){
-	uint64_t frame = pml1[pml1_index(vaddr)];
+	const uint64_t frame = pml1[pml1_index(vaddr)];
 
 	pml1[pml1_index(vaddr)] = 0;
 	invalidate_page((void *)vaddr);
@@ -96,7 +98,7 @@ uint64_t unmap_page(uint64_t vaddr){
 }
 
 void *map_kbreak(uint64_t frame, uint64_t flags){
-	uint64_t ret = kbreak;
+	const uint64_t ret = kbreak;
 
 	if(kbreak == 0){
 		panic("Out of kernel address space");
@@ -114,10 +116,10 @@ uint64_t unmap_kbreak(void){
 	return unmap_page(kbreak);
 }
 
-void change_page_permissions(void *vaddr, uint64_t flags){
-	uint64_t frame;
+void change_page_permissions(const void *vaddr, uint64_t flags){
+	const uint64_t entry = pml1[pml1_index((uint64_t)vaddr)];
 
-	frame = align_down(pml1[pml1_index((uint64_t)vaddr)], PAGE_SIZE);
-	pml1[pml1_index((uint64_t)vaddr)] = frame | flags;
+	pml1[pml1_index((uint64_t)vaddr)] = align_down(entry, PAGE_SIZE);
+	pml1[pml1_index((uint64_t)vaddr)] |= flags;
 	invalidate_page(vaddr);
 }

@@ -35,10 +35,10 @@ typedef struct {
 } MADTEntry5;
 
 void handle_madt(const SDTHeader *sdt){
-	MADTHeader *madt_header = (MADTHeader *)sdt;
-	MADTEntry *madt_entry;
-	MADTEntry0 *madt_entry0;
-	MADTEntry5 *madt_entry5;
+	const MADTHeader *madt_header = (MADTHeader *)sdt;
+	const MADTEntry *madt_entry;
+	const MADTEntry0 *madt_entry0;
+	const MADTEntry5 *madt_entry5;
 	size_t addr = (size_t)madt_header + sizeof(MADTHeader);
 
 	lapic_frame = madt_header->addr;

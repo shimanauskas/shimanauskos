@@ -1,2 +1,2 @@
-void invalidate_page(void *vaddr);
+void invalidate_page(const void *vaddr);
 void load_idt(void);

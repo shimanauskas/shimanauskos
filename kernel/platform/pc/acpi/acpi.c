@@ -31,7 +31,7 @@ typedef struct {
 	uint8_t reserved[3];
 } XSDP;
 
-static void *find_rsdp(size_t addr, const size_t end){
+static void *find_rsdp(size_t addr, size_t end){
 	RSDP *rsdp;
 	XSDP *xsdp;
 	uint8_t sum;
@@ -63,7 +63,7 @@ static void *find_rsdp(size_t addr, const size_t end){
 }
 
 static void *map_sdt(uint64_t sdt_paddr){
-	SDTHeader *sdt = (SDTHeader *)(kbreak + (sdt_paddr & PAGE_MASK));
+	const SDTHeader *sdt = (SDTHeader *)(kbreak + (sdt_paddr & PAGE_MASK));
 
 	while(kbreak < (size_t)sdt + sizeof(SDTHeader)){
 		map_kbreak(sdt_paddr, PAGE_PRESENT);
@@ -86,8 +86,8 @@ static void *map_sdt(uint64_t sdt_paddr){
 	return (void *)sdt;
 }
 
-static void handle_sdts(const uint64_t sdt_paddr){
-	SDTHeader *sdt = (SDTHeader *)map_sdt(sdt_paddr);
+static void handle_sdts(uint64_t sdt_paddr){
+	const SDTHeader *sdt = (SDTHeader *)map_sdt(sdt_paddr);
 
 	switch(sdt->sig){
 	case SIG_APIC:
@@ -102,7 +102,7 @@ static void handle_sdts(const uint64_t sdt_paddr){
 
 static void handle_rsdt(const SDTHeader *rsdt){
 	unsigned int n = (rsdt->size - (unsigned int)sizeof(SDTHeader)) / 4;
-	uint32_t *sdts = (uint32_t *)((size_t)rsdt + sizeof(SDTHeader));
+	const uint32_t *sdts = (uint32_t *)((size_t)rsdt + sizeof(SDTHeader));
 
 	if(rsdt->sig != SIG_RSDT){
 		panic("RSDT signature not valid");
@@ -117,7 +117,7 @@ static void handle_rsdt(const SDTHeader *rsdt){
 
 static void handle_xsdt(const SDTHeader *xsdt){
 	unsigned int n = (xsdt->size - (unsigned int)sizeof(SDTHeader)) / 8;
-	uint64_t *sdts = (uint64_t *)((size_t)xsdt + sizeof(SDTHeader));
+	const uint64_t *sdts = (uint64_t *)((size_t)xsdt + sizeof(SDTHeader));
 
 	if(xsdt->sig != SIG_XSDT){
 		panic("XSDT signature not valid");
@@ -131,10 +131,10 @@ static void handle_xsdt(const SDTHeader *xsdt){
 }
 
 void parse_acpi(void){
-	RSDP *rsdp;
-	XSDP *xsdp;
-	unsigned int ebda = (unsigned int) *(uint16_t *)0x40E << 4;
-	size_t old_kbreak = kbreak;
+	const RSDP *rsdp;
+	const XSDP *xsdp;
+	const unsigned int ebda = (unsigned int) *(uint16_t *)0x40E << 4;
+	const size_t old_kbreak = kbreak;
 
 	if(!(rsdp = find_rsdp(ebda, ebda + 1024))){
 		rsdp = find_rsdp(0xE0000, 0x100000);

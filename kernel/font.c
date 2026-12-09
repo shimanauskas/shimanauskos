@@ -1,6 +1,6 @@
 #include <stdint.h>
 
-uint8_t font[4096] = {
+const uint8_t font[4096] = {
 	0b00000000,
 	0b00000000,
 	0b00000000,

@@ -42,8 +42,8 @@ static void sort_e820(void){
 }
 
 static void validate_e820(void){
-	E820Entry *entry_a = (E820Entry *)0x500;
-	E820Entry *entry_b = entry_a + 1;
+	const E820Entry *entry_a = (E820Entry *)0x500;
+	const E820Entry *entry_b = entry_a + 1;
 
 	sort_e820();
 
@@ -62,7 +62,7 @@ static void validate_e820(void){
 }
 
 void init_mm(void){
-	E820Entry *entry = (E820Entry *)0x500;
+	const E820Entry *entry = (E820Entry *)0x500;
 	uint64_t frame, entry_end;
 
 	validate_e820();

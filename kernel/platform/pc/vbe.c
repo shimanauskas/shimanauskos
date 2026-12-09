@@ -43,7 +43,7 @@ typedef struct {
 } VBE;
 
 void init_vbe(void){
-	VBE *vbe = (VBE *)0x1200;
+	const VBE *vbe = (VBE *)0x1200;
 	uint32_t i = 0, fb_paddr = vbe->fb_paddr;
 
 	fb.buf = (void *)kbreak;
