@@ -50,7 +50,7 @@ void init_fb(void){
 	fb.height = vbe->height;
 	fb.pixel_width = vbe->bits_per_pixel / 8;
 
-	while(i < vbe->pitch * vbe->height){
+	while(i < fb.pitch * fb.height){
 		map_kbreak(fb_paddr, PAGE_PRESENT_RW | PAGE_WC);
 		fb_paddr += PAGE_SIZE;
 		i += PAGE_SIZE;
