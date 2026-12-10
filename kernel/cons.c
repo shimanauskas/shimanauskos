@@ -25,16 +25,12 @@ static void newline(void){
 
 	if(y >= cons.height){
 		while(i < cons.height){
-			j = line_len(i);
-
-			while(j){
-				draw_char(0, j, i);
-				j--;
-			}
-
+			clear_rect(0, i * 16, line_len(i) * 8, 16);
 			i++;
 
 			if(i < cons.height){
+				j = 0;
+
 				while(j < line_len(i)){
 					c = cons.buf[cons.width * i + j];
 					draw_char(c, j, i - 1);
