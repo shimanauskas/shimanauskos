@@ -126,15 +126,6 @@ _start:
 
 	jne 2b
 
-# Disable VGA cursor.
-
-	movb $0xA, %al
-	movw $0x3D4, %dx
-	outb %al, %dx
-	movb $0x20, %al
-	incb %dl
-	outb %al, %dx
-
 # Set up write-combining caching.
 
 	movl $PAT, %ecx

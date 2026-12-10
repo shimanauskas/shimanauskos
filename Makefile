@@ -26,8 +26,7 @@ KERNEL/platform/pc/OBJ = \
 	kernel/platform/pc/kernel.o \
 	kernel/platform/pc/pic.o \
 	kernel/platform/pc/pit.o \
-	kernel/platform/pc/vbe.o \
-	kernel/platform/pc/vga.o
+	kernel/platform/pc/vbe.o
 
 KERNEL/pc/x86/64/OBJ = \
 	$(KERNEL/arch/x86/64/OBJ) \

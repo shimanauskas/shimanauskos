@@ -6,7 +6,5 @@ typedef struct {
 
 extern CONS cons;
 
-extern void (*draw_char)(char c, unsigned int x, unsigned int y);
-
 void kprintf(const char *fmt, ...);
 void init_cons(void);

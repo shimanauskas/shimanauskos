@@ -3,6 +3,7 @@
 #include <stdint.h>
 
 #include <cons.h>
+#include <fb.h>
 #include <spinlock.h>
 #include <string.h>
 
@@ -10,8 +11,6 @@ static unsigned int x, y;
 static char lock;
 
 CONS cons;
-
-void (*draw_char)(char c, unsigned int x, unsigned int y);
 
 static unsigned int line_len(unsigned int n){
 	return (unsigned int)strnlen(&cons.buf[cons.width * n], cons.width);

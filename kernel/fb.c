@@ -34,7 +34,7 @@ unsigned int width, unsigned int height){
 	}
 }
 
-static void fb_draw_char(char c, unsigned int x, unsigned int y){
+void draw_char(char c, unsigned int x, unsigned int y){
 	unsigned int i = 0, j;
 
 	clear_rect(x * 8, y * 16, 8, 16);
@@ -59,6 +59,4 @@ void init_fb(void){
 
 	cons.width = fb.width / 8;
 	cons.height = fb.height / 16;
-
-	draw_char = &fb_draw_char;
 }

@@ -8,4 +8,5 @@ typedef struct {
 
 extern FB fb;
 
+void draw_char(char c, unsigned int x, unsigned int y);
 void init_fb(void);
