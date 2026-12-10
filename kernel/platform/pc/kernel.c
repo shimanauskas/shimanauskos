@@ -18,7 +18,6 @@
 #include <platform/pc/e820.h>
 #include <platform/pc/pic.h>
 #include <platform/pc/pit.h>
-#include <platform/pc/vbe.h>
 
 void init_bsp(void);
 void init_ap(void);
@@ -31,7 +30,6 @@ void init_bsp(void){
 	memset(bss_start, 0, (size_t)(bss_end - bss_start));
 	remap_pic();
 	init_mm();
-	init_vbe();
 	init_fb();
 	init_cons();
 	kprintf("shimanauskOS\n");

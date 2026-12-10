@@ -6,8 +6,6 @@
 #include <arch/x86/paging.h>
 #include <arch/x86/vmm.h>
 
-#include <platform/pc/vbe.h>
-
 typedef struct {
 	uint16_t attributes;
 	uint8_t window_a;
@@ -42,7 +40,7 @@ typedef struct {
 	uint8_t unused[212];
 } VBE;
 
-void init_vbe(void){
+void init_fb(void){
 	const VBE *vbe = (VBE *)0x1200;
 	uint32_t i = 0, fb_paddr = vbe->fb_paddr;
 
@@ -57,4 +55,6 @@ void init_vbe(void){
 		fb_paddr += PAGE_SIZE;
 		i += PAGE_SIZE;
 	}
+
+	clear_rect(0, 0, fb.width, fb.height);
 }
