@@ -6,9 +6,7 @@
 #include <timer.h>
 
 #include <arch/x86/apic.h>
-#include <arch/x86/paging.h>
-#include <arch/x86/pmm.h>
-#include <arch/x86/vmm.h>
+#include <arch/x86/mm.h>
 
 #define LAPIC_ID (0x20 / 4)
 #define LAPIC_SPURIOUS (0xF0 / 4)

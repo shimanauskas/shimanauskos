@@ -4,8 +4,7 @@
 #include <align.h>
 #include <panic.h>
 
-#include <arch/x86/paging.h>
-#include <arch/x86/pmm.h>
+#include <arch/x86/mm.h>
 
 #include <platform/pc/boot.h>
 

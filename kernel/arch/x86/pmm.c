@@ -6,9 +6,7 @@
 #include <string.h>
 
 #include <arch/x86/cpu.h>
-#include <arch/x86/paging.h>
-#include <arch/x86/pmm.h>
-#include <arch/x86/vmm.h>
+#include <arch/x86/mm.h>
 
 extern uint64_t frame_stack_start[];
 

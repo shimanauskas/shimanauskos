@@ -4,9 +4,7 @@
 #include <cons.h>
 #include <fb.h>
 
-#include <arch/x86/paging.h>
-#include <arch/x86/pmm.h>
-#include <arch/x86/vmm.h>
+#include <arch/x86/mm.h>
 
 void init_cons(void){
 	uint32_t i = 0;

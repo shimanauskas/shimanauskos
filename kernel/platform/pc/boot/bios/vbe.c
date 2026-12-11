@@ -3,8 +3,7 @@
 
 #include <fb.h>
 
-#include <arch/x86/paging.h>
-#include <arch/x86/vmm.h>
+#include <arch/x86/mm.h>
 
 #include <platform/pc/boot.h>
 

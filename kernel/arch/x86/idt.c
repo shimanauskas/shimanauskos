@@ -2,9 +2,7 @@
 #include <stdint.h>
 
 #include <arch/x86/idt.h>
-#include <arch/x86/paging.h>
-#include <arch/x86/pmm.h>
-#include <arch/x86/vmm.h>
+#include <arch/x86/mm.h>
 
 #define TRAP_GATE 0xF
 #define INTERRUPT_GATE 0xE

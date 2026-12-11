@@ -5,9 +5,7 @@
 #include <panic.h>
 
 #include <arch/x86/cpu.h>
-#include <arch/x86/paging.h>
-#include <arch/x86/pmm.h>
-#include <arch/x86/vmm.h>
+#include <arch/x86/mm.h>
 
 #define VADDR_MASK 0xFFFFFFFFFFFF
 

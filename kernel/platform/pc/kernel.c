@@ -10,9 +10,7 @@
 #include <arch/x86/apic.h>
 #include <arch/x86/cpu.h>
 #include <arch/x86/idt.h>
-#include <arch/x86/paging.h>
-#include <arch/x86/pmm.h>
-#include <arch/x86/vmm.h>
+#include <arch/x86/mm.h>
 
 #include <platform/pc/acpi/acpi.h>
 #include <platform/pc/boot.h>
