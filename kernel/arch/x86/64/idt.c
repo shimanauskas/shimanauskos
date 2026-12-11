@@ -13,7 +13,7 @@ typedef struct {
 } IDTGate;
 
 void set_idt_gate(const void *isr, unsigned int n, uint8_t type_attr){
-	IDTGate *idt_gate = (IDTGate *)(idt + sizeof(IDTGate) * n);
+	IDTGate *idt_gate = (IDTGate *)&idt[sizeof(IDTGate) * n];
 
 	idt_gate->offset_low = (uint16_t)((uint64_t)isr & 0xFFFF);
 	idt_gate->segment = 8;
