@@ -1,5 +1,6 @@
 ARCH = x86/64
 PLATFORM = pc
+FIRMWARE = bios
 
 KERNEL/arch/x86/64/OBJ = \
 	kernel/arch/x86/64/entry.o \
@@ -17,16 +18,19 @@ KERNEL/arch/x86/OBJ = \
 	kernel/arch/x86/idt.o \
 	kernel/arch/x86/pmm.o
 
+KERNEL/platform/pc/boot/bios = \
+	kernel/platform/pc/boot/bios/e820.o \
+	kernel/platform/pc/boot/bios/vbe.o
+
 KERNEL/platform/pc/OBJ = \
+	$(KERNEL/platform/pc/boot/$(FIRMWARE)) \
 	kernel/platform/pc/acpi/acpi.o \
 	kernel/platform/pc/acpi/madt.o \
 	kernel/platform/pc/cons.o \
-	kernel/platform/pc/e820.o \
 	kernel/platform/pc/irq.o \
 	kernel/platform/pc/kernel.o \
 	kernel/platform/pc/pic.o \
-	kernel/platform/pc/pit.o \
-	kernel/platform/pc/vbe.o
+	kernel/platform/pc/pit.o
 
 KERNEL/pc/x86/64/OBJ = \
 	$(KERNEL/arch/x86/64/OBJ) \

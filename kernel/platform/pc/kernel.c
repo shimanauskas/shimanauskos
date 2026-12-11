@@ -15,7 +15,7 @@
 #include <arch/x86/vmm.h>
 
 #include <platform/pc/acpi/acpi.h>
-#include <platform/pc/e820.h>
+#include <platform/pc/boot.h>
 #include <platform/pc/pic.h>
 #include <platform/pc/pit.h>
 

@@ -6,6 +6,8 @@
 #include <arch/x86/paging.h>
 #include <arch/x86/vmm.h>
 
+#include <platform/pc/boot.h>
+
 typedef struct {
 	uint16_t attributes;
 	uint8_t window_a;

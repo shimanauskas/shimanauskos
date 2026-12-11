@@ -7,7 +7,7 @@
 #include <arch/x86/paging.h>
 #include <arch/x86/pmm.h>
 
-#include <platform/pc/e820.h>
+#include <platform/pc/boot.h>
 
 // We assume a terminating null entry.
 
