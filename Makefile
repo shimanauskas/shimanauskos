@@ -40,13 +40,13 @@ KERNEL/pc/x86/64/OBJ = \
 KERNEL/OBJ = \
 	kernel/cons.o \
 	kernel/fb.o \
-	kernel/font.o \
 	kernel/panic.o \
 	kernel/timer.o
 
 LIB/OBJ = \
 	lib/align.o \
 	lib/checksum.o \
+	lib/font.o \
 	lib/memcpy.o \
 	lib/memset.o \
 	lib/strnlen.o
