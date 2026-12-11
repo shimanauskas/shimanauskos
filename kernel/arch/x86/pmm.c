@@ -13,7 +13,7 @@
 extern uint64_t frame_stack_start[];
 
 static uint64_t *frame_stack = frame_stack_start;
-static uint64_t frame_stack_page = (uint64_t)frame_stack_start;
+static size_t frame_stack_page = (size_t)frame_stack_start;
 
 uint64_t alloc_frame(void){
 	uint64_t frame;
@@ -22,7 +22,7 @@ uint64_t alloc_frame(void){
 		panic("Out of memory");
 	}
 
-	if((uint64_t)frame_stack > frame_stack_page + PAGE_SIZE){
+	if(frame_stack > (uint64_t *)(frame_stack_page + PAGE_SIZE)){
 		frame = unmap_page(frame_stack_page);
 		frame_stack_page += PAGE_SIZE;
 	}else{
@@ -31,14 +31,14 @@ uint64_t alloc_frame(void){
 	}
 
 	frame = align_down(frame, PAGE_SIZE);
-	invalidate_page(map_page((uint64_t)zero_page, frame, PAGE_PRESENT_RW));
+	invalidate_page(map_page((size_t)zero_page, frame, PAGE_PRESENT_RW));
 	memset(zero_page, 0, PAGE_SIZE);
 
 	return frame;
 }
 
 void free_frame(uint64_t frame){
-	if((uint64_t)frame_stack == frame_stack_page){
+	if(frame_stack == (uint64_t *)frame_stack_page){
 		frame_stack_page -= PAGE_SIZE;
 		map_page(frame_stack_page, frame, PAGE_PRESENT_RW);
 	}else{
