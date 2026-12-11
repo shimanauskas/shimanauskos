@@ -8,7 +8,7 @@ print:
 0:
 	cld
 	lodsb
-	orb %al, %al
+	testb %al, %al
 
 	jz 1f
 
