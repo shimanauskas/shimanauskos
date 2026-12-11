@@ -34,11 +34,11 @@ static uint64_t pml4_index(uint64_t vaddr){
 	return (vaddr & VADDR_MASK) >> 39;
 }
 
-static int table_empty(const uint64_t *vaddr){
+static int table_empty(const uint64_t *table){
 	const uint64_t *entry;
 	unsigned int n = PAGE_SIZE / sizeof(*entry);
 
-	entry = (uint64_t *)align_down((size_t)vaddr, PAGE_SIZE);
+	entry = (uint64_t *)align_down((size_t)table, PAGE_SIZE);
 
 	while(n){
 		if(*entry & PAGE_PRESENT){
@@ -97,17 +97,17 @@ uint64_t unmap_page(uint64_t vaddr){
 	return frame;
 }
 
-void *map_kbreak(uint64_t frame, uint64_t flags){
-	const uint64_t ret = kbreak;
+void *map_kbreak(uint64_t paddr, uint64_t flags){
+	const uint64_t vaddr = kbreak;
 
 	if(kbreak == 0){
 		panic("Out of kernel address space");
 	}
 
-	map_page(kbreak, frame, flags);
+	map_page(kbreak, paddr, flags);
 	kbreak += PAGE_SIZE;
 
-	return (void *)ret;
+	return (void *)vaddr;
 }
 
 uint64_t unmap_kbreak(void){
