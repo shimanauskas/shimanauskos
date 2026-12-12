@@ -1,7 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <align.h>
 #include <panic.h>
 #include <string.h>
 
@@ -28,7 +27,7 @@ uint64_t alloc_frame(void){
 		frame_stack++;
 	}
 
-	frame = align_down(frame, PAGE_SIZE);
+	frame &= (uint64_t)~PAGE_MASK;
 	invalidate_page(map_page((size_t)zero_page, frame, PAGE_PRESENT_RW));
 	memset(zero_page, 0, PAGE_SIZE);
 

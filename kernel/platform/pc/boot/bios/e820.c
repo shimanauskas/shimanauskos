@@ -74,9 +74,9 @@ void init_mm(void){
 
 	while(entry->type){
 		if(entry->type == 1 && entry->acpi == 1){
-			frame = align_up(entry->start, PAGE_SIZE);
+			frame = align(entry->start, PAGE_SIZE);
 			entry_end = entry->start + entry->size;
-			entry_end = align_down(entry_end, PAGE_SIZE);
+			entry_end &= (uint64_t)~PAGE_MASK;
 
 			if(frame < 0x100000){
 				frame = 0x100000;

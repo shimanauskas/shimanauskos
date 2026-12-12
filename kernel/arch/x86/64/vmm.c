@@ -1,7 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <align.h>
 #include <panic.h>
 
 #include <arch/x86/cpu.h>
@@ -36,7 +35,7 @@ static int table_empty(const uint64_t *table){
 	const uint64_t *entry;
 	unsigned int n = PAGE_SIZE / sizeof(*entry);
 
-	entry = (uint64_t *)align_down((size_t)table, PAGE_SIZE);
+	entry = (uint64_t *)((uint64_t)table & (uint64_t)~PAGE_MASK);
 
 	while(n){
 		if(*entry & PAGE_PRESENT){
@@ -63,7 +62,7 @@ void *map_page(uint64_t vaddr, uint64_t paddr, uint64_t flags){
 		pml2[pml2_index(vaddr)] = alloc_frame() | PAGE_PRESENT_RW;
 	}
 
-	pml1[pml1_index(vaddr)] = align_down(paddr, PAGE_SIZE) | flags;
+	pml1[pml1_index(vaddr)] = (paddr & (uint64_t)~PAGE_MASK) | flags;
 
 	return (void *)vaddr;
 }
@@ -117,6 +116,6 @@ uint64_t unmap_kbreak(void){
 void change_page_permissions(const void *vaddr, uint64_t flags){
 	uint64_t *entry = &pml1[pml1_index((uint64_t)vaddr)];
 
-	*entry = align_down(*entry, PAGE_SIZE) | flags;
+	*entry = (*entry & (uint64_t)~PAGE_MASK) | flags;
 	invalidate_page(vaddr);
 }
