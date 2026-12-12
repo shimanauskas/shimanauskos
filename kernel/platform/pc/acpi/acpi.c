@@ -8,58 +8,11 @@
 
 #include <platform/pc/acpi/acpi.h>
 #include <platform/pc/acpi/madt.h>
+#include <platform/pc/boot.h>
 
-#define SIG_RSD_PTR_ 0x2052545020445352
 #define SIG_RSDT 0x54445352
 #define SIG_XSDT 0x54445358
 #define SIG_APIC 0x43495041
-
-typedef struct {
-	uint64_t sig;
-	uint8_t sum;
-	char oem_id[6];
-	uint8_t revision;
-	uint32_t rsdt;
-} RSDP;
-
-typedef struct {
-	RSDP rsdp;
-	uint32_t size;
-	uint64_t xsdt;
-	uint8_t sum;
-	uint8_t reserved[3];
-} XSDP;
-
-static size_t find_rsdp(size_t addr, size_t end){
-	const RSDP *rsdp;
-	const XSDP *xsdp;
-	uint8_t sum;
-
-	while(addr < end){
-		rsdp = (RSDP *)addr;
-
-		if(rsdp->sig == SIG_RSD_PTR_){
-			sum = checksum(rsdp, sizeof(RSDP));
-
-			if(sum == 0 && rsdp->revision >= 2){
-				xsdp = (XSDP *)rsdp;
-				sum = (uint8_t)~sum;
-
-				if(xsdp->size >= sizeof(XSDP)){
-					sum = checksum(xsdp, xsdp->size);
-				}
-			}
-
-			if(sum == 0){
-				return (size_t)rsdp;
-			}
-		}
-
-		addr += 16;
-	}
-
-	return 0;
-}
 
 static void *map_sdt(uint64_t sdt_paddr){
 	const SDTHeader *sdt = (SDTHeader *)(kbreak + (sdt_paddr & PAGE_MASK));
@@ -132,14 +85,9 @@ static void handle_xsdt(const SDTHeader *xsdt){
 void parse_acpi(void){
 	const RSDP *rsdp;
 	const XSDP *xsdp;
-	const unsigned int ebda = (unsigned int) *(uint16_t *)0x40E << 4;
 	const size_t old_kbreak = kbreak;
 
-	if(!(rsdp = (RSDP *)find_rsdp(ebda, ebda + 1024))){
-		rsdp = (RSDP *)find_rsdp(0xE0000, 0x100000);
-	}
-
-	if(!rsdp){
+	if(!(rsdp = find_rsdp())){
 		panic("RSDP/XSDP not found");
 	}
 

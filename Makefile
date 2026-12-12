@@ -20,6 +20,7 @@ KERNEL/arch/x86/OBJ = \
 
 KERNEL/platform/pc/boot/bios = \
 	kernel/platform/pc/boot/bios/e820.o \
+	kernel/platform/pc/boot/bios/rsdp.o \
 	kernel/platform/pc/boot/bios/vbe.o
 
 KERNEL/platform/pc/OBJ = \
