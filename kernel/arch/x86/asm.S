@@ -7,7 +7,7 @@
 
 .code64
 
-#include <arch/x86/hang.S>
+#include <arch/x86/hang.inc>
 
 spin_hint:
 	pause

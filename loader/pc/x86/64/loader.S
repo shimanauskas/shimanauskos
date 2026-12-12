@@ -1,6 +1,6 @@
 #include <arch/x86/paging.h>
 
-#include "../dap.S"
+#include "../dap.inc"
 
 .set KERNEL_PADDR, 0x10000
 
@@ -221,8 +221,8 @@ _start:
 
 	ljmp $8, $bsp_trampoline
 
-#include "../print.S"
-#include "../panic.S"
+#include "../print.inc"
+#include "../panic.inc"
 
 # In: eax - starting page frame;
 #     cx - number of page frames;

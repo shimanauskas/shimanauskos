@@ -1,6 +1,6 @@
 #include <platform/pc/ps2.h>
 
-#include "dap.S"
+#include "dap.inc"
 
 .set BOOTABLE, 0x80
 
@@ -24,8 +24,8 @@ _start:
 
 .skip 79 # Space for a full DOS 7.1 Extended BIOS Parameter Block for FAT32.
 
-#include "print.S"
-#include "panic.S"
+#include "print.inc"
+#include "panic.inc"
 
 # Out: ax - A20 status flag.
 
