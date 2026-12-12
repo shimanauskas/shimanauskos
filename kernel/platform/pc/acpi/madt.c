@@ -5,8 +5,7 @@
 
 #include <arch/x86/apic.h>
 
-#include <platform/pc/acpi/acpi.h>
-#include <platform/pc/acpi/madt.h>
+#include <platform/pc/acpi.h>
 
 #define ENABLED 1
 
@@ -34,7 +33,7 @@ typedef struct {
 	uint64_t addr_override;
 } MADTEntry5;
 
-void handle_madt(const SDTHeader *sdt){
+void parse_madt(const SDTHeader *sdt){
 	const MADTHeader *madt_header = (MADTHeader *)sdt;
 	const MADTEntry *madt_entry;
 	const MADTEntry0 *madt_entry0;

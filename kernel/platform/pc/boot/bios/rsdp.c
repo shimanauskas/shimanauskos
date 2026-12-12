@@ -3,7 +3,7 @@
 
 #include <checksum.h>
 
-#include <platform/pc/acpi/acpi.h>
+#include <platform/pc/acpi.h>
 #include <platform/pc/boot.h>
 
 #define SIG_RSD_PTR_ 0x2052545020445352

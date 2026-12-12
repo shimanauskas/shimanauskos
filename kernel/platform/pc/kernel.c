@@ -12,7 +12,7 @@
 #include <arch/x86/idt.h>
 #include <arch/x86/mm.h>
 
-#include <platform/pc/acpi/acpi.h>
+#include <platform/pc/acpi.h>
 #include <platform/pc/boot.h>
 #include <platform/pc/pic.h>
 #include <platform/pc/pit.h>

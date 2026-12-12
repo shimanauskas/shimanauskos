@@ -26,4 +26,5 @@ typedef struct {
 	uint32_t creator_revision;
 } SDTHeader;
 
+void parse_madt(const SDTHeader *sdt);
 void parse_acpi(void);

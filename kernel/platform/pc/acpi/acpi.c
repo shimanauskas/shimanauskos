@@ -6,8 +6,7 @@
 
 #include <arch/x86/mm.h>
 
-#include <platform/pc/acpi/acpi.h>
-#include <platform/pc/acpi/madt.h>
+#include <platform/pc/acpi.h>
 #include <platform/pc/boot.h>
 
 #define SIG_RSDT 0x54445352
@@ -38,12 +37,12 @@ static void *map_sdt(uint64_t sdt_paddr){
 	return (void *)sdt;
 }
 
-static void handle_sdts(uint64_t sdt_paddr){
+static void parse_sdts(uint64_t sdt_paddr){
 	const SDTHeader *sdt = (SDTHeader *)map_sdt(sdt_paddr);
 
 	switch(sdt->sig){
 	case SIG_APIC:
-		handle_madt((void *)sdt);
+		parse_madt((void *)sdt);
 
 		break;
 
@@ -52,7 +51,7 @@ static void handle_sdts(uint64_t sdt_paddr){
 	}
 }
 
-static void handle_rsdt(const SDTHeader *rsdt){
+static void parse_rsdt(const SDTHeader *rsdt){
 	const uint32_t *sdts = (uint32_t *)((size_t)rsdt + sizeof(SDTHeader));
 	unsigned int n = (rsdt->size - (unsigned int)sizeof(SDTHeader)) / 4;
 
@@ -61,13 +60,13 @@ static void handle_rsdt(const SDTHeader *rsdt){
 	}
 
 	while(n){
-		handle_sdts(*sdts);
+		parse_sdts(*sdts);
 		sdts++;
 		n--;
 	}
 }
 
-static void handle_xsdt(const SDTHeader *xsdt){
+static void parse_xsdt(const SDTHeader *xsdt){
 	const uint64_t *sdts = (uint64_t *)((size_t)xsdt + sizeof(SDTHeader));
 	unsigned int n = (xsdt->size - (unsigned int)sizeof(SDTHeader)) / 8;
 
@@ -76,7 +75,7 @@ static void handle_xsdt(const SDTHeader *xsdt){
 	}
 
 	while(n){
-		handle_sdts(*sdts);
+		parse_sdts(*sdts);
 		sdts++;
 		n--;
 	}
@@ -92,10 +91,10 @@ void parse_acpi(void){
 	}
 
 	if(rsdp->revision < 2){
-		handle_rsdt(map_sdt(rsdp->rsdt));
+		parse_rsdt(map_sdt(rsdp->rsdt));
 	}else{
 		xsdp = (XSDP *)rsdp;
-		handle_xsdt(map_sdt(xsdp->xsdt));
+		parse_xsdt(map_sdt(xsdp->xsdt));
 	}
 
 	while(old_kbreak < kbreak){
