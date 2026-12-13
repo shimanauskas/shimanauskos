@@ -21,11 +21,7 @@ void init_bsp(void);
 void init_ap(void);
 void kmain(void);
 
-extern const char bss_end[];
-extern char bss_start[];
-
 void init_bsp(void){
-	memset(bss_start, 0, (size_t)(bss_end - bss_start));
 	remap_pic();
 	init_mm();
 	init_fb();

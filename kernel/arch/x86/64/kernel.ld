@@ -14,11 +14,7 @@ SECTIONS{
 		*(.data*)
 	}
 
-	bss_start = .;
-
 	.bss : {
 		*(.bss*)
 	}
-
-	bss_end = .;
 }

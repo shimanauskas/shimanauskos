@@ -66,9 +66,10 @@ _start:
 	movw $KERNEL_PADDR >> 4, %ax
 	movw %ax, %es
 
-	movw 54, %ax # Program header entry size.
+	movw 54, %dx # Program header entry size.
 	movw 56, %cx # Number of entries in the program header.
 	movw 32, %si # Program header offset.
+	xorb %al, %al
 
 	jcxz 1f
 
@@ -78,13 +79,25 @@ _start:
 
 	movw 16(%si), %di # Virtual address of the segment.
 	movw 32(%si), %cx # Size of the segment in the file.
-	movw 8(%si), %si # Segment offset in the file.
-	rep movsb
 
+	pushw %di
+	pushw %cx
+
+	movw 8(%si), %si # Segment offset in the file.
+	rep movsb # Relocate segment.
+
+	popw %cx
+	popw %di
 	popw %si
+
+	addw %cx, %di
+	movw 40(%si), %cx # Size of the segment in the memory.
+	subw 32(%si), %cx
+	rep stosb # Clear uninitialized memory.
+
 	popw %cx
 
-	addw %ax, %si
+	addw %dx, %si
 
 	loop 0b
 
