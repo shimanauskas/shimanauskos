@@ -189,10 +189,10 @@ boot:
 	xorl %ebx, %ebx
 	movw $0x500, %di
 
-1:
+0:
 	cmpw $0x1000 - 24 * 2, %di
 
-	jg 2f
+	jg 1f
 
 	movl $0xE820, %eax
 	movl $24, %ecx # Requested entry size.
@@ -200,14 +200,14 @@ boot:
 	movl $1, 20(%di) # Force valid entry in case we get 20 bytes.
 	int $0x15
 
-	jc 2f
+	jc 1f
 
 	addw $24, %di
 	testl %ebx, %ebx
 
-	jnz 1b
+	jnz 0b
 
-2:
+1:
 	cld
 
 	# Add a terminating null entry.
