@@ -3,6 +3,7 @@
 #include "../dap.inc"
 
 .set KERNEL_PADDR, 0x10000
+.set ELF_PADDR, 0x30000
 
 .set SIG_VESA, 0x41534556
 
@@ -54,6 +55,42 @@ _start:
 
 	movw $msg_ok, %si
 	callw print
+
+# Parse ELF.
+
+	pushw %ds
+	pushw %es
+
+	movw $ELF_PADDR >> 4, %ax
+	movw %ax, %ds
+	movw $KERNEL_PADDR >> 4, %ax
+	movw %ax, %es
+
+	movw 54, %ax # Program header entry size.
+	movw 56, %cx # Number of entries in the program header.
+	movw 32, %si # Program header offset.
+
+	jcxz 1f
+
+0:
+	pushw %cx
+	pushw %si
+
+	movw 16(%si), %di # Virtual address of the segment.
+	movw 32(%si), %cx # Size of the segment in the file.
+	movw 8(%si), %si # Segment offset in the file.
+	rep movsb
+
+	popw %si
+	popw %cx
+
+	addw %ax, %si
+
+	loop 0b
+
+1:
+	popw %es
+	popw %ds
 
 # Set video mode.
 
@@ -249,7 +286,7 @@ map:
 .align 0x10
 
 dap:
-	DISK_ADDR_PACKET 11, KERNEL_PADDR, 64
+	DISK_ADDR_PACKET 11, ELF_PADDR, 64
 
 .align 0x40
 

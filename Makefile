@@ -116,9 +116,9 @@ target/pc/x86/64/loader: loader/pc/x86/64/loader.o
 
 target/pc/x86/64/kernel: $(KERNEL/pc/x86/64/OBJ) $(KERNEL/OBJ) lib/lib.a \
 kernel/arch/x86/64/kernel.ld
-	$(LD) -o target/pc/x86/64/kernel --fatal-warnings --oformat binary \
-	-T kernel/arch/x86/64/kernel.ld $(KERNEL/pc/x86/64/OBJ) $(KERNEL/OBJ) \
-	lib/lib.a
+	$(LD) -o target/pc/x86/64/kernel --fatal-warnings \
+	--oformat elf64-little -T kernel/arch/x86/64/kernel.ld \
+	$(KERNEL/pc/x86/64/OBJ) $(KERNEL/OBJ) lib/lib.a
 
 target/pc/x86/64/disk: target/pc/x86/mbr target/pc/x86/64/loader \
 target/pc/x86/64/kernel
