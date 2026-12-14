@@ -114,7 +114,7 @@ boot:
 	movw %ax, %ds
 	movw %ax, %es
 	movw %ax, %ss
-	movw $0x7C00, %sp
+	movl $0x7C00, %esp
 
 	pushw %dx # Save boot drive number.
 
