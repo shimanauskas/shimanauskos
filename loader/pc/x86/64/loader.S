@@ -245,7 +245,7 @@ _start:
 	movw 60, %cx # Number of section header entries.
 	movw 40, %si # Section header address.
 
-	jcxz 2f
+	jcxz 3f
 
 0:
 	pushw %ax
@@ -254,7 +254,7 @@ _start:
 
 	testb $2, 8(%si)
 
-	jz 1f
+	jz 2f
 
 	movw 16(%si), %di # Section virtual address.
 	movw %di, %cx
@@ -262,7 +262,14 @@ _start:
 	andw $~PAGE_MASK, %di
 	movzx %di, %eax
 	shrw $9, %di
-	addl $KERNEL_PADDR | PAGE_PRESENT_RW, %eax
+	addl $KERNEL_PADDR | PAGE_PRESENT, %eax
+	testb $1, 8(%si)
+
+	jz 1f
+
+	orw $PAGE_RW, %ax
+
+1:
 	addw $KERNEL_PML1, %di
 	addw 32(%si), %cx # Section size.
 	addw $PAGE_SIZE - 1, %cx
@@ -272,7 +279,7 @@ _start:
 
 	callw map
 
-1:
+2:
 	popw %ds
 	popw %cx
 	popw %ax
@@ -281,7 +288,7 @@ _start:
 
 	loop 0b
 
-2:
+3:
 	popw %ds
 
 	# Map paging structures for the frame stack.
