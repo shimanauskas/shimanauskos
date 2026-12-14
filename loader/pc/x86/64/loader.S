@@ -224,7 +224,7 @@ _start:
 	movw $PML4 + 256 * 8, %di
 	movl $PAGING_BASE + PML4 | PAGE_PRESENT_RW, (%di)
 
-	# Map higher-half kernel.
+	# Map paging structures for the higher-half kernel.
 
 	movw $PML4 + 511 * 8, %di
 	movl $PAGING_BASE + TOP_PML3 | PAGE_PRESENT_RW, (%di)
@@ -235,10 +235,54 @@ _start:
 	movw $KERNEL_PML2, %di
 	movl $PAGING_BASE + KERNEL_PML1 | PAGE_PRESENT_RW, (%di)
 
-	movl $KERNEL_PADDR | PAGE_PRESENT_RW, %eax
-	movw $0x8000 / PAGE_SIZE, %cx
-	movw $KERNEL_PML1, %di
+	# Map ELF sections.
+
+	pushw %ds
+
+	movw $ELF_PADDR >> 4, %ax
+	movw %ax, %ds
+	movw 58, %ax # Section header entry size.
+	movw 60, %cx # Number of section header entries.
+	movw 40, %si # Section header address.
+
+	jcxz 2f
+
+0:
+	pushw %ax
+	pushw %cx
+	pushw %ds
+
+	testb $2, 8(%si)
+
+	jz 1f
+
+	movw 16(%si), %di # Section virtual address.
+	movw %di, %cx
+	andw $PAGE_MASK, %cx
+	andw $~PAGE_MASK, %di
+	movzx %di, %eax
+	shrw $9, %di
+	addl $KERNEL_PADDR | PAGE_PRESENT_RW, %eax
+	addw $KERNEL_PML1, %di
+	addw 32(%si), %cx # Section size.
+	addw $PAGE_SIZE - 1, %cx
+	shrw $12, %cx
+
+	movw 6(%esp), %ds
+
 	callw map
+
+1:
+	popw %ds
+	popw %cx
+	popw %ax
+
+	addw %ax, %si
+
+	loop 0b
+
+2:
+	popw %ds
 
 	# Map paging structures for the frame stack.
 
@@ -283,6 +327,8 @@ map:
 	pushw %cx
 	pushw %di
 
+	jcxz 1f
+
 0:
 	movl %eax, (%di)
 	addl $PAGE_SIZE, %eax
@@ -290,6 +336,7 @@ map:
 
 	loop 0b
 
+1:
 	popw %di
 	popw %cx
 	popl %eax
