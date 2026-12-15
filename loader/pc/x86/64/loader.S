@@ -59,21 +59,41 @@ _start:
 # Parse ELF.
 
 	pushw %ds
-	pushw %es
 
 	movw $ELF_PADDR >> 4, %ax
 	movw %ax, %ds
+	cmpl $0x464C457F, 0
+
+	jne 0f
+
+	cmpw $0x102, 4
+
+	jne 0f
+
+	cmpw $2, 16
+
+	je 1f
+
+0:
+	popw %ds
+
+	movw $msg_elf, %si
+
+	jmp panic
+
+1:
+	pushw %es
+
 	movw $KERNEL_PADDR >> 4, %ax
 	movw %ax, %es
-
 	movw 54, %dx # Program header entry size.
 	movw 56, %cx # Number of entries in the program header.
 	movw 32, %si # Program header offset.
 	xorb %al, %al
 
-	jcxz 1f
+	jcxz 3f
 
-0:
+2:
 	pushw %cx
 	pushw %si
 
@@ -99,9 +119,9 @@ _start:
 
 	addw %dx, %si
 
-	loop 0b
+	loop 2b
 
-1:
+3:
 	popw %es
 	popw %ds
 
@@ -372,6 +392,9 @@ msg_load:
 
 msg_ok:
 	.asciz " OK\r\n"
+
+msg_elf:
+	.asciz "Loader: Kernel format not valid\r\n"
 
 msg_video_mode:
 	.asciz "Loader: Can not set video mode\r\n"
