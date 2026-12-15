@@ -2,15 +2,6 @@
 
 #include "../dap.inc"
 
-.set KERNEL_PADDR, 0x10000
-.set ELF_PADDR, 0x30000
-
-.set SIG_VESA, 0x41534556
-
-.set LFB_SUPPORTED, 1 << 7
-
-.set PAT, 0x277 # Page Attribute Table.
-
 .set PAGING_BASE, 0x20000
 
 .set PML4, 0
@@ -21,11 +12,20 @@
 
 .set TOP_PML3, PAGE_SIZE * 4
 
-.set KERNEL_PML2, PAGE_SIZE * 5
-.set KERNEL_PML1, PAGE_SIZE * 6
+.set FRAME_STACK_PML2, PAGE_SIZE * 5
+.set FRAME_STACK_PML1, PAGE_SIZE * 6
 
-.set FRAME_STACK_PML2, PAGE_SIZE * 7
-.set FRAME_STACK_PML1, PAGE_SIZE * 8
+.set KERNEL_PML2, PAGE_SIZE * 7
+.set KERNEL_PML1, PAGE_SIZE * 8
+
+.set ELF_PADDR, 0x30000
+.set KERNEL_PADDR, 0x10000
+
+.set PAT, 0x277 # Page Attribute Table.
+
+.set SIG_VESA, 0x41534556
+
+.set LFB_SUPPORTED, 1 << 7
 
 .set PAE, 1 << 5 # Physical Address Extension.
 
@@ -56,12 +56,70 @@ _start:
 	movw $msg_ok, %si
 	callw print
 
-# Parse ELF.
+# Set up paging.
 
 	pushw %ds
+	pushw %es
+
+	# Set segments for working with paging.
+
+	movw $PAGING_BASE >> 4, %ax
+	movw %ax, %ds
+	movw %ax, %es
+
+	# Clear page tables.
+
+	xorl %eax, %eax
+	movw $PAGE_SIZE * 9 / 4, %cx
+	xorw %di, %di
+	rep stosl
+
+	# Identity-map the first 1MiB.
+
+	movw $PML4, %di
+	movl $PAGING_BASE + BOTTOM_PML3 | PAGE_PRESENT_RW, (%di)
+
+	movw $BOTTOM_PML3, %di
+	movl $PAGING_BASE + BOTTOM_PML2 | PAGE_PRESENT_RW, (%di)
+
+	movw $BOTTOM_PML2, %di
+	movl $PAGING_BASE + BOTTOM_PML1 | PAGE_PRESENT_RW, (%di)
+
+	movl $0 | PAGE_PRESENT_RW, %eax
+	movw $0x100000 / PAGE_SIZE, %cx
+	movw $BOTTOM_PML1, %di
+	callw map
+
+	# Set up recursive paging.
+
+	movw $PML4 + 256 * 8, %di
+	movl $PAGING_BASE + PML4 | PAGE_PRESENT_RW, (%di)
+
+	# Map paging structures for the frame stack.
+
+	movw $PML4 + 511 * 8, %di
+	movl $PAGING_BASE + TOP_PML3 | PAGE_PRESENT_RW, (%di)
+
+	movw $TOP_PML3 + 509 * 8, %di
+	movl $PAGING_BASE + FRAME_STACK_PML2 | PAGE_PRESENT_RW, (%di)
+
+	movw $FRAME_STACK_PML2 + 511 * 8, %di
+	movl $PAGING_BASE + FRAME_STACK_PML1 | PAGE_PRESENT_RW, (%di)
+
+	# Map paging structures for the higher-half kernel.
+
+	movw $TOP_PML3 + 510 * 8, %di
+	movl $PAGING_BASE + KERNEL_PML2 | PAGE_PRESENT_RW, (%di)
+
+	movw $KERNEL_PML2, %di
+	movl $PAGING_BASE + KERNEL_PML1 | PAGE_PRESENT_RW, (%di)
+
+	# Parse ELF.
 
 	movw $ELF_PADDR >> 4, %ax
 	movw %ax, %ds
+	movw $KERNEL_PADDR >> 4, %ax
+	movw %ax, %es
 	cmpl $0x464C457F, 0
 
 	jne 0f
@@ -75,6 +133,7 @@ _start:
 	je 1f
 
 0:
+	popw %es
 	popw %ds
 
 	movw $msg_elf, %si
@@ -82,10 +141,6 @@ _start:
 	jmp panic
 
 1:
-	pushw %es
-
-	movw $KERNEL_PADDR >> 4, %ax
-	movw %ax, %es
 	movw 54, %dx # Program header entry size.
 	movw 56, %cx # Number of entries in the program header.
 	movw 32, %si # Program header offset.
@@ -122,8 +177,66 @@ _start:
 	loop 2b
 
 3:
+
+	# Map ELF sections.
+
+	movw 58, %ax # Section header entry size.
+	movw 60, %cx # Number of section header entries.
+	movw 40, %si # Section header address.
+
+	jcxz 7f
+
+4:
+	pushw %ax
+	pushw %cx
+	pushw %ds
+
+	testb $2, 8(%si)
+
+	jz 6f
+
+	movw 16(%si), %di # Section virtual address.
+	movw %di, %cx
+	andw $PAGE_MASK, %cx
+	andw $~PAGE_MASK, %di
+	movzx %di, %eax
+	shrw $9, %di
+	addl $KERNEL_PADDR | PAGE_PRESENT, %eax
+	testb $1, 8(%si)
+
+	jz 5f
+
+	orw $PAGE_RW, %ax
+
+5:
+	addw $KERNEL_PML1, %di
+	addw 32(%si), %cx # Section size.
+	addw $PAGE_SIZE - 1, %cx
+	shrw $12, %cx
+	movw $PAGING_BASE >> 4, %dx
+	movw %dx, %ds
+
+	callw map
+
+6:
+	popw %ds
+	popw %cx
+	popw %ax
+
+	addw %ax, %si
+
+	loop 4b
+
+7:
 	popw %es
 	popw %ds
+
+# Set up write-combining caching.
+
+	movl $PAT, %ecx
+	rdmsr
+	orl $0x1000000, %edx
+	wrmsr
 
 # Set video mode.
 
@@ -195,131 +308,6 @@ _start:
 	cmpw $0x004F, %ax
 
 	jne 2b
-
-# Set up write-combining caching.
-
-	movl $PAT, %ecx
-	rdmsr
-	orl $0x1000000, %edx
-	wrmsr
-
-# Set up paging.
-
-	pushw %ds
-	pushw %es
-
-	# Set segments for working with paging.
-
-	movw $PAGING_BASE >> 4, %ax
-	movw %ax, %ds
-	movw %ax, %es
-
-	# Clear page tables.
-
-	xorl %eax, %eax
-	movw $PAGE_SIZE * 9 / 4, %cx
-	xorw %di, %di
-	rep stosl
-
-	popw %es
-
-	# Identity-map the first 1MiB.
-
-	movw $PML4, %di
-	movl $PAGING_BASE + BOTTOM_PML3 | PAGE_PRESENT_RW, (%di)
-
-	movw $BOTTOM_PML3, %di
-	movl $PAGING_BASE + BOTTOM_PML2 | PAGE_PRESENT_RW, (%di)
-
-	movw $BOTTOM_PML2, %di
-	movl $PAGING_BASE + BOTTOM_PML1 | PAGE_PRESENT_RW, (%di)
-
-	movl $0 | PAGE_PRESENT_RW, %eax
-	movw $0x100000 / PAGE_SIZE, %cx
-	movw $BOTTOM_PML1, %di
-	callw map
-
-	# Set up recursive paging.
-
-	movw $PML4 + 256 * 8, %di
-	movl $PAGING_BASE + PML4 | PAGE_PRESENT_RW, (%di)
-
-	# Map paging structures for the higher-half kernel.
-
-	movw $PML4 + 511 * 8, %di
-	movl $PAGING_BASE + TOP_PML3 | PAGE_PRESENT_RW, (%di)
-
-	movw $TOP_PML3 + 510 * 8, %di
-	movl $PAGING_BASE + KERNEL_PML2 | PAGE_PRESENT_RW, (%di)
-
-	movw $KERNEL_PML2, %di
-	movl $PAGING_BASE + KERNEL_PML1 | PAGE_PRESENT_RW, (%di)
-
-	# Map ELF sections.
-
-	pushw %ds
-
-	movw $ELF_PADDR >> 4, %ax
-	movw %ax, %ds
-	movw 58, %ax # Section header entry size.
-	movw 60, %cx # Number of section header entries.
-	movw 40, %si # Section header address.
-
-	jcxz 3f
-
-0:
-	pushw %ax
-	pushw %cx
-	pushw %ds
-
-	testb $2, 8(%si)
-
-	jz 2f
-
-	movw 16(%si), %di # Section virtual address.
-	movw %di, %cx
-	andw $PAGE_MASK, %cx
-	andw $~PAGE_MASK, %di
-	movzx %di, %eax
-	shrw $9, %di
-	addl $KERNEL_PADDR | PAGE_PRESENT, %eax
-	testb $1, 8(%si)
-
-	jz 1f
-
-	orw $PAGE_RW, %ax
-
-1:
-	addw $KERNEL_PML1, %di
-	addw 32(%si), %cx # Section size.
-	addw $PAGE_SIZE - 1, %cx
-	shrw $12, %cx
-
-	movw 6(%esp), %ds
-
-	callw map
-
-2:
-	popw %ds
-	popw %cx
-	popw %ax
-
-	addw %ax, %si
-
-	loop 0b
-
-3:
-	popw %ds
-
-	# Map paging structures for the frame stack.
-
-	movw $TOP_PML3 + 509 * 8, %di
-	movl $PAGING_BASE + FRAME_STACK_PML2 | PAGE_PRESENT_RW, (%di)
-
-	movw $FRAME_STACK_PML2 + 511 * 8, %di
-	movl $PAGING_BASE + FRAME_STACK_PML1 | PAGE_PRESENT_RW, (%di)
-
-	popw %ds
 
 # Enter long mode.
 
