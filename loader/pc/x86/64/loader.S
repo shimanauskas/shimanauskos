@@ -21,11 +21,21 @@
 .set ELF_PADDR, 0x30000
 .set KERNEL_PADDR, 0x10000
 
+.set SIG_ELF_, 0x464C457F
+
+.set ELF_64_BIT, 2
+.set ELF_LITTLE_ENDIAN, 1
+
+.set ELF_EXECUTABLE, 2
+
+.set SECTION_ALLOC, 1 << 1
+.set SECTION_RW, 1
+
 .set PAT, 0x277 # Page Attribute Table.
 
 .set SIG_VESA, 0x41534556
 
-.set LFB_SUPPORTED, 1 << 7
+.set LINEAR_FB_SUPPORTED, 1 << 7
 
 .set PAE, 1 << 5 # Physical Address Extension.
 
@@ -120,15 +130,18 @@ _start:
 	movw %ax, %ds
 	movw $KERNEL_PADDR >> 4, %ax
 	movw %ax, %es
-	cmpl $0x464C457F, 0
+
+	# Validate ELF.
+
+	cmpl $SIG_ELF_, 0
 
 	jne 0f
 
-	cmpw $0x102, 4
+	cmpw $ELF_64_BIT | ELF_LITTLE_ENDIAN << 8, 4
 
 	jne 0f
 
-	cmpw $2, 16
+	cmpw $ELF_EXECUTABLE, 16
 
 	je 1f
 
@@ -141,6 +154,9 @@ _start:
 	jmp panic
 
 1:
+
+	# Relocate ELF segments.
+
 	movw 54, %dx # Program header entry size.
 	movw 56, %cx # Number of entries in the program header.
 	movw 32, %si # Program header offset.
@@ -191,7 +207,7 @@ _start:
 	pushw %cx
 	pushw %ds
 
-	testb $2, 8(%si)
+	testb $SECTION_ALLOC, 8(%si)
 
 	jz 6f
 
@@ -202,7 +218,7 @@ _start:
 	movzx %di, %eax
 	shrw $9, %di
 	addl $KERNEL_PADDR | PAGE_PRESENT, %eax
-	testb $1, 8(%si)
+	testb $SECTION_RW, 8(%si)
 
 	jz 5f
 
@@ -269,7 +285,7 @@ _start:
 
 	jne 2f
 
-	testb $LFB_SUPPORTED, (%di)
+	testb $LINEAR_FB_SUPPORTED, (%di)
 
 	jz 1f
 
