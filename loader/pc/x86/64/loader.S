@@ -33,6 +33,8 @@
 .set SECTION_ALLOC, 1 << 1
 .set SECTION_RW, 1
 
+.set PAT_MSR, 1 << 16
+
 .set PAT, 0x277 # Page Attribute Table.
 
 .set SIG_VESA, 0x41534556
@@ -260,6 +262,13 @@ _start:
 
 # Set up write-combining caching.
 
+	movl $1, %eax
+	cpuid
+	testl $PAT_MSR, %edx
+	movw $msg_pat, %si
+
+	jz panic
+
 	movl $PAT, %ecx
 	rdmsr
 	orl $0x1000000, %edx
@@ -411,6 +420,9 @@ msg_long_mode:
 
 msg_elf:
 	.asciz "Loader: Kernel format not valid\r\n"
+
+msg_pat:
+	.asciz "Loader: PAT not supported\r\n"
 
 msg_video_mode:
 	.asciz "Loader: Can not set video mode\r\n"
