@@ -7,7 +7,7 @@
 _start:
 	jmp bsp
 
-. = 8
+. = 2
 
 # AP.
 

@@ -374,12 +374,10 @@ map:
 
 	retw
 
-.align 0x10
+.align 4
 
 dap:
 	DISK_ADDR_PACKET 11, ELF_PADDR, 64
-
-.align 0x40
 
 gdt:
 	.skip 2
@@ -449,7 +447,7 @@ ap_trampoline:
 	movw %ax, %fs
 	movw %ax, %gs
 	movw %ax, %ss
-	movq $0xFFFFFFFF80000000 + 8, %rax
+	movq $0xFFFFFFFF80000000 + 2, %rax
 
 	jmp *%rax
 
