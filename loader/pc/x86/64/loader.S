@@ -2,6 +2,8 @@
 
 #include "../dap.inc"
 
+.set LONG_MODE, 1 < 29
+
 .set PAGING_BASE, 0x20000
 
 .set PML4, 0
@@ -65,6 +67,15 @@ _start:
 
 	movw $msg_ok, %si
 	callw print
+
+# Check long mode support.
+
+	movl $0x80000001, %eax
+	cpuid
+	testl $LONG_MODE, %edx
+	movw $msg_long_mode, %si
+
+	jz panic
 
 # Set up paging.
 
@@ -394,6 +405,9 @@ msg_load:
 
 msg_ok:
 	.asciz " OK\r\n"
+
+msg_long_mode:
+	.asciz "Loader: Long mode not supported\r\n"
 
 msg_elf:
 	.asciz "Loader: Kernel format not valid\r\n"
