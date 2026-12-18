@@ -33,6 +33,7 @@
 .set SECTION_ALLOC, 1 << 1
 .set SECTION_RW, 1
 
+.set MSR, 1 << 5 # Model-Specific Registers.
 .set PAT_MSR, 1 << 16
 
 .set PAT, 0x277 # Page Attribute Table.
@@ -260,6 +261,15 @@ _start:
 	popw %es
 	popw %ds
 
+# Check MSR support.
+
+	movl $1, %eax
+	cpuid
+	testb $MSR, %dl
+	movw $msg_msr, %si
+
+	jz panic
+
 # Set up write-combining caching.
 
 	movl $1, %eax
@@ -420,6 +430,9 @@ msg_long_mode:
 
 msg_elf:
 	.asciz "Loader: Kernel format not valid\r\n"
+
+msg_msr:
+	.asciz "Loader: MSRs not supported\r\n"
 
 msg_pat:
 	.asciz "Loader: PAT not supported\r\n"
