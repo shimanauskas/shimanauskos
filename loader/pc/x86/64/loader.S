@@ -2,7 +2,7 @@
 
 #include "../dap.inc"
 
-.set LONG_MODE, 1 < 29
+.set LM, 1 < 29 # Long mode.
 
 .set PAGING_BASE, 0x20000
 
@@ -34,9 +34,9 @@
 .set SECTION_RW, 1
 
 .set MSR, 1 << 5 # Model-Specific Registers.
-.set PAT_MSR, 1 << 16
+.set PAT, 1 << 16 # Page Attribute Table.
 
-.set PAT, 0x277 # Page Attribute Table.
+.set PAT_MSR, 0x277
 
 .set SIG_VESA, 0x41534556
 
@@ -47,7 +47,7 @@
 .set EFER, 0xC0000080 # Extended Feature Enable Register.
 .set LME, 1 << 8 # Long Mode Enable.
 
-.set PE, 1 # Protected Mode Enable.
+.set PME, 1 # Protected Mode Enable.
 .set WP, 1 << 16 # Write Protect.
 .set PG, 1 << 31 # Paging.
 
@@ -75,8 +75,8 @@ _start:
 
 	movl $0x80000001, %eax
 	cpuid
-	testl $LONG_MODE, %edx
-	movw $msg_long_mode, %si
+	testl $LM, %edx
+	movw $msg_lm, %si
 
 	jz panic
 
@@ -274,14 +274,14 @@ _start:
 
 	movl $1, %eax
 	cpuid
-	testl $PAT_MSR, %edx
+	testl $PAT, %edx
 	movw $msg_pat, %si
 
 	jz panic
 
-	movl $PAT, %ecx
+	movl $PAT_MSR, %ecx
 	rdmsr
-	orl $0x1000000, %edx
+	movl $0x1070406, %edx
 	wrmsr
 
 # Set video mode.
@@ -368,7 +368,7 @@ _start:
 	orl $LME, %eax
 	wrmsr
 
-	movl $PE | WP | PG, %eax
+	movl $PME | WP | PG, %eax
 	movl %eax, %cr0
 
 	cli
@@ -425,7 +425,7 @@ msg_load:
 msg_ok:
 	.asciz " OK\r\n"
 
-msg_long_mode:
+msg_lm:
 	.asciz "Loader: Long mode not supported\r\n"
 
 msg_elf:
@@ -458,7 +458,7 @@ msg_video_mode:
 	orl $LME, %eax
 	wrmsr
 
-	movl $PE | WP | PG, %eax
+	movl $PME | WP | PG, %eax
 	movl %eax, %cr0
 
 	lgdtl gdtr
