@@ -40,7 +40,7 @@
 
 .set SIG_VESA, 0x41534556
 
-.set LINEAR_FB_SUPPORTED, 1 << 7
+.set LINEAR_FB, 1 << 7
 
 .set PAE, 1 << 5 # Physical Address Extension.
 
@@ -315,7 +315,7 @@ _start:
 
 	jne 2f
 
-	testb $LINEAR_FB_SUPPORTED, (%di)
+	testb $LINEAR_FB, (%di)
 
 	jz 1f
 
