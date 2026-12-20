@@ -2,7 +2,7 @@
 
 #include "../dap.inc"
 
-.set LM, 1 < 29 # Long mode.
+.set LM, 1 < 29 # Long Mode.
 
 .set PAGING_BASE, 0x20000
 
@@ -71,7 +71,7 @@ _start:
 	movw $msg_ok, %si
 	callw print
 
-# Check long mode support.
+# Check Long Mode support.
 
 	movl $0x80000001, %eax
 	cpuid
@@ -355,7 +355,7 @@ _start:
 
 	jne 2b
 
-# Enter long mode.
+# Enter Long Mode.
 
 	movl $PAE, %eax
 	movl %eax, %cr4
@@ -426,7 +426,7 @@ msg_ok:
 	.asciz " OK\r\n"
 
 msg_lm:
-	.asciz "Loader: Long mode not supported\r\n"
+	.asciz "Loader: Long Mode not supported\r\n"
 
 msg_elf:
 	.asciz "Loader: Kernel format not valid\r\n"
@@ -442,7 +442,7 @@ msg_video_mode:
 
 . = 0x1200
 
-# AP start. Enter long mode.
+# AP start. Enter Long Mode.
 
 	cli
 	cld
