@@ -232,7 +232,7 @@ msg_ok:
 	.asciz " OK\r\n"
 
 msg_a20:
-	.asciz "MBR: Can not enable A20"
+	.asciz "MBR: Can not enable A20\r\n"
 
 . = 440
 
