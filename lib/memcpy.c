@@ -5,12 +5,11 @@
 void *memcpy(void *dest, const void *src, size_t n){
 	const unsigned char *s = (unsigned char *)src;
 	unsigned char *d = (unsigned char *)dest;
+	size_t i = 0;
 
-	while(n){
-		*d = *s;
-		s++;
-		d++;
-		n--;
+	while(i < n){
+		d[i] = s[i];
+		i++;
 	}
 
 	return dest;
