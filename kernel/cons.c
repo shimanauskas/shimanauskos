@@ -46,7 +46,7 @@ static void newline(void){
 }
 
 static void print_char(char c){
-	draw_char(0, x, y);
+	clear_rect(x * 8, y * 16, 8, 16);
 
 	if(c == '\n'){
 		newline();

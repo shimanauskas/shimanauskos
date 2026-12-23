@@ -37,8 +37,6 @@ unsigned int width, unsigned int height){
 void draw_char(char c, unsigned int x, unsigned int y){
 	unsigned int i = 0, j;
 
-	clear_rect(x * 8, y * 16, 8, 16);
-
 	while(i < 16){
 		j = 0;
 
